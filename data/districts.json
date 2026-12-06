@@ -1,0 +1,112 @@
+[
+  {
+    "id": "xy",
+    "name": "下營",
+    "scenePosition": {
+      "x": 0,
+      "z": -2.5
+    },
+    "model": "xiaying",
+    "description": "北極殿・地方信仰"
+  },
+  {
+    "id": "ys",
+    "name": "鹽水",
+    "scenePosition": {
+      "x": -2.5,
+      "z": -5.4
+    },
+    "model": "houbi",
+    "description": "月津港・港鎮記憶"
+  },
+  {
+    "id": "xyg",
+    "name": "新營",
+    "scenePosition": {
+      "x": -0.3,
+      "z": -7.4
+    },
+    "model": "jiali",
+    "description": "糖業・五分車"
+  },
+  {
+    "id": "hb",
+    "name": "後壁",
+    "scenePosition": {
+      "x": 2.6,
+      "z": -6
+    },
+    "model": "houbi",
+    "description": "農村・菁寮"
+  },
+  {
+    "id": "ly",
+    "name": "柳營",
+    "scenePosition": {
+      "x": 5,
+      "z": -2.7
+    },
+    "model": "guantian",
+    "description": "埤塘與水岸"
+  },
+  {
+    "id": "bh",
+    "name": "白河",
+    "scenePosition": {
+      "x": 4.6,
+      "z": -8.2
+    },
+    "model": "baihe",
+    "description": "關子嶺・水火同源"
+  },
+  {
+    "id": "ds",
+    "name": "東山",
+    "scenePosition": {
+      "x": 8.3,
+      "z": -5.2
+    },
+    "model": "dongshan",
+    "description": "山城與咖啡"
+  },
+  {
+    "id": "xj",
+    "name": "學甲",
+    "scenePosition": {
+      "x": -4,
+      "z": -2
+    },
+    "model": "xuejia",
+    "description": "保生大帝信仰"
+  },
+  {
+    "id": "bm",
+    "name": "北門",
+    "scenePosition": {
+      "x": -8.4,
+      "z": -3.4
+    },
+    "model": "beimen",
+    "description": "鹽業文化"
+  },
+  {
+    "id": "jj",
+    "name": "將軍",
+    "scenePosition": {
+      "x": -8.4,
+      "z": 3.6
+    },
+    "model": "jiali",
+    "description": "海岸聚落"
+  },
+  {
+    "id": "gt",
+    "name": "官田",
+    "scenePosition": {
+      "x": 6.4,
+      "z": 0.6
+    },
+    "model": "guantian",
+    "description": "水利・農業"
+  }
+]
