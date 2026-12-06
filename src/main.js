@@ -380,7 +380,6 @@ function loop(){requestAnimationFrame(loop);for(var k in st)st[k]+=(goal[k]-st[k
  walk(performance.now()/1000);R.render(S,cam);
  DATA.forEach(function(d){v.set(d.x,TOP+(d.id=='xy'?3:1.7),d.z).project(cam);var vis=v.z<1&&(!cur||cur===d||st.r>14);d.tag.style.display=vis?'block':'none';d.tag.style.transform='translate('+((v.x*.5+.5)*innerWidth)+'px,'+((-v.y*.5+.5)*innerHeight)+'px) translate(-50%,-100%)'})}
 loop();
-})();
 } catch (error) {
   console.error('溪北散策啟動失敗', error);
   const warning=document.createElement('p');
