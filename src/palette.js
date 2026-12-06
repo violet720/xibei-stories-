@@ -1,0 +1,2 @@
+// Shared Three.js colors (single source for material palette).
+export const palette = {paper:'#FFF5E3',matcha:'#62C961',field2:'#4CB64E',field3:'#81D769',stubble:'#E0D46E',hill:'#49A65D',soil:'#8B755E',sand:'#EAD092',sea:'#53BCD5',seaDeep:'#269FC6',sky:'#69ABF6',coast:'#F8E8BE',red:'#E36A4D',roof:'#685C55',stone:'#F0DBBC',salt:'#FAF5E7',pan:'#BCE4E0',water:'#4BBBC4',brick:'#DC8057',wood:'#A7744F',ink:'#3A3833',lotus:'#FF81A4',pomelo:'#F3D341',shadow:'#6F9B9A'};
