@@ -1,0 +1,245 @@
+[
+  {
+    "id": "xiaying-001",
+    "districtId": "xy",
+    "name": "下營北極殿",
+    "category": "宗教文化",
+    "summary": "下營香、玄天上帝信仰與歲幣習俗",
+    "address": null,
+    "geoCoordinates": {
+      "lat": null,
+      "lng": null
+    },
+    "verificationStatus": "待詳細查證",
+    "visitStatus": "未記錄",
+    "sources": [],
+    "stories": [
+      "story-xiaying-coin",
+      "story-xiaying-incense"
+    ]
+  },
+  {
+    "id": "xiaying-002",
+    "districtId": "xy",
+    "name": "顏水龍紀念公園",
+    "category": "藝術文化",
+    "summary": "從地方藝術家與公共藝術認識下營",
+    "address": null,
+    "geoCoordinates": {
+      "lat": null,
+      "lng": null
+    },
+    "verificationStatus": "待詳細查證",
+    "visitStatus": "未記錄",
+    "sources": [],
+    "stories": []
+  },
+  {
+    "id": "xiaying-003",
+    "districtId": "xy",
+    "name": "下營產業文化展示館",
+    "category": "地方產業",
+    "summary": "地方產業與生活文化的展示空間",
+    "address": null,
+    "geoCoordinates": {
+      "lat": null,
+      "lng": null
+    },
+    "verificationStatus": "待詳細查證",
+    "visitStatus": "未記錄",
+    "sources": [],
+    "stories": []
+  },
+  {
+    "id": "yanshui-001",
+    "districtId": "ys",
+    "name": "月津港",
+    "category": "水岸文化",
+    "summary": "從水岸認識鹽水的港鎮記憶",
+    "address": null,
+    "geoCoordinates": {
+      "lat": null,
+      "lng": null
+    },
+    "verificationStatus": "待詳細查證",
+    "visitStatus": "未記錄",
+    "sources": [],
+    "stories": []
+  },
+  {
+    "id": "yanshui-002",
+    "districtId": "ys",
+    "name": "鹽水八角樓",
+    "category": "歷史建築",
+    "summary": "從歷史建築認識昔日鹽水",
+    "address": null,
+    "geoCoordinates": {
+      "lat": null,
+      "lng": null
+    },
+    "verificationStatus": "待詳細查證",
+    "visitStatus": "未記錄",
+    "sources": [],
+    "stories": []
+  },
+  {
+    "id": "xinying-001",
+    "districtId": "xyg",
+    "name": "新營鐵道文化園區",
+    "category": "產業記憶",
+    "summary": "以糖業鐵道探索地方產業記憶",
+    "address": null,
+    "geoCoordinates": {
+      "lat": null,
+      "lng": null
+    },
+    "verificationStatus": "待詳細查證",
+    "visitStatus": "未記錄",
+    "sources": [],
+    "stories": []
+  },
+  {
+    "id": "houbi-001",
+    "districtId": "hb",
+    "name": "菁寮老街",
+    "category": "農村聚落",
+    "summary": "走入老街與農村聚落",
+    "address": null,
+    "geoCoordinates": {
+      "lat": null,
+      "lng": null
+    },
+    "verificationStatus": "待詳細查證",
+    "visitStatus": "未記錄",
+    "sources": [],
+    "stories": []
+  },
+  {
+    "id": "liuying-001",
+    "districtId": "ly",
+    "name": "德元埤荷蘭村",
+    "category": "自然地景",
+    "summary": "沿著埤塘觀察地方水岸景觀",
+    "address": null,
+    "geoCoordinates": {
+      "lat": null,
+      "lng": null
+    },
+    "verificationStatus": "待詳細查證",
+    "visitStatus": "未記錄",
+    "sources": [],
+    "stories": []
+  },
+  {
+    "id": "baihe-001",
+    "districtId": "bh",
+    "name": "水火同源",
+    "category": "自然地景",
+    "summary": "認識白河的特殊自然地景",
+    "address": null,
+    "geoCoordinates": {
+      "lat": null,
+      "lng": null
+    },
+    "verificationStatus": "待詳細查證",
+    "visitStatus": "未記錄",
+    "sources": [],
+    "stories": []
+  },
+  {
+    "id": "dongshan-001",
+    "districtId": "ds",
+    "name": "175東山咖啡公路",
+    "category": "地方產業",
+    "summary": "沿著山線認識東山咖啡文化",
+    "address": null,
+    "geoCoordinates": {
+      "lat": null,
+      "lng": null
+    },
+    "verificationStatus": "待詳細查證",
+    "visitStatus": "未記錄",
+    "sources": [],
+    "stories": []
+  },
+  {
+    "id": "xuejia-001",
+    "districtId": "xj",
+    "name": "學甲慈濟宮",
+    "category": "宗教文化",
+    "summary": "以廟宇了解地方信仰文化",
+    "address": null,
+    "geoCoordinates": {
+      "lat": null,
+      "lng": null
+    },
+    "verificationStatus": "待詳細查證",
+    "visitStatus": "未記錄",
+    "sources": [],
+    "stories": []
+  },
+  {
+    "id": "beimen-001",
+    "districtId": "bm",
+    "name": "井仔腳瓦盤鹽田",
+    "category": "鹽業文化",
+    "summary": "認識傳統鹽田與海岸產業",
+    "address": null,
+    "geoCoordinates": {
+      "lat": null,
+      "lng": null
+    },
+    "verificationStatus": "待詳細查證",
+    "visitStatus": "未記錄",
+    "sources": [],
+    "stories": []
+  },
+  {
+    "id": "beimen-002",
+    "districtId": "bm",
+    "name": "北門遊客中心",
+    "category": "鹽業文化",
+    "summary": "以遊客中心為入口認識濱海風貌",
+    "address": null,
+    "geoCoordinates": {
+      "lat": null,
+      "lng": null
+    },
+    "verificationStatus": "待詳細查證",
+    "visitStatus": "未記錄",
+    "sources": [],
+    "stories": []
+  },
+  {
+    "id": "jiangjun-001",
+    "districtId": "jj",
+    "name": "馬沙溝3D彩繪村",
+    "category": "社區藝術",
+    "summary": "從地方藝術探索海岸聚落",
+    "address": null,
+    "geoCoordinates": {
+      "lat": null,
+      "lng": null
+    },
+    "verificationStatus": "待詳細查證",
+    "visitStatus": "未記錄",
+    "sources": [],
+    "stories": []
+  },
+  {
+    "id": "guantian-001",
+    "districtId": "gt",
+    "name": "烏山頭水庫風景區",
+    "category": "水利文化",
+    "summary": "從水庫認識地方水利與農業發展",
+    "address": null,
+    "geoCoordinates": {
+      "lat": null,
+      "lng": null
+    },
+    "verificationStatus": "待詳細查證",
+    "visitStatus": "未記錄",
+    "sources": [],
+    "stories": []
+  }
+]
