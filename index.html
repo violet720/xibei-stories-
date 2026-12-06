@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>溪北散策｜Xibei Stories · V0.8 島嶼生活感</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500&family=Noto+Serif+TC:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#F5F0E6;--ink:#3A3833;--sub:#6F6A5E;--line:#3A3833;--vermilion:#B4533C;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#2B2A26;--ink:#EDE7D8;--sub:#B2AB9B;--line:#EDE7D8}}
+:root[data-theme="dark"]{--paper:#2B2A26;--ink:#EDE7D8;--sub:#B2AB9B;--line:#EDE7D8}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:linear-gradient(180deg,#DDEAF0 0%,#EAF2F4 42%,#F7F2E8 100%);color:var(--ink);font:400 15px/1.8 "Noto Sans TC",sans-serif;overflow:hidden}
+canvas{display:block;position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+canvas:active{cursor:grabbing}
+header{position:fixed;left:20px;top:calc(16px + env(safe-area-inset-top,0px));pointer-events:none;color:#3A3833}
+header h1{font:600 26px/1.2 "Noto Serif TC",serif;margin:0;letter-spacing:.13em}
+header p{margin:4px 0 0;font-size:13px;color:#6F6A5E;letter-spacing:.12em}
+.tag{position:fixed;left:0;top:0;font:500 12px/1 "Noto Sans TC",sans-serif;background:#F5F0E6;color:#3A3833;border:1px solid #3A3833;border-radius:2px;padding:4px 6px;cursor:pointer;white-space:nowrap;will-change:transform}
+.tag:focus-visible{outline:2px solid #B4533C;outline-offset:2px}
+.tag.on{background:#B4533C;color:#F5F0E6;border-color:#B4533C}
+#panel{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom,0px));width:min(340px,calc(100% - 40px));background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:2px;padding:18px 20px}
+#panel h2{font:600 22px/1.3 "Noto Serif TC",serif;margin:0 0 2px}
+#panel .town{font-size:12px;color:var(--sub);margin:0 0 10px;letter-spacing:.1em}
+#panel p{margin:0 0 10px}
+#panel .q{border-left:3px solid var(--vermilion);padding-left:10px;color:var(--sub);font-size:14px}
+#panel small{display:block;color:var(--sub);font-size:11.5px;line-height:1.6}
+#back{font:inherit;font-size:13px;background:none;color:var(--ink);border:1px solid var(--line);border-radius:2px;padding:2px 10px;cursor:pointer;margin-top:4px}
+#back:focus-visible{outline:2px solid var(--vermilion);outline-offset:2px}
+@media (max-width:640px){#panel{right:12px;left:12px;width:auto;padding:14px 16px;font-size:14px}header{left:14px}header h1{font-size:22px}}
+
+/* Xibei Stories V0.4: gentle editorial UI */
+body{font-size:14px;color:#3A3833}
+header{z-index:8;left:28px;top:25px}
+header h1{font-size:29px}header p{font-size:12px}
+.tag{border:1px solid #BAAE98;border-radius:18px;box-shadow:0 3px 9px rgba(57,52,40,.09);padding:5px 11px;font-size:12px;z-index:4}
+.tag.on{background:#A55040;border-color:#A55040}
+#panel{display:none}
+#intro{position:fixed;left:28px;bottom:29px;z-index:3;max-width:320px;padding:14px 17px;background:rgba(250,247,239,.89);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.78);border-radius:14px;box-shadow:0 7px 24px rgba(57,52,40,.08)}
+#intro b{font:600 17px 'Noto Serif TC',serif}#intro p{font-size:12px;color:#706A5D;margin:4px 0 0}
+#open-directory{position:fixed;right:25px;top:25px;z-index:10;border:1px solid #AFA38D;background:#F9F5EB;color:#3A3833;border-radius:30px;padding:9px 16px;font:500 13px 'Noto Sans TC',sans-serif;cursor:pointer}
+#directory{position:fixed;right:24px;top:76px;bottom:22px;width:min(370px,calc(100vw - 48px));background:rgba(251,248,240,.97);border:1px solid #D6CDBD;border-radius:17px;z-index:11;display:flex;flex-direction:column;box-shadow:0 12px 42px rgba(45,40,32,.18);overflow:hidden}
+#directory[hidden],#detail[hidden]{display:none}
+.directory-head{padding:16px 18px 12px;border-bottom:1px solid #E4DCCF;display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.directory-head h2{font:600 21px 'Noto Serif TC',serif;margin:0}.subline{font-size:11px;color:#777064;margin:2px 0 0}
+.icon-button{border:1px solid #D3C8B6;background:transparent;border-radius:50%;width:30px;height:30px;cursor:pointer;color:#51463E;font-size:19px}
+#query{margin:13px 17px 9px;border:1px solid #CFC3B1;border-radius:10px;padding:10px 11px;background:#FFFDF9;font:inherit;outline-color:#A55040}
+#filters{display:flex;gap:7px;flex-wrap:wrap;padding:0 17px 12px}
+.filter{border:1px solid #D6C8B5;border-radius:20px;background:transparent;padding:4px 10px;cursor:pointer;color:#544C40;font:12px 'Noto Sans TC',sans-serif}
+.filter.active{background:#A55040;border-color:#A55040;color:#FFF}
+#list{overflow:auto;padding:0 12px 15px;flex:1}.attraction{display:block;width:100%;text-align:left;background:transparent;border:0;border-bottom:1px solid #E9E1D5;padding:11px 7px;cursor:pointer;color:#3A3833}.attraction:hover,.attraction:focus-visible{background:#F1EBDF;outline:none;border-radius:8px}
+.attraction strong{font-size:14px}.attraction small{display:block;color:#797366;font-size:11px;margin-top:3px;line-height:1.6}
+#detail{position:fixed;right:24px;bottom:24px;width:min(420px,calc(100vw - 48px));max-height:min(72vh,650px);overflow:auto;background:rgba(251,248,240,.97);border:1px solid #D6CDBD;border-radius:17px;z-index:9;box-shadow:0 12px 42px rgba(45,40,32,.15);padding:20px 22px}
+#detail h2{font:600 25px/1.4 'Noto Serif TC',serif;margin:5px 0 6px}#detail .eyebrow{font-size:11px;letter-spacing:.1em;color:#8E6D57}
+#detail p{margin:8px 0;font-size:13px;line-height:1.9}#detail small{color:#766E61;display:block;line-height:1.7;font-size:11px}
+#detail .story{border-left:3px solid #B4533C;padding:5px 12px;margin:12px 0;background:#F5F0E6;border-radius:0 8px 8px 0}
+#detail .story h3{font:600 17px 'Noto Serif TC',serif;margin:5px 0}#detail .story p{margin:6px 0;font-size:12.5px}
+.pill{display:inline-block;font-size:11px;border:1px solid #CFC0AB;padding:3px 9px;border-radius:14px;margin:3px 5px 4px 0}
+#detail a{display:inline-block;border-radius:20px;background:#A55040;color:white;padding:8px 14px;text-decoration:none;margin-top:12px;font-size:12px}
+#detail .btn{border:1px solid #C6B8A2;background:transparent;border-radius:16px;padding:5px 10px;cursor:pointer;font:12px 'Noto Sans TC',sans-serif}
+#detail .rowhead{display:flex;justify-content:space-between;align-items:center;gap:10px}
+#detail .caution{font-size:11px;color:#806C57;border-top:1px solid #E6DCCF;padding-top:12px;margin-top:14px}
+@media(max-width:640px){header{left:16px;top:15px}header h1{font-size:23px}header p{font-size:11px}#open-directory{right:13px;top:17px;padding:8px 11px}#intro{left:12px;right:12px;bottom:14px;max-width:none;padding:10px 12px}#intro b{font-size:14px}#directory{right:10px;left:10px;top:67px;bottom:10px;width:auto}#detail{left:10px;right:10px;width:auto;bottom:10px;max-height:58vh;padding:15px 16px}.tag{font-size:11px;padding:4px 7px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+/* V0.7 cozy life-sim refinement: warmer, fuller, friendlier UI */
+body{background:linear-gradient(180deg,#BEE6F2 0%,#D5EFF5 24%,#F8EED3 100%);}
+header{background:rgba(255,252,245,.78);backdrop-filter:blur(8px);padding:10px 14px 11px;border:1px solid rgba(147,126,93,.16);border-radius:18px;box-shadow:0 10px 28px rgba(66,59,47,.10)}
+header h1{letter-spacing:.08em}
+header p{letter-spacing:.04em}
+#panel,#detail,#directory{border-radius:24px!important;border:1px solid #D9CFBF!important;box-shadow:0 20px 48px rgba(70,60,44,.14)!important}
+#panel{background:rgba(255,250,243,.92)!important}
+#detail{background:rgba(255,250,243,.95)!important}
+#directory{background:rgba(255,251,245,.94)!important}
+#open-directory,#back,.story-chip,.filter,.icon-button{border-radius:999px!important}
+#open-directory{background:#7FB14A!important;color:#fff!important;border-color:#7FB14A!important;box-shadow:0 12px 24px rgba(92,139,54,.24)!important}
+#open-directory:hover{transform:translateY(-1px)}
+.filter{background:rgba(255,255,255,.55)!important;padding:6px 12px!important;border-color:#D7CCBB!important}
+.filter.active{background:#C86B54!important;border-color:#C86B54!important}
+.attraction{border-bottom:1px dashed #E6DCCB!important;padding:12px 8px!important}
+.attraction:hover,.attraction:focus-visible{background:#F7EFE2!important}
+.tag{background:rgba(255,250,243,.9)!important;border-color:#D5C8B8!important;color:#51483D!important;box-shadow:0 6px 16px rgba(72,64,48,.11)!important}
+.tag.on{background:#8FBD54!important;border-color:#8FBD54!important;color:#fff!important}
+#intro{background:rgba(255,250,243,.88)!important;border-radius:18px!important;border:1px solid #E2D7C5!important;box-shadow:0 14px 32px rgba(72,64,48,.1)!important}
+#skywash{background:radial-gradient(70% 45% at 50% 12%, rgba(255,255,255,.24) 0%, rgba(255,255,255,.18) 30%, rgba(255,255,255,0) 60%),linear-gradient(180deg, rgba(194,225,235,.26) 0%, rgba(255,255,255,0) 52%, rgba(244,233,211,.20) 100%)!important}
+#clouds{position:fixed;inset:0;pointer-events:none;z-index:2;overflow:hidden}
+#clouds span{position:absolute;display:block;background:rgba(255,255,255,.72);border-radius:999px;filter:blur(.2px);box-shadow:18px 6px 0 0 rgba(255,255,255,.82),-20px 8px 0 0 rgba(255,255,255,.68),2px -10px 0 4px rgba(255,255,255,.76)}
+#clouds span:nth-child(1){width:78px;height:30px;left:12%;top:14%;opacity:.7}
+#clouds span:nth-child(2){width:96px;height:34px;left:72%;top:11%;opacity:.78}
+#clouds span:nth-child(3){width:64px;height:26px;left:82%;top:23%;opacity:.55}
+#clouds span:nth-child(4){width:82px;height:28px;left:29%;top:8%;opacity:.5}
+
+
+/* V0.8: cozy village without overexposure; accessible cozy-game styling. */
+#intro{max-width:310px!important;background:rgba(250,246,233,.91)!important}
+header{background:rgba(250,246,233,.83)!important}
+#directory,#detail{background:#FAF5E9!important}
+#open-directory{background:#758E67!important;border-color:#758E67!important}
+.tag{background:rgba(249,245,231,.94)!important}
+#clouds{opacity:.5}
+#skywash{opacity:.34}
+#hint{position:fixed;top:110px;left:29px;z-index:3;font:500 11px/1.5 'Noto Sans TC',sans-serif;letter-spacing:.05em;color:#776B56;background:rgba(250,245,230,.78);padding:6px 10px;border-radius:999px;border:1px solid rgba(146,126,93,.18);pointer-events:none}
+@media (max-width:640px){#hint{left:14px;top:99px;font-size:10px}#intro{left:12px;bottom:12px;max-width:220px;padding:10px 12px!important}#intro b{font-size:13px!important}#intro p{font-size:10px!important}#open-directory{right:12px;top:18px;padding:7px 12px!important}header{left:12px;top:15px;padding:7px 10px}header h1{font-size:20px}}
+
+/* V1.0 — lively saturated island: vivid colors without washed-out light. */
+body{background:linear-gradient(180deg,#66AAFA 0%,#8CCDF8 43%,#B8E9F3 100%)!important}
+#skywash{opacity:.12!important}
+#clouds{opacity:.64!important}
+#open-directory{background:#55B965!important;border-color:#55B965!important;color:#fff!important;box-shadow:0 8px 22px rgba(31,121,85,.24)!important}
+.tag.on{background:#42A755!important;border-color:#42A755!important;color:#fff!important}
+.filter.active{background:#DC795B!important;border-color:#DC795B!important}
+#intro{background:rgba(255,249,229,.95)!important}
+header{background:rgba(255,249,229,.92)!important}
+#hint{color:#6B5948;background:rgba(255,247,225,.9)}
+</style>
+</head>
+<body>
+<div id="skywash" aria-hidden="true"></div>
+<div id="clouds" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+<header><h1>溪北散策</h1><p>台南，不只有舊城。</p></header>
+<section id="panel" aria-live="polite"></section>
+<div id="hint">✦ 旋轉島嶼 · 發現小鎮日常</div>
+<div id="intro"><b>每個小鎮，都有故事。</b><p>轉動島嶼，沿著小路探索溪北的日常。點擊鄉鎮讀故事。場景是文化意象，不是精確地圖。</p></div>
+<button id="open-directory" aria-controls="directory" aria-expanded="false">景點索引 · 15</button>
+<aside id="directory" hidden aria-label="景點索引">
+ <div class="directory-head"><div><h2>景點索引</h2><p class="subline">11 個鄉鎮 · 15 處候選景點</p></div><button class="icon-button" id="close-directory" aria-label="關閉索引">×</button></div>
+ <input id="query" placeholder="搜尋景點、行政區、文化主題" aria-label="搜尋景點">
+ <div id="filters" aria-label="地區篩選"></div><div id="list"></div>
+</aside>
+<article id="detail" hidden aria-live="polite"></article>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+var P={paper:'#FFF5E3',matcha:'#62C961',field2:'#4CB64E',field3:'#81D769',stubble:'#E0D46E',hill:'#49A65D',soil:'#8B755E',sand:'#EAD092',sea:'#53BCD5',seaDeep:'#269FC6',sky:'#69ABF6',coast:'#F8E8BE',red:'#E36A4D',roof:'#685C55',stone:'#F0DBBC',salt:'#FAF5E7',pan:'#BCE4E0',water:'#4BBBC4',brick:'#DC8057',wood:'#A7744F',ink:'#3A3833',lotus:'#FF81A4',pomelo:'#F3D341',shadow:'#6F9B9A'};
+var DISTRICTS=[{"id":"xy","name":"下營","scenePosition":{"x":0,"z":-2.5},"model":"xiaying","description":"北極殿・地方信仰"},{"id":"ys","name":"鹽水","scenePosition":{"x":-2.5,"z":-5.4},"model":"houbi","description":"月津港・港鎮記憶"},{"id":"xyg","name":"新營","scenePosition":{"x":-0.3,"z":-7.4},"model":"jiali","description":"糖業・五分車"},{"id":"hb","name":"後壁","scenePosition":{"x":2.6,"z":-6},"model":"houbi","description":"農村・菁寮"},{"id":"ly","name":"柳營","scenePosition":{"x":5,"z":-2.7},"model":"guantian","description":"埤塘與水岸"},{"id":"bh","name":"白河","scenePosition":{"x":4.6,"z":-8.2},"model":"baihe","description":"關子嶺・水火同源"},{"id":"ds","name":"東山","scenePosition":{"x":8.3,"z":-5.2},"model":"dongshan","description":"山城與咖啡"},{"id":"xj","name":"學甲","scenePosition":{"x":-4,"z":-2},"model":"xuejia","description":"保生大帝信仰"},{"id":"bm","name":"北門","scenePosition":{"x":-8.4,"z":-3.4},"model":"beimen","description":"鹽業文化"},{"id":"jj","name":"將軍","scenePosition":{"x":-8.4,"z":3.6},"model":"jiali","description":"海岸聚落"},{"id":"gt","name":"官田","scenePosition":{"x":6.4,"z":0.6},"model":"guantian","description":"水利・農業"}];
+var ATTRACTIONS=[{"id":"xiaying-001","districtId":"xy","name":"下營北極殿","category":"宗教文化","summary":"下營香、玄天上帝信仰與歲幣習俗","address":null,"geoCoordinates":{"lat":null,"lng":null},"verificationStatus":"待詳細查證","visitStatus":"未記錄","sources":[],"stories":["story-xiaying-coin","story-xiaying-incense"]},{"id":"xiaying-002","districtId":"xy","name":"顏水龍紀念公園","category":"藝術文化","summary":"從地方藝術家與公共藝術認識下營","address":null,"geoCoordinates":{"lat":null,"lng":null},"verificationStatus":"待詳細查證","visitStatus":"未記錄","sources":[],"stories":[]},{"id":"xiaying-003","districtId":"xy","name":"下營產業文化展示館","category":"地方產業","summary":"地方產業與生活文化的展示空間","address":null,"geoCoordinates":{"lat":null,"lng":null},"verificationStatus":"待詳細查證","visitStatus":"未記錄","sources":[],"stories":[]},{"id":"yanshui-001","districtId":"ys","name":"月津港","category":"水岸文化","summary":"從水岸認識鹽水的港鎮記憶","address":null,"geoCoordinates":{"lat":null,"lng":null},"verificationStatus":"待詳細查證","visitStatus":"未記錄","sources":[],"stories":[]},{"id":"yanshui-002","districtId":"ys","name":"鹽水八角樓","category":"歷史建築","summary":"從歷史建築認識昔日鹽水","address":null,"geoCoordinates":{"lat":null,"lng":null},"verificationStatus":"待詳細查證","visitStatus":"未記錄","sources":[],"stories":[]},{"id":"xinying-001","districtId":"xyg","name":"新營鐵道文化園區","category":"產業記憶","summary":"以糖業鐵道探索地方產業記憶","address":null,"geoCoordinates":{"lat":null,"lng":null},"verificationStatus":"待詳細查證","visitStatus":"未記錄","sources":[],"stories":[]},{"id":"houbi-001","districtId":"hb","name":"菁寮老街","category":"農村聚落","summary":"走入老街與農村聚落","address":null,"geoCoordinates":{"lat":null,"lng":null},"verificationStatus":"待詳細查證","visitStatus":"未記錄","sources":[],"stories":[]},{"id":"liuying-001","districtId":"ly","name":"德元埤荷蘭村","category":"自然地景","summary":"沿著埤塘觀察地方水岸景觀","address":null,"geoCoordinates":{"lat":null,"lng":null},"verificationStatus":"待詳細查證","visitStatus":"未記錄","sources":[],"stories":[]},{"id":"baihe-001","districtId":"bh","name":"水火同源","category":"自然地景","summary":"認識白河的特殊自然地景","address":null,"geoCoordinates":{"lat":null,"lng":null},"verificationStatus":"待詳細查證","visitStatus":"未記錄","sources":[],"stories":[]},{"id":"dongshan-001","districtId":"ds","name":"175東山咖啡公路","category":"地方產業","summary":"沿著山線認識東山咖啡文化","address":null,"geoCoordinates":{"lat":null,"lng":null},"verificationStatus":"待詳細查證","visitStatus":"未記錄","sources":[],"stories":[]},{"id":"xuejia-001","districtId":"xj","name":"學甲慈濟宮","category":"宗教文化","summary":"以廟宇了解地方信仰文化","address":null,"geoCoordinates":{"lat":null,"lng":null},"verificationStatus":"待詳細查證","visitStatus":"未記錄","sources":[],"stories":[]},{"id":"beimen-001","districtId":"bm","name":"井仔腳瓦盤鹽田","category":"鹽業文化","summary":"認識傳統鹽田與海岸產業","address":null,"geoCoordinates":{"lat":null,"lng":null},"verificationStatus":"待詳細查證","visitStatus":"未記錄","sources":[],"stories":[]},{"id":"beimen-002","districtId":"bm","name":"北門遊客中心","category":"鹽業文化","summary":"以遊客中心為入口認識濱海風貌","address":null,"geoCoordinates":{"lat":null,"lng":null},"verificationStatus":"待詳細查證","visitStatus":"未記錄","sources":[],"stories":[]},{"id":"jiangjun-001","districtId":"jj","name":"馬沙溝3D彩繪村","category":"社區藝術","summary":"從地方藝術探索海岸聚落","address":null,"geoCoordinates":{"lat":null,"lng":null},"verificationStatus":"待詳細查證","visitStatus":"未記錄","sources":[],"stories":[]},{"id":"guantian-001","districtId":"gt","name":"烏山頭水庫風景區","category":"水利文化","summary":"從水庫認識地方水利與農業發展","address":null,"geoCoordinates":{"lat":null,"lng":null},"verificationStatus":"待詳細查證","visitStatus":"未記錄","sources":[],"stories":[]}];
+var STORIES=[{"id":"story-xiaying-coin","attractionId":"xiaying-001","title":"一枚歲幣，迎接新的一年","type":"在地記憶","body":"農曆新年到下營北極殿領歲幣，是我們家每年的習慣。歲幣上印著當年的生肖圖案。拿到歲幣時，總有一種迎接新年、祈願平安順利的感覺。對我來說，這也是下營廟埕文化的一部分。","provenance":"策展者親述，2026 年整理"},{"id":"story-xiaying-incense","attractionId":"xiaying-001","title":"三月瘋犁轎子","type":"在地觀察／待補文史來源","body":"下營人常說：「三月瘋犁轎子。」下營香是地方每三年一科的遶境祭典。從這句熟悉的在地說法，可以感受到祭典在地方生活中的位置。關於犁轎技藝與祭典歷史，後續將補充官方或地方文史來源。","provenance":"在地說法與策展者提供資訊；歷史細節待查證"}];
+var DATA=DISTRICTS.map(function(d){return {id:d.id,n:d.name,t:d.description,x:d.scenePosition.x,z:d.scenePosition.z,b:({xy:xiaying,ys:houbi,xyg:jiali,hb:houbi,ly:guantian,bh:baihe,ds:dongshan,xj:xuejia,bm:beimen,jj:jiali,gt:guantian})[d.id]}});
+var C={};function M(c){return C[c]||(C[c]=new THREE.MeshStandardMaterial({color:c,flatShading:true,roughness:1,metalness:0}))}
+function bx(g,w,h,d,c,x,y,z){var m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),M(c));m.position.set(x,y+h/2,z);g.add(m);return m}
+function cn(g,r,h,c,x,y,z,s,sx,sz){var ge=new THREE.ConeGeometry(r,h,s||6);if(s===4)ge.rotateY(Math.PI/4);var m=new THREE.Mesh(ge,M(c));m.position.set(x,y+h/2,z);m.scale.set(sx||1,1,sz||1);g.add(m);return m}
+function cy(g,rt,rb,h,c,x,y,z,s){var m=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,s||6),M(c));m.position.set(x,y+h/2,z);g.add(m);return m}
+function pr(g,w,h,d,c,x,y,z){var sh=new THREE.Shape([new THREE.Vector2(-w/2,0),new THREE.Vector2(w/2,0),new THREE.Vector2(0,h)]);var ge=new THREE.ExtrudeGeometry(sh,{depth:d,bevelEnabled:false});ge.translate(0,0,-d/2);var m=new THREE.Mesh(ge,M(c));m.position.set(x,y,z);g.add(m);return m}
+function temple(g,x,z,s){var t=new THREE.Group();bx(t,1.5,.1,1.2,P.stone,0,0,0);bx(t,1,.45,.8,P.red,0,.1,.05);cn(t,1,.4,P.roof,0,.55,.05,4,.78,.62);bx(t,.5,.22,.4,P.red,0,.9,.05);cn(t,1,.32,P.roof,0,1.12,.05,4,.46,.38);bx(t,.22,.3,.04,P.ink,0,.1,.46);t.position.set(x,0,z);t.scale.setScalar(s||1);g.add(t);return t}
+function tree(g,x,z,c,f){cy(g,.05,.07,.35,P.wood,x,0,z,5);var l=new THREE.Mesh(new THREE.IcosahedronGeometry(.32,0),M(c));l.position.set(x,.55,z);g.add(l);if(f)for(var i=0;i<4;i++){var o=new THREE.Mesh(new THREE.IcosahedronGeometry(.07,0),M(f));var a=i*1.6;o.position.set(x+Math.cos(a)*.3,.5+(i%2)*.15,z+Math.sin(a)*.3);g.add(o)}}
+function pond(g,x,z,r,c){var m=cy(g,r,r,.04,c||P.water,x,0,z,8);return m}
+function ic(g,r,c,x,y,z,sx,sy,sz){var m=new THREE.Mesh(new THREE.IcosahedronGeometry(r,0),M(c));m.position.set(x,y,z);m.scale.set(sx||1,sy||1,sz||1);g.add(m);return m}
+function XY(g){var T='#8E3A2A',G='#D9A441',L='#E6DEC9';
+ bx(g,3.4,.08,2.8,P.stone,0,0,0);bx(g,3,.08,2.4,L,0,.08,0);bx(g,1.3,.1,.3,L,0,0,1.35);bx(g,1.3,.05,.3,P.stone,0,0,1.62);
+ bx(g,2,.7,1.3,P.red,0,.16,-.1);
+ [-.65,-.22,.22,.65].forEach(function(x){cy(g,.06,.07,.7,T,x,.16,.72,6)});
+ bx(g,.5,.5,.05,'#5A2A20',0,.16,.57);bx(g,1.7,.06,.1,G,0,.86,.72);
+ cn(g,1,.5,P.roof,0,.92,-.05,4,1.8,1.3);
+ [-1,1].forEach(function(a){[-1,1].forEach(function(b){cn(g,.09,.3,G,a*1.22,.9,b*.85-.05,4)})});
+ bx(g,1,.4,.6,P.red,0,1.05,-.1);cn(g,1,.42,P.roof,0,1.4,-.1,4,1.15,.8);cn(g,.07,.25,G,0,1.82,-.1,5);
+ cy(g,.14,.18,.22,G,0,0,2.1,6);
+ [-1.2,1.2].forEach(function(x){cy(g,.02,.02,.7,P.wood,x,0,1.9,4);cy(g,.12,.12,.18,P.red,x,.7,1.9,6)});
+ var s=new THREE.Group(),B='#3E4A5A';bx(s,1.1,.15,1.1,P.stone,0,0,0);bx(s,.8,.15,.8,L,0,.15,0);cn(s,.5,1,B,0,.3,0,6);cy(s,.34,.4,.25,B,0,.9,0,6);ic(s,.23,'#D9B38C',0,1.38,0);cn(s,.22,.22,G,0,1.55,0,6);bx(s,.06,1.1,.06,G,0,.35,.4);ic(s,.2,'#5E7A55',0,.38,.75,1,.5,1.3);ic(s,.08,'#5E7A55',0,.4,1.05);
+ s.position.set(2.6,0,-1.2);s.scale.setScalar(1.4);g.add(s)}
+function xiaying(g){XY(g);
+ bx(g,.22,.1,.14,'#FFFDF6',-2.5,0,.9);cy(g,.025,.035,.3,'#FFFDF6',-2.42,.08,.9,5);bx(g,.07,.04,.07,'#D9A441',-2.38,.38,.9);bx(g,.22,.1,.14,'#FFFDF6',-2.9,0,.7)}
+/* detailed spots: these later declarations replace the simple versions above */
+function hall(g,k,o){o=o||{};var s=new THREE.Group(),T='#8E3A2A',G='#D9A441',L='#E6DEC9',W=o.wall||P.red;
+ bx(s,3,.08,2.4,P.stone,0,0,0);bx(s,2.6,.08,2,L,0,.08,0);bx(s,1.2,.1,.3,L,0,0,1.15);bx(s,1.8,.62,1.1,W,0,.16,-.1);
+ [-.55,-.18,.18,.55].forEach(function(x){cy(s,.055,.065,.62,T,x,.16,.6,6)});bx(s,.44,.44,.05,'#5A2A20',0,.16,.47);bx(s,1.5,.06,.1,G,0,.78,.62);
+ cn(s,1,.45,P.roof,0,.84,-.05,4,1.6,1.1);[-1,1].forEach(function(a){[-1,1].forEach(function(b){cn(s,.08,.26,G,a*1.08,.82,b*.72-.05,4)})});
+ bx(s,.9,.36,.5,W,0,.95,-.1);cn(s,1,.38,P.roof,0,1.27,-.1,4,1.02,.68);cn(s,.06,.22,G,0,1.62,-.1,5);
+ s.position.set(o.x||0,0,o.z||0);s.scale.setScalar(k);g.add(s);return s}
+function fruitTree(g,x,z,c,f,n){cy(g,.05,.07,.4,P.wood,x,0,z,5);ic(g,.38,c,x,.7,z);for(var i=0;i<n;i++){var a=i*2.1+x;ic(g,.1,f,x+Math.cos(a)*.3,.55+(i%2)*.2,z+Math.sin(a)*.3)}}
+function madou(g){hall(g,.9,{x:0,z:-.4});[[-2,.9],[-1.4,1.8],[1.6,1.6],[2.2,.5],[-2.1,-.9],[2.1,-1]].forEach(function(p){fruitTree(g,p[0],p[1],P.field2,P.pomelo,4)});bx(g,.45,.2,.32,P.wood,.5,0,1.7);for(var i=0;i<3;i++)ic(g,.12,P.pomelo,.35+i*.17,.3,1.7)}
+function xuejia(g){hall(g,.95,{x:0,z:-.7});[-.8,-.27,.27,.8].forEach(function(x){cy(g,.05,.06,.7,'#8E3A2A',x,0,1.3,6)});bx(g,1.9,.08,.14,'#D9A441',0,.7,1.3);cn(g,1,.3,P.roof,0,.78,1.3,4,1.45,.38);
+ [-1,1].forEach(function(s){ic(g,.13,P.stone,s*.55,.22,1.75,1,1.1,1.3);ic(g,.09,P.stone,s*.55,.4,1.85)});
+ for(var i=0;i<3;i++){var x=-1.5+i*.3;cy(g,.015,.015,1.1,P.wood,x-.45+i*.0,0,1.9+i*.2,4);bx(g,.3,.18,.02,i==1?'#D9A441':P.red,x-.3,.8,1.9+i*.2)}}
+function beimen(g){var i,j;for(i=0;i<4;i++)for(j=0;j<3;j++){bx(g,.76,.05,.56,'#B9AE98',i*.8-1.2,0,j*.6-.4);bx(g,.66,.07,.46,(i+j)%2?P.salt:P.pan,i*.8-1.2,0,j*.6-.4)}
+ [[0,0],[2,1],[3,2]].forEach(function(p){cn(g,.2,.25,P.salt,p[0]*.8-1.2,.07,p[1]*.6-.4,6)});
+ bx(g,.8,.45,.6,P.stone,1.9,0,1.4);pr(g,.9,.35,.7,P.roof,1.9,.45,1.4);
+ var w=new THREE.Group();cy(w,.04,.04,.7,P.wood,0,0,0,5).rotation.z=Math.PI/2;for(i=0;i<6;i++){var a=i/6*Math.PI*2;var b=bx(w,.07,.5,.04,P.wood,0,0,0);b.position.set(0,.2+Math.sin(a)*.25*0+0,0);b.rotation.z=a;b.position.set(0,.45+Math.cos(a)*.25*0,0)}w.position.set(-1.8,0,1.5);g.add(w);
+ cy(g,.03,.03,.5,P.wood,-1.8,0,1.5,5);cy(g,.3,.3,.06,P.wood,-1.8,.45,1.5,8).rotation.z=Math.PI/2}
+function qigu(g){cn(g,1.2,1.15,P.salt,.5,0,-.5,7);cn(g,.6,.7,'#E4E1D6',-.5,0,-.2,6);cn(g,.45,.5,P.salt,1.3,0,.1,6);bx(g,.3,.05,.3,P.wood,.5,1.12,-.5);cy(g,.015,.015,.4,P.wood,.5,1.15,-.5,4);bx(g,.2,.12,.02,P.red,.6,1.45,-.5);
+ pond(g,-.4,1.8,1.3,P.water);for(var i=0;i<5;i++){cy(g,.015,.015,.4,P.wood,-1.1+i*.2,.04,2.2,4);cy(g,.015,.015,.4,P.wood,-1.1+i*.2,.04,2.4,4)}bx(g,1,.03,.06,P.wood,-.7,.35,2.2);bx(g,1,.03,.06,P.wood,-.7,.35,2.4);
+ [[.5,2.3],[.9,1.6]].forEach(function(p){cy(g,.02,.04,.3,P.wood,p[0],.04,p[1],4);ic(g,.2,'#6F8558',p[0],.5,p[1])});
+ for(var k=0;k<3;k++){var b=new THREE.Group();ic(b,.1,'#FFFDF6',0,.22,0,1.3,.8,.8);cy(b,.012,.012,.2,P.ink,0,0,0,4);bx(b,.14,.03,.07,P.ink,.15,.26,0);ic(b,.05,'#FFFDF6',.11,.3,0);b.position.set(1.4-k*.4,.05,2+k*.1);b.rotation.y=k;g.add(b)}}
+function jiali(g){bx(g,2.2,.55,.9,P.brick,0,0,0);for(var i=0;i<4;i++)pr(g,.55,.3,.92,P.roof,-.82+i*.55,.55,0);bx(g,.6,.7,.7,P.brick,-.7,0,1.1);pr(g,.7,.3,.72,P.roof,-.7,.7,1.1);
+ cy(g,.1,.15,1.9,P.brick,1.5,0,-.5,8);bx(g,.36,.08,.36,P.ink,1.5,1.9,-.5);bx(g,.34,.1,.34,P.stone,1.5,1.5,-.5);
+ cy(g,.18,.18,.3,'#6F8FA0',1.5,.7,.9,8);cy(g,.03,.03,.7,P.wood,1.35,0,.9,4);cy(g,.03,.03,.7,P.wood,1.65,0,.9,4);
+ bx(g,3.2,.03,.06,P.ink,-.2,0,2);bx(g,3.2,.03,.06,P.ink,-.2,0,2.25);for(var j=0;j<9;j++)bx(g,.05,.02,.34,P.wood,-1.7+j*.35,0,2.12);
+ var t=new THREE.Group();bx(t,.55,.22,.28,P.ink,0,.08,0);cy(t,.12,.12,.34,P.ink,.1,.1,0,8).rotation.z=Math.PI/2;cy(t,.05,.04,.22,P.ink,.28,.3,0,6);bx(t,.22,.2,.28,P.red,-.2,.3,0);bx(t,.6,.04,.34,P.roof,-.2,.5,0);t.position.set(.5,.0,2.12);g.add(t)}
+function guantian(g){pond(g,0,0,1.7,P.water);for(var i=0;i<26;i++){var a=i*2.4,r=.2+((i*37)%10)/10*1.4;var l=cy(g,.2,.2,.02,i%3?P.field2:'#7F9A66',Math.cos(a)*r,.04,Math.sin(a)*r,6);l.rotation.y=i}
+ var b=cy(g,.38,.28,.16,P.wood,.5,.04,.4,8);for(var k=0;k<4;k++)ic(g,.07,'#5B3D4A',.4+k*.08,.28,.4+(k%2)*.1);
+ var j=new THREE.Group();ic(j,.07,'#8C6A4A',0,.1,0,1.4,.9,.9);ic(j,.04,'#FFFDF6',.08,.16,0);cy(j,.01,.01,.12,P.ink,0,0,0,4);bx(j,.3,.02,.03,P.ink,-.22,.1,0);j.position.set(-.6,.08,-.5);g.add(j);
+ for(var s=0;s<5;s++){bx(g,.18,.04,.18,P.field3,-1.7+s*.2,0,1.9)}}
+function houbi(g){var B=['#B26A4E','#D4C3A0','#9C5A44','#C8B48C'];for(var i=0;i<4;i++){var x=-1.5+i*.8,h=.55+(i%2)*.15;bx(g,.76,h,.8,B[i],x,0,-.5);bx(g,.76,.08,.82,P.stone,x,h,-.5);if(i%2)cn(g,.2,.15,P.stone,x,h+.08,-.5,4);[-.2,.2].forEach(function(d){bx(g,.1,.16,.02,P.ink,x+d,.3,-.09)});bx(g,.24,.28,.02,P.ink,x,0,-.09)}
+ for(var j=0;j<4;j++){var x2=-1.5+j*.8,h2=.5+(j%3)*.1;bx(g,.76,h2,.8,B[(j+2)%4],x2,0,1.2);bx(g,.76,.08,.82,P.stone,x2,h2,1.2);bx(g,.24,.28,.02,P.ink,x2,0,.79)}
+ bx(g,3.4,.02,.9,'#CDBF9F',-.1,0,.35);
+ bx(g,1.3,.03,.9,P.stone,0,0,2.2);for(var k=0;k<6;k++)bx(g,.05,.1,.05,'#C9B04E',-.55+k*.2,0,2.2);
+ cy(g,.015,.015,.5,P.wood,2.4,0,1.7,4);bx(g,.4,.015,.015,P.wood,2.4,.35,1.7);cn(g,.16,.12,P.wood,2.4,.5,1.7,6);ic(g,.07,'#D9B38C',2.4,.45,1.7)}
+function baihe(g){pond(g,0,0,1.7,P.water);bx(g,.4,.04,2.6,P.wood,-1.9,0,0);var i;for(i=0;i<10;i++)bx(g,.45,.02,.12,P.wood,-.6,.05,-1.2+i*.28);
+ for(i=0;i<16;i++){var a=i*2.1,r=.15+((i*29)%10)/10*1.3;if(Math.abs(Math.cos(a)*r+.6)<.3)continue;var x=Math.cos(a)*r,z=Math.sin(a)*r;cy(g,.015,.015,.4,'#6F8558',x,.02,z,4);cy(g,.3,.3,.03,i%2?P.field2:'#7F9A66',x,.04,z,7);
+ if(i%3==0){cy(g,.015,.015,.6,'#6F8558',x+.2,.02,z+.1,4);cn(g,.12,.1,P.lotus,x+.2,.62,z+.1,7);cn(g,.07,.1,'#F2D9D4',x+.2,.66,z+.1,6)}else if(i%3==1){cy(g,.012,.012,.5,'#6F8558',x-.2,.02,z,4);cn(g,.05,.14,P.lotus,x-.2,.52,z,5)}}}
+function dongshan(g){var r=[1.5,1.1,.7],h=[.45,.4,.45],y=0,i,k;for(i=0;i<3;i++){cy(g,r[i]*.9,r[i],h[i],i%2?'#8DA06F':P.hill,0,y,0,8);y+=h[i]}
+ for(i=0;i<3;i++)for(k=0;k<7-i*2;k++){var a=k/(7-i*2)*Math.PI*2+i;var rr=r[i]*.72;var yy=i==0?.45:i==1?.85:1.3;if(i==2)rr=.35;var sx=Math.cos(a)*rr,sz=Math.sin(a)*rr;ic(g,.13,'#5F7A4C',sx,yy+.08,sz,1,.8,1);ic(g,.035,'#B4433C',sx+.06,yy+.15,sz+.05)}
+ bx(g,.7,.4,.5,P.stone,.1,1.35,0);pr(g,.8,.3,.52,P.wood,.1,1.75,0);bx(g,.1,.3,.1,P.brick,.35,1.75,-.1);bx(g,.16,.16,.02,P.ink,.1,1.4,.26);
+ cy(g,.015,.015,.5,P.wood,-.5,1.35,.3,4);cy(g,.1,.08,.12,'#FFFDF6',-.5,1.8,.3,7);bx(g,.05,.07,.02,'#FFFDF6',-.38,1.82,.3)}
+
+var cv=document.createElement('canvas');document.body.insertBefore(cv,document.body.firstChild);
+var R=new THREE.WebGLRenderer({canvas:cv,antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,2));R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;R.toneMapping=THREE.NoToneMapping;R.outputEncoding=THREE.sRGBEncoding;
+var S=new THREE.Scene();S.background=new THREE.Color(P.sky);S.fog=new THREE.Fog(P.sky,75,140);
+var cam=new THREE.PerspectiveCamera(36,1,.1,200);
+S.add(new THREE.HemisphereLight('#FFF8E4','#799AA2',.63));
+var sun=new THREE.DirectionalLight('#FFF5E5',.71);sun.position.set(-14,23,12);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);var sc=sun.shadow.camera;sc.left=-18;sc.right=18;sc.top=18;sc.bottom=-18;sc.far=60;sun.shadow.radius=4;S.add(sun);
+var rim=new THREE.DirectionalLight('#B9D7F0',.12);rim.position.set(16,10,-14);S.add(rim);
+var sea=new THREE.Mesh(new THREE.CircleGeometry(92,72),M(P.sea));sea.rotation.x=-Math.PI/2;sea.receiveShadow=true;S.add(sea);
+var seaRing=new THREE.Mesh(new THREE.RingGeometry(26,52,80),new THREE.MeshLambertMaterial({color:P.seaDeep,transparent:true,opacity:.16,side:THREE.DoubleSide}));seaRing.rotation.x=-Math.PI/2;seaRing.position.y=.01;S.add(seaRing);
+function outline(k){var pts=[];for(var i=0;i<56;i++){var a=i/56*Math.PI*2;var r=1+.07*Math.sin(3*a+.5)+.04*Math.sin(5*a+1.3)+.02*Math.sin(9*a);pts.push(new THREE.Vector2(Math.cos(a)*12.6*r*k,Math.sin(a)*10.6*r*k))}return new THREE.Shape(pts)}
+var islandShadowGeo=new THREE.ShapeGeometry(outline(1.03));islandShadowGeo.rotateX(-Math.PI/2);var islandShadow=new THREE.Mesh(islandShadowGeo,new THREE.MeshBasicMaterial({color:P.shadow,transparent:true,opacity:.12}));islandShadow.position.set(.55,.02,.8);S.add(islandShadow);
+function slab(k,h,c,y,b){var ge=new THREE.ExtrudeGeometry(outline(k),{depth:h,bevelEnabled:true,bevelSegments:2,steps:1,bevelSize:b==null?.11:b,bevelThickness:Math.min(.08,h*.55)});ge.rotateX(-Math.PI/2);var m=new THREE.Mesh(ge,M(c));m.position.y=y;m.receiveShadow=true;m.castShadow=true;S.add(m)}
+slab(1.08,.18,P.coast,.0,.08);slab(1.045,.24,P.sand,.06,.07);slab(1.0,.38,P.soil,.07,.09);slab(.992,.12,P.matcha,.43,.05);
+var shoreLine=new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(outline(1.023).getPoints(100).map(function(v){return new THREE.Vector3(v.x,.465,v.y)})),new THREE.LineBasicMaterial({color:0xF5EEE1,transparent:true,opacity:.78}));S.add(shoreLine);
+var TOP=.52;
+function inside(x,z){return Math.pow(x/(12.6*.9),2)+Math.pow(z/(10.6*.88),2)<1}
+var seed=7;function rnd(){seed=(seed*16807)%2147483647;return seed/2147483647}
+var fc=[P.matcha,P.field2,P.field3,P.stubble];
+for(var fx=-9;fx<=9.5;fx+=1.45)for(var fz=-8;fz<=8;fz+=1.45){if(!inside(fx,fz))continue;var near=DATA.some(function(d){return Math.hypot(d.x-fx,d.z-fz)<2.5});if(near||fx<-6.5||fx>7.8)continue;var f=new THREE.Mesh(new THREE.BoxGeometry(1.28,.03,1.28),M(fc[Math.floor(rnd()*4)]));f.position.set(fx,TOP+.015,fz);f.receiveShadow=true;S.add(f)}
+[[10.3,-7.4,1.9,1.6],[8.6,-8.4,1.4,1.2],[11,-3.4,1.5,1.2]].forEach(function(h){var g=new THREE.Group();cn(g,h[2],h[3]*2.2,P.hill,0,0,0,7);g.position.set(h[0],TOP,h[1]);S.add(g)});
+
+/* V0.6 art direction: restrained handmade miniature, designed from geometric forms. */
+function ornament(g,x,y,z,r,c){
+ var o=new THREE.Mesh(new THREE.IcosahedronGeometry(r,1),M(c));
+ o.position.set(x,y,z);o.castShadow=true;g.add(o);return o;
+}
+function twig(g,x,z,s){
+ cy(g,.028*s,.04*s,.34*s,P.wood,x,0,z,6);
+ var crown=ornament(g,x,.54*s,z,.34*s,P.field2);
+ crown.scale.set(1.05,.85,1.12);
+ ornament(g,x-.19*s,.67*s,z+.07*s,.16*s,P.matcha);
+ ornament(g,x+.17*s,.6*s,z-.13*s,.14*s,'#409C50');
+}
+function hedge(g,x,z,len,axis){
+ for(var i=0;i<len;i++){
+  var dx=axis==='z'?0:i*.24,dz=axis==='z'?i*.24:0;
+  var b=ornament(g,x+dx,.16,z+dz,.19,i%3===0?'#469E54':'#56BA69');
+  b.scale.set(1,.72,1);
+ }
+}
+function grainPatch(g,x,z,w,d){
+ bx(g,w,.028,d,'#E1CE69',x,0,z);
+ var rows=Math.max(2,Math.floor(w/.18));
+ for(var i=0;i<rows;i++){
+  var xx=x-w/2+(i+.5)*w/rows;
+  bx(g,.04,.032,d*.86,i%3===0?'#58AF56':'#78CE67',xx,.035,z);
+ }
+}
+function brickWalk(g,x,z,w,l){
+ bx(g,w,.032,l,'#DCCBB2',x,0,z);
+ for(var k=0;k<Math.floor(l/.36);k++){
+  bx(g,w*.88,.007,.014,'#BBAF98',x,.034,z-l/2+.18+k*.36);
+ }
+}
+function streamCurve(g,coords,width,c){
+ var p=coords.map(function(v){return new THREE.Vector3(v[0],.055,v[1])});
+ var line=new THREE.CatmullRomCurve3(p);
+ var n=36,verts=[],ind=[];
+ for(var i=0;i<=n;i++){
+  var t=i/n,pt=line.getPoint(t),dir=line.getTangent(t),nx=-dir.z,nz=dir.x;
+  verts.push(pt.x+nx*width,pt.y,pt.z+nz*width,pt.x-nx*width,pt.y,pt.z-nz*width);
+  if(i<n){var b=i*2;ind.push(b,b+1,b+2,b+1,b+3,b+2)}
+ }
+ var geom=new THREE.BufferGeometry();geom.setAttribute('position',new THREE.Float32BufferAttribute(verts,3));geom.setIndex(ind);geom.computeVertexNormals();
+ var m=new THREE.Mesh(geom,new THREE.MeshBasicMaterial({color:c||'#E8DABD',side:THREE.DoubleSide}));g.add(m);
+}
+function groundDetails(){
+ var deco=new THREE.Group();deco.position.y=TOP+.045;S.add(deco);
+ // A few trails communicate a walkable landscape without pretending geographic accuracy.
+ [
+  [[-7.3,-.8],[-5.9,-.15],[-4.4,.75],[-2.9,1.4]],
+  [[-.9,-4.4],[.6,-5],[1.55,-5.55],[3.2,-5.9]],
+  [[-1.2,2.1],[.1,2.7],[1.5,3.25],[2.8,3.8]],
+  [[3.1,-1.65],[4.45,-1.35],[5.65,-.8]],
+  [[4.5,-4.5],[5.6,-4],[6.9,-4.7]]
+ ].forEach(function(path){streamCurve(deco,path,.095,'#E1D2B1')});
+ // Small field plots: slightly varied crops and paths, not random confetti.
+ [
+  [-6.1,-.9,.8,.74],[-5.15,-.55,.7,.75],[-4.85,4.5,1.1,.9],[-3.75,5,1,.75],
+  [-1,5.7,.95,.75],[.2,6.2,.95,.78],[2.15,5.8,.92,.7],[4,4.3,1.05,.72],
+  [6.2,2.5,.78,.83],[6,4.9,1.0,.8],[5.8,-5.5,.9,.7]
+ ].forEach(function(p){grainPatch(deco,p[0],p[1],p[2],p[3])});
+ // Landscape groupings with purposeful negative space around landmarks.
+ [
+  [-6.2,1.2,.72],[-6.7,2.1,.6],[-3.2,5.2,.75],[-2.4,4.7,.65],[-1.25,2.9,.6],
+  [.9,6.1,.72],[2.1,4.6,.72],[3.35,3.3,.7],[4.5,2.5,.64],[5.8,3.5,.77],
+  [7.2,.7,.64],[7.2,-1.1,.6],[6.6,-6.8,.68],[-3.2,-3.7,.62],[-6.7,-5.5,.6]
+ ].forEach(function(p){twig(deco,p[0],p[1],p[2])});
+ // Bush clusters and farm boundaries, sparse enough to maintain legibility.
+ hedge(deco,-2.0,3.8,6,'x');hedge(deco,3.4,5.25,5,'x');
+ hedge(deco,-5.4,3.4,5,'z');hedge(deco,7.1,2.45,4,'z');
+ // Warm stone scatter on outer shoreline.
+ for(var i=0;i<64;i++){
+  var a=i*Math.PI*2/64,r=1+.07*Math.sin(3*a+.5)+.04*Math.sin(5*a+1.3)+.02*Math.sin(9*a);
+  var x=Math.cos(a)*12.6*r*.94,z=Math.sin(a)*10.6*r*.94;
+  var peb=ornament(deco,x,.045,z,.07+i%4*.017,i%3?'#CFC4A7':'#E2D5B8');
+  peb.scale.set(1.4,.5,.9);
+ }
+ // Fine creek reeds around pools; intentionally decorative rather than geospatial.
+ [ [-8.15,-2.3],[-7.75,-2.1],[-8.9,-4.7],[3.65,-8.3],[4.2,-8.9],[5.25,-8.5] ].forEach(function(p){
+  for(var i=0;i<3;i++)cn(deco,.042,.3,'#849A70',p[0]+i*.13,0,p[1]+(i%2)*.12,4,.5,1.5);
+ });
+}
+function decorateDistrict(g,d){
+ var id=d.id;
+ if(id==='xy'){
+  // Temple approach, compact lanterns and paired trees.
+  brickWalk(g,0,2.1,.8,1.75);
+  [-1,1].forEach(function(s){
+   cy(g,.045,.05,.44,P.wood,s*1.65,0,1.48,6);
+   cy(g,.14,.14,.22,'#B94D3B',s*1.65,.44,1.48,8);
+   cn(g,.13,.12,'#D8B95D',s*1.65,.68,1.48,5);
+   twig(g,s*2.25,.8,.7);
+  });
+  bx(g,1.35,.045,.09,'#E0BA61',0,.92,.81);
+  for(var i=0;i<6;i++)bx(g,.055,.13,.035,'#F0D3A0',-.62+i*.245,.94,.855);
+ }
+ if(id==='xyg'||id==='jj'){
+  bx(g,3.1,.06,.1,'#534F4A',-.08,0,2.55);bx(g,3.1,.06,.1,'#534F4A',-.08,0,2.85);
+  for(var j=0;j<9;j++)bx(g,.08,.025,.39,'#AC896B',-1.5+j*.34,0,2.7);
+  twig(g,-1.85,-1,.7);twig(g,2.15,-.4,.65);
+ }
+ if(id==='hb'||id==='ys'){
+  for(var k=0;k<7;k++){bx(g,.025,.025,.52,'#D0B38C',-1.8+k*.6,0,2.5)}
+  twig(g,2.15,1.15,.68);
+ }
+ if(id==='bm'){
+  for(var k=0;k<5;k++){
+   bx(g,.09,.022,2.0,'#EAE5D9',-1.75+k*.78,.08,.55);
+  }
+ }
+ if(id==='bh'||id==='ly'||id==='gt'){
+  for(var a=0;a<5;a++){
+   ornament(g,-1.9+a*.28,.11,1.95,.08,a%2?'#F78A9E':'#C9C285');
+  }
+ }
+ if(id==='ds'){
+  twig(g,-1.65,.65,.65);twig(g,1.65,1.2,.64);
+ }
+}
+
+
+function blossom(g,x,z,s,c1,c2){
+ cy(g,.01*s,.012*s,.14*s,P.wood,x,0,z,4);
+ for(var i=0;i<5;i++){
+  var a=i*Math.PI*2/5;
+  cn(g,.035*s,.03*s,i%2?c1:c2,x+Math.cos(a)*.048*s,.14*s,z+Math.sin(a)*.048*s,6);
+ }
+ cy(g,.015*s,.015*s,.022*s,'#F6E8A6',x,.145*s,z,6);
+}
+function blossomPatch(g,x,z,n,spread,c1,c2,s){
+ for(var i=0;i<n;i++){
+  var a=i*2.31,r=(i%5)/5*spread+0.02;
+  blossom(g,x+Math.cos(a)*r,z+Math.sin(a)*r,s||1,c1,c2);
+ }
+}
+function fence(g,x,z,count,axis){
+ for(var i=0;i<count;i++){
+  var dx=axis==='z'?0:i*.28,dz=axis==='z'?i*.28:0;
+  cy(g,.016,.02,.18,P.wood,x+dx,0,z+dz,4);
+  cy(g,.016,.02,.18,P.wood,x+dx+(axis==='z'?0:.18),0,z+dz+(axis==='z'?.18:0),4);
+  if(axis==='z'){bx(g,.04,.014,.2,'#D3B990',x+dx,.08,z+dz+.09);bx(g,.04,.014,.2,'#D3B990',x+dx,.14,z+dz+.09);}
+  else{bx(g,.2,.014,.04,'#D3B990',x+dx+.09,.08,z+dz);bx(g,.2,.014,.04,'#D3B990',x+dx+.09,.14,z+dz);}
+ }
+}
+function benchMini(g,x,z,r){
+ var b=new THREE.Group();
+ bx(b,.26,.03,.12,'#D3B990',0,0,0);bx(b,.26,.03,.04,'#D3B990',0,.14,-.04);
+ [-.1,.1].forEach(function(px){cy(b,.012,.012,.12,P.wood,px,0,-.03,4);cy(b,.012,.012,.12,P.wood,px,0,.03,4)});
+ b.position.set(x,0,z);b.rotation.y=r||0;g.add(b);
+}
+function lamp(g,x,z){
+ cy(g,.015,.02,.42,'#8D795B',x,0,z,5);
+ cy(g,.075,.085,.1,'#FFF5CC',x,.38,z,8);
+}
+function signpost(g,x,z){
+ cy(g,.018,.02,.24,P.wood,x,0,z,4);
+ bx(g,.18,.07,.03,'#F5E7BF',x,.18,z);
+ bx(g,.11,.015,.035,'#98B27B',x,.18,z+.03);
+}
+function cozyLifeSimDetails(){
+ var cozy=new THREE.Group();cozy.position.y=TOP+.05;S.add(cozy);
+ // plaza near the middle for a friendly town-core feeling
+ pond(cozy,.55,.45,1.18,'#EEE0C6');
+ for(var p=0;p<10;p++){var a=p*Math.PI*2/10;blossom(cozy,.55+Math.cos(a)*1.38,.45+Math.sin(a)*1.05,.92,p%2?'#FF8EAB':'#F9B95D','#F4E8C8');}
+ [0,Math.PI/2,Math.PI,-Math.PI/2].forEach(function(r,i){benchMini(cozy,.55+Math.cos(r)*1.6,.45+Math.sin(r)*1.18,r+Math.PI/2)});
+ signpost(cozy,-.28,.92);lamp(cozy,1.7,.1);lamp(cozy,-.52,.1);
+ // flower meadows around districts
+ [
+  [0.0,-.4,18,.52,'#FA83A3','#F6B74C'],[-2.7,-4.2,14,.45,'#E88FCC','#F5E7AA'],[-.1,-6.1,12,.42,'#F9B95D','#E9B3A5'],
+  [2.6,-4.9,14,.45,'#F4C7B4','#E8D9A5'],[4.8,-1.55,14,.43,'#DFA0E9','#F4D74F'],[-4.25,1.55,12,.4,'#F995AA','#F6D54D'],
+  [-6.7,3.45,13,.44,'#F1C1AD','#E6D08B'],[-7.8,-3.6,12,.4,'#F7D8A9','#F2BEBA'],[6.4,4.05,13,.46,'#F67F77','#F4D35E'],[6.55,-6.55,12,.4,'#F6CE4D','#E88FCC']
+ ].forEach(function(p){blossomPatch(cozy,p[0],p[1],p[2],p[3],p[4],p[5],.95)});
+ // fences and little paths around a few spots to make the island feel lived-in
+ fence(cozy,-5.95,4.05,6,'x');fence(cozy,-6.45,3.45,4,'z');
+ fence(cozy,4.95,-1.0,5,'x');fence(cozy,4.55,-1.55,4,'z');
+ fence(cozy,6.05,-6.05,4,'x');fence(cozy,-.55,-1.05,5,'x');
+ // tiny campsite / picnic accents
+ bx(cozy,.42,.03,.34,'#E0AFA0',-3.8,-.005,2.35);ic(cozy,.07,'#FFF3E0',-3.92,.08,2.24);ic(cozy,.07,'#FFF3E0',-3.7,.08,2.42);
+ pr(cozy,.36,.18,.22,'#D98A6E',-3.15,.01,2.0);
+ // more signposts to invite exploration
+ [[-2.3,-3.5],[2.2,-5.05],[4.35,4.1],[-7.45,-2.7],[5.65,-7.4]].forEach(function(s){signpost(cozy,s[0],s[1])});
+}
+
+
+/* V0.8 miniature village toolkit: shapes are original, handmade, and refer to local rural life. */
+function roundedTree(g,x,z,s,leaf){
+ var t=new THREE.Group();cy(t,.052,.064,.48,'#8F7250',0,0,0,7);
+ var y=.67;
+ [[-.17,0,.29],[.18,.02,.28],[0,.15,.32]].forEach(function(p,i){
+  var m=new THREE.Mesh(new THREE.IcosahedronGeometry(p[2],1),M(i===1?'#A9C481':leaf||'#8DAE76'));
+  m.position.set(p[0],y+p[1],0);m.scale.set(1,.87,1);m.castShadow=true;t.add(m);
+ });t.position.set(x,0,z);t.scale.setScalar(s);g.add(t);
+}
+function tinyHome(g,x,z,s,wall,roof){
+ var h=new THREE.Group();
+ bx(h,.80,.56,.70,wall||'#EBD5B4',0,0,0);
+ var rg=new THREE.ConeGeometry(.65,.42,4);rg.rotateY(Math.PI/4);
+ var rm=new THREE.Mesh(rg,M(roof||'#B66D5A'));rm.position.y=.78;rm.scale.set(1,1,.95);rm.castShadow=true;h.add(rm);
+ bx(h,.19,.31,.024,'#80644E',0,.02,.362);
+ [-.24,.24].forEach(function(px){bx(h,.13,.14,.025,'#A4C9C9',px,.29,.364);bx(h,.024,.15,.029,'#FFF7E8',px,.29,.388)});
+ bx(h,.09,.06,.10,'#EFCEAA',0,.22,.39);
+ h.position.set(x,0,z);h.rotation.y=0;h.scale.setScalar(s);g.add(h);
+ return h;
+}
+function planter(g,x,z,c){
+ cy(g,.16,.20,.16,'#BB8E6B',x,0,z,7);
+ for(var i=0;i<4;i++){var a=i*Math.PI/2;
+  var p=ic(g,.10,i%2?'#92B77F':c,x+Math.cos(a)*.09,.23,z+Math.sin(a)*.09);
+  p.scale.set(1.1,.7,1.1);
+ }
+}
+function marketBooth(g,x,z,s,awning){
+ var k=new THREE.Group();
+ bx(k,.65,.08,.42,'#BC9870',0,.36,0);
+ [-.26,.26].forEach(function(v){cy(k,.025,.03,.62,'#8A7255',v,0,-.17,5);cy(k,.025,.03,.62,'#8A7255',v,0,.17,5)});
+ bx(k,.82,.055,.55,awning||'#D59675',0,.72,0);
+ for(var i=0;i<5;i++)bx(k,.155,.025,.58,i%2?'#F5E8CF':awning||'#D59675',-.32+i*.16,.775,0);
+ for(var j=0;j<5;j++)ic(k,.065,j%2?'#7EA366':'#E6BD63',-.2+j*.1,.44,.05);
+ k.position.set(x,0,z);k.scale.setScalar(s||1);g.add(k);
+}
+function villageGarden(g,x,z){
+ bx(g,1.0,.03,.75,'#E5D8B4',x,0,z);
+ for(var a=0;a<3;a++)for(var b=0;b<4;b++){
+  var xx=x-.37+b*.24,zz=z-.23+a*.23;
+  cy(g,.022,.023,.12,'#78945F',xx,.04,zz,5);
+  ic(g,.064,(a+b)%2?'#E8B09F':'#E4CB7D',xx,.20,zz,1,.65,1);
+ }
+ fence(g,x-.5,z-.43,4,'x');
+}
+function roundPond(g,x,z,s){
+ var edge=cy(g,s+.085,s+.085,.055,'#D4C2A2',x,0,z,20);
+ var water=cy(g,s,s,.057,'#8EBABD',x,.025,z,20);
+ for(var i=0;i<5;i++){var a=i*1.26;var lx=x+Math.cos(a)*s*.7,lz=z+Math.sin(a)*s*.7;
+  var lily=cy(g,.10,.12,.01,'#7D9E73',lx,.063,lz,7);
+  if(i===1||i===3)ic(g,.04,'#E7B9C2',lx,.1,lz);
+ }
+ return water;
+}
+function villageMoment(g,x,z,kind){
+ var v=new THREE.Group();v.position.set(x,0,z);g.add(v);
+ if(kind==='homes'){
+  tinyHome(v,-.55,0,.75,'#EEDDBB','#B87860');tinyHome(v,.5,-.1,.68,'#F0DFCC','#849E83');
+  roundedTree(v,-1.25,-.3,.68);roundedTree(v,1.2,.3,.72);
+  villageGarden(v,.1,.95);benchMini(v,-.55,1.05,0);signpost(v,.95,1.06);
+ }else if(kind==='market'){
+  marketBooth(v,-.6,-.3,.8,'#E6B08E');marketBooth(v,.5,-.25,.8,'#9EBD9D');
+  bx(v,2.2,.025,.38,'#E2CFAD',-.05,0,.65);planter(v,-1.1,.75,'#94AF78');planter(v,1.0,.75,'#B1C783');
+  lamp(v,-1.1,-.45);lamp(v,1.0,-.45);
+ }else if(kind==='park'){
+  roundPond(v,0,-.1,.55);roundedTree(v,-1.1,-.3,.88);roundedTree(v,1.12,-.25,.76);
+  benchMini(v,-.7,.85,Math.PI/2);benchMini(v,.7,.85,-Math.PI/2);
+  blossomPatch(v,0,1.0,12,.55,'#E8ACAF','#F1DEA0',.8);
+ }else if(kind==='farm'){
+  grainPatch(v,-.45,-.25,.9,.8);grainPatch(v,.56,-.25,.9,.8);
+  fence(v,-1.0,-.85,8,'x');roundedTree(v,1.38,.65,.75);
+  marketBooth(v,-.25,1.0,.64,'#E0B68D');
+ }
+}
+function livingVillageClusters(){
+ var g=new THREE.Group();g.position.y=TOP+.072;S.add(g);
+ // Garden neighborhoods placed in open parts of the conceptual island.
+ villageMoment(g,-4.7,5.5,'homes');
+ villageMoment(g,-2.0,5.5,'market');
+ villageMoment(g,2.7,5.4,'farm');
+ villageMoment(g,6.75,2.75,'homes');
+ villageMoment(g,5.55,-5.8,'park');
+ villageMoment(g,-6.2,.85,'market');
+ villageMoment(g,-5.7,-5.8,'farm');
+ villageMoment(g,.5,3.2,'park');
+ // Small tree lanes frame the central walking paths but keep the map readable.
+ [[-1.6,4.2,.67],[-.9,4.55,.58],[1.0,4.9,.64],[1.85,4.4,.62],
+ [3.6,3.15,.7],[4.2,3.35,.62],[-3.65,3.65,.7],[-4.15,3.15,.6],
+ [-6.35,-1.25,.68],[-6.85,-.95,.6],[6.8,-2.8,.65],[7.4,-2.55,.58]]
+ .forEach(function(t){roundedTree(g,t[0],t[1],t[2])});
+ // Hand-crafted paths to knit together scenes, instead of random decoration.
+ [
+  [[-6.4,1.0],[-5.0,1.9],[-3.2,2.9],[-1.8,4.5]],
+  [[-2.2,5.65],[-.8,4.8],[.5,4.2],[2.1,5.25]],
+  [[2.9,5.0],[4.5,4.15],[6.5,2.9]],
+  [[5.8,-5.6],[5.45,-4.7],[4.7,-3.7]],
+  [[-6.5,-5.75],[-5.45,-4.95],[-4.8,-3.9]]
+ ].forEach(function(path){streamCurve(g,path,.10,'#E7D6B4')});
+}
+
+groundDetails();
+cozyLifeSimDetails();
+livingVillageClusters();
+var folks=[],RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function person(o){var p=new THREE.Group();cy(p,.035,.035,.1,'#4A453D',-.03,0,0,5);cy(p,.035,.035,.1,'#4A453D',.03,0,0,5);cn(p,.1,.24,o.c||'#6F8FA0',0,.1,0,6);ic(p,.06,'#D9B38C',0,.38,0);
+ if(o.hat)cn(p,.15,.06,'#D8C38A',0,.4,0,8);if(o.pack)bx(p,.1,.14,.05,o.pack,0,.16,-.08);if(o.stick)cy(p,.012,.012,.34,o.stick,.12,.05,.04,4);
+ if(o.scope){cy(p,.01,.01,.22,P.ink,.16,0,.1,4);cy(p,.025,.025,.1,P.ink,.16,.22,.1,5).rotation.x=1.2}
+ if(o.rake){cy(p,.012,.012,.5,P.wood,.13,0,.05,4);bx(p,.14,.02,.02,P.wood,.13,.5,.05)}
+ p.scale.setScalar(1.3);p.position.set(o.x,TOP,o.z);p.rotation.y=o.r||0;S.add(p);p.traverse(function(m){if(m.isMesh)m.castShadow=true});
+ if(o.to)folks.push({p:p,a:[o.x,o.z],b:o.to,s:o.s||.3,t:o.t||0});return p}
+function walk(t){if(RM)return;folks.forEach(function(f){var w=t*f.s+f.t,u=(Math.sin(w)+1)/2,dx=f.b[0]-f.a[0],dz=f.b[1]-f.a[1];f.p.position.set(f.a[0]+dx*u,TOP+Math.abs(Math.sin(t*5+f.t))*.02,f.a[1]+dz*u);f.p.rotation.y=Math.atan2(dx,dz)+(Math.cos(w)>=0?0:Math.PI)})}
+var FM='#6F8FA0',PL='#E3D6BC',TR='#D9A441';
+[[-1,-6.3,0],[-5.6,-5.4,1],[4.8,-3.2,2],[.3,4.4,3],[5,4.2,4],[-1.6,5.6,5],[2.6,6,6],[-5.8,.6,7],[4.4,1.4,8]].forEach(function(p){person({x:p[0],z:p[1],c:FM,hat:1,stick:P.wood,r:p[2]})});
+[[-1.2,-5.4,-3.2,-5.4,.22,0],[-1,3.4,1,3.6,.26,2],[-5.6,-6.4,-3.6,-6.6,.2,4]].forEach(function(p){person({x:p[0],z:p[1],to:[p[2],p[3]],s:p[4],t:p[5],c:FM,hat:1})});
+ person({x:-.6,z:-.2,c:PL,stick:P.red,r:3});person({x:.5,z:-.1,c:PL,stick:P.red,r:3.4});person({x:.1,z:.5,c:TR,pack:'#5E7A8A',r:3.2,to:[-1.2,.9],s:.25,t:1});
+ person({x:-4.4,z:.1,c:PL,r:3,stick:P.red});person({x:-3.5,z:-.1,c:PL,r:3.3,stick:P.red});
+ person({x:-8.6,z:-1.9,c:'#8FB3B5',hat:1,rake:1,r:2});person({x:-7.6,z:-4.9,c:'#8FB3B5',hat:1,rake:1,r:1});
+ person({x:-6.6,z:4.7,c:'#7F9A66',scope:1,r:-1.8});person({x:-5.3,z:3.4,c:TR,pack:'#B4533C',r:-1});
+ person({x:1.9,z:-5.65,to:[3.4,-5.65],s:.3,c:TR,pack:'#5E7A8A'});person({x:3.1,z:-5.65,to:[1.6,-5.65],s:.22,t:2,c:'#B4533C'});
+ person({x:2.7,z:-7.6,c:TR,pack:'#5E7A8A',r:0,to:[2.7,-8.8],s:.2});
+ person({x:8.3,z:-3.3,c:'#7F9A66',pack:'#B4533C',r:3.1});person({x:-2,z:4.9,c:'#6F8FA0',hat:1,r:1.5});person({x:4.4,z:-0.3,c:FM,hat:1,r:1.2});
+var hit=[],tags=[],cur=null,items=[];
+DATA.forEach(function(d){var g=new THREE.Group();g.position.set(d.x,TOP,d.z);d.b(g);decorateDistrict(g,d);g.traverse(function(o){if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});S.add(g);
+ var h=new THREE.Mesh(new THREE.SphereGeometry(2,6,6),new THREE.MeshBasicMaterial({visible:false}));h.position.set(d.x,TOP+.6,d.z);h.userData.d=d;S.add(h);hit.push(h);
+ var b=document.createElement('button');b.className='tag';b.textContent=d.n;b.onclick=function(){go(d)};document.body.appendChild(b);d.tag=b});
+var panel=document.getElementById('panel');
+var directory=document.getElementById('directory'), detail=document.getElementById('detail'), list=document.getElementById('list'), search=document.getElementById('query'), filters=document.getElementById('filters');
+var selectedDistrict='all';
+function escapeHTML(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function toggleDirectory(open){directory.hidden=!open;document.getElementById('open-directory').setAttribute('aria-expanded',String(open));if(open){renderList();search.focus()}}
+function renderFilters(){filters.innerHTML='';[['all','全部']].concat(DISTRICTS.map(function(d){return [d.id,d.name]})).forEach(function(item){var b=document.createElement('button');b.className='filter'+(selectedDistrict===item[0]?' active':'');b.textContent=item[1];b.onclick=function(){selectedDistrict=item[0];renderFilters();renderList()};filters.appendChild(b)})}
+function renderList(){list.innerHTML='';var q=search.value.trim();var filtered=ATTRACTIONS.filter(function(a){var d=DISTRICTS.find(function(x){return x.id===a.districtId});return (selectedDistrict==='all'||a.districtId===selectedDistrict)&&(!q||(a.name+a.summary+a.category+(d?d.name:'')).includes(q))});if(!filtered.length){list.textContent='目前沒有符合條件的景點。';return}filtered.forEach(function(a){var d=DISTRICTS.find(function(x){return x.id===a.districtId});var b=document.createElement('button');b.className='attraction';b.innerHTML='<strong>'+escapeHTML(a.name)+'</strong><small>'+escapeHTML(d.name)+' · '+escapeHTML(a.category)+' · '+escapeHTML(a.summary)+'</small>';b.onclick=function(){toggleDirectory(false);showAttraction(a.id)};list.appendChild(b)})}
+function home(){cur=null;detail.hidden=true;DATA.forEach(function(d){d.tag.classList.remove('on')});goal.tx=0;goal.ty=0;goal.tz=0;goal.r=30;goal.ph=1.0;document.getElementById('intro').hidden=false}
+function go(d){cur=d;DATA.forEach(function(e){e.tag.classList.toggle('on',e===d)});goal.tx=d.x;goal.ty=TOP+.3;goal.tz=d.z;goal.r=9;goal.ph=1.0;document.getElementById('intro').hidden=true;var first=ATTRACTIONS.find(function(a){return a.districtId===d.id});if(first)showAttraction(first.id,false)}
+function showAttraction(id,focus){var a=ATTRACTIONS.find(function(a){return a.id===id});if(!a)return;var d=DISTRICTS.find(function(d){return d.id===a.districtId});var scene=DATA.find(function(x){return x.id===a.districtId});if(focus!==false&&scene){cur=scene;DATA.forEach(function(e){e.tag.classList.toggle('on',e===scene)});goal.tx=scene.x;goal.ty=TOP+.3;goal.tz=scene.z;goal.r=9;goal.ph=1.0}document.getElementById('intro').hidden=true;
+ var html='<div class="rowhead"><span class="eyebrow">'+escapeHTML(d.name)+'區 · 溪北地方文化</span><button class="btn" id="back">回到全島</button></div><h2>'+escapeHTML(a.name)+'</h2><span class="pill">'+escapeHTML(a.category)+'</span><span class="pill">'+escapeHTML(a.verificationStatus)+'</span><p>'+escapeHTML(a.summary)+'</p>';
+ var related=STORIES.filter(function(s){return s.attractionId===a.id});if(related.length){html+='<p class="eyebrow">溪北人說故事 · LOCAL STORIES</p>';related.forEach(function(s){html+='<section class="story"><h3>'+escapeHTML(s.title)+'</h3><p>'+escapeHTML(s.body)+'</p><small>'+escapeHTML(s.provenance)+'</small></section>'})}else{html+='<div class="story"><p>這個地方的完整文化故事仍在整理中。歡迎先透過地圖認識它的位置與主題。</p></div>'}
+ html+='<small>地址、開放資訊及文史來源將逐筆補查；目前為策展候選資料。</small><a href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent('臺南市 '+d.name+' '+a.name)+'" target="_blank" rel="noopener noreferrer">在 Google 地圖搜尋 ↗</a><p class="caution">3D 地景為文化意象；導航連結採名稱搜尋，請以地圖搜尋結果與官方資訊核實。</p>';
+ detail.innerHTML=html;detail.hidden=false;document.getElementById('back').onclick=home;detail.scrollTop=0}
+document.getElementById('open-directory').onclick=function(){toggleDirectory(directory.hidden)};document.getElementById('close-directory').onclick=function(){toggleDirectory(false)};search.addEventListener('input',renderList);renderFilters();renderList();
+var st={tx:0,ty:0,tz:0,r:36,th:.55,ph:1.0},goal={tx:0,ty:0,tz:0,r:30,th:.55,ph:1.0};
+home();
+var ptr={},moved=0,pd=0;
+cv.addEventListener('pointerdown',function(e){cv.setPointerCapture(e.pointerId);ptr[e.pointerId]={x:e.clientX,y:e.clientY};moved=0;pd=pinch()});
+cv.addEventListener('pointermove',function(e){var p=ptr[e.pointerId];if(!p)return;var dx=e.clientX-p.x,dy=e.clientY-p.y;p.x=e.clientX;p.y=e.clientY;var ids=Object.keys(ptr);if(ids.length==1){moved+=Math.abs(dx)+Math.abs(dy);goal.th-=dx*.006;goal.ph=Math.min(1.35,Math.max(.35,goal.ph-dy*.005))}else{var n=pinch();goal.r=clampR(goal.r*pd/n);pd=n;moved=99}});
+function pinch(){var k=Object.keys(ptr);return k.length<2?1:Math.hypot(ptr[k[0]].x-ptr[k[1]].x,ptr[k[0]].y-ptr[k[1]].y)||1}
+function clampR(r){return Math.min(36,Math.max(6,r))}
+cv.addEventListener('pointerup',function(e){if(moved<6){var rc=new THREE.Raycaster();rc.setFromCamera(new THREE.Vector2(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1),cam);var i=rc.intersectObjects(hit)[0];if(i)go(i.object.userData.d)}delete ptr[e.pointerId]});
+cv.addEventListener('pointercancel',function(e){delete ptr[e.pointerId]});
+cv.addEventListener('wheel',function(e){e.preventDefault();goal.r=clampR(goal.r*(1+e.deltaY*.001))},{passive:false});
+function size(){R.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.fov=innerWidth<640?52:36;cam.updateProjectionMatrix()}
+addEventListener('resize',size);size();
+var v=new THREE.Vector3();
+function loop(){requestAnimationFrame(loop);for(var k in st)st[k]+=(goal[k]-st[k])*.08;
+ cam.position.set(st.tx+st.r*Math.sin(st.ph)*Math.sin(st.th),st.ty+st.r*Math.cos(st.ph),st.tz+st.r*Math.sin(st.ph)*Math.cos(st.th));cam.lookAt(st.tx,st.ty,st.tz);
+ walk(performance.now()/1000);R.render(S,cam);
+ DATA.forEach(function(d){v.set(d.x,TOP+(d.id=='xy'?3:1.7),d.z).project(cam);var vis=v.z<1&&(!cur||cur===d||st.r>14);d.tag.style.display=vis?'block':'none';d.tag.style.transform='translate('+((v.x*.5+.5)*innerWidth)+'px,'+((-v.y*.5+.5)*innerHeight)+'px) translate(-50%,-100%)'})}
+loop();
+})();
+</script>
+</body>
+</html>
