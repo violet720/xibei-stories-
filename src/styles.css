@@ -107,3 +107,12 @@ body{background:linear-gradient(180deg,#66AAFA 0%,#8CCDF8 43%,#B8E9F3 100%)!impo
 header{background:rgba(255,249,229,.92)!important}
 #hint{color:#6B5948;background:rgba(255,247,225,.9)}
 .startup-error{position:fixed;z-index:30;left:50%;top:50%;transform:translate(-50%,-50%);background:#fff4e9;color:#793c2c;padding:15px 20px;border-radius:14px;max-width:90vw}
+
+/* Editorial opening: preserves the island as the visual focus. */
+#intro{max-width:min(370px,calc(100vw - 32px));padding:19px 21px!important;line-height:1.7}
+#intro b{font-size:21px;color:#5D543D}
+#intro .intro-prose{font-size:13px;line-height:1.95;color:#534A3D;margin:8px 0 10px}
+#intro .intro-prose strong{color:#B85B45;font-weight:700;white-space:nowrap}
+#intro .intro-hint{font-size:11px;color:#776B57;margin:0 0 3px}
+#intro small{font-size:10px;color:#8B7D6B}
+@media(max-width:640px){#intro{left:12px!important;right:12px!important;bottom:12px!important;max-width:none!important;padding:12px 15px!important}#intro b{font-size:17px}#intro .intro-prose{font-size:12px;line-height:1.65;margin:4px 0 6px}#intro .intro-prose br{display:none}#intro .intro-prose br:after{content:" "}#intro .intro-hint{font-size:10px}}
