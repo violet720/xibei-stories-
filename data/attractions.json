@@ -187,22 +187,28 @@
     "id": "baihe-001",
     "districtId": "bh",
     "name": "水火同源",
-    "category": "自然地景",
-    "summary": "認識白河的特殊自然地景",
+    "category": "地質地景",
+    "summary": "關子嶺岩層逸散可燃氣體與水流同時出現的自然奇景，從地景認識山區地質",
     "address": null,
     "geoCoordinates": {
       "lat": null,
       "lng": null
     },
-    "verificationStatus": "已有官方參考資料・細節待核",
+    "verificationStatus": "地質原理有官方地景資料・參觀安全依現場規範",
     "visitStatus": "未記錄",
     "sources": [
       {
-        "title": "臺南旅遊網｜水火同源相關行程",
-        "url": "https://www.twtainan.net/zh-tw/event/newsdetail/7179/"
+        "title": "臺灣地景保育網｜關子嶺地景",
+        "url": "https://landscape.forest.gov.tw/Front/land_search/Landscape.aspx?Sn=7&id=kVsq7hIIvoI%3D"
+      },
+      {
+        "title": "白河區公所｜關子嶺遊覽路線",
+        "url": "https://baihe.tainan.gov.tw/cp.aspx?n=20862&s=7173"
       }
     ],
-    "stories": []
+    "stories": [
+      "story-baihe-lotus-hotspring-fuan"
+    ]
   },
   {
     "id": "dongshan-001",
@@ -801,6 +807,83 @@
       {
         "title": "西拉雅國家風景區管理處｜柳營綠色隧道",
         "url": "https://www.siraya-nsa.gov.tw/zh-tw/tour/19"
+      }
+    ]
+  },
+  {
+    "districtId": "bh",
+    "geoCoordinates": {
+      "lat": null,
+      "lng": null
+    },
+    "visitStatus": "未記錄",
+    "stories": [
+      "story-baihe-lotus-hotspring-fuan"
+    ],
+    "id": "baihe-002",
+    "name": "關子嶺泥漿溫泉",
+    "category": "山區溫泉・觀光產業",
+    "summary": "灰黑色泥質溫泉與關子嶺溫泉老街，反映天然地熱資源與地方觀光生活",
+    "address": null,
+    "verificationStatus": "溫泉特色有官方資料・實際泡湯須依店家公告",
+    "sources": [
+      {
+        "title": "臺南旅遊網｜關子嶺泥漿溫泉",
+        "url": "https://www.twtainan.net/zh-tw/attractions/detail/590/"
+      },
+      {
+        "title": "交通部觀光署｜關子嶺溫泉",
+        "url": "https://www.taiwan.net.tw/m1.aspx?id=r171&sNo=0001016"
+      }
+    ]
+  },
+  {
+    "districtId": "bh",
+    "geoCoordinates": {
+      "lat": null,
+      "lng": null
+    },
+    "visitStatus": "未記錄",
+    "stories": [
+      "story-baihe-lotus-hotspring-fuan"
+    ],
+    "id": "baihe-003",
+    "name": "白河蓮花與蓮子產業",
+    "category": "蓮花農業・季節文化",
+    "summary": "蓮花季的花田美景，以及蓮子、蓮藕與蓮藕粉背後的農業栽培和加工日常",
+    "address": null,
+    "verificationStatus": "2026蓮花季和農產有臺南市政府資料・非固定開放景點",
+    "sources": [
+      {
+        "title": "臺南市政府｜2026白河蓮花季",
+        "url": "https://www.tainan.gov.tw/News_Content.aspx?n=13371&s=8816546"
+      },
+      {
+        "title": "白河區公所｜2026白河蓮花季",
+        "url": "https://baihe.tainan.gov.tw/News_Content.aspx?n=20859&s=8816464&sms=19194"
+      }
+    ]
+  },
+  {
+    "districtId": "bh",
+    "geoCoordinates": {
+      "lat": null,
+      "lng": null
+    },
+    "visitStatus": "未記錄",
+    "stories": [
+      "story-baihe-lotus-hotspring-fuan"
+    ],
+    "id": "baihe-004",
+    "name": "崁頂福安宮",
+    "category": "土地公信仰・山區觀景",
+    "summary": "關子嶺大凍山南側海拔約490公尺的土地公廟，晴朗時可俯瞰嘉南平原，夜景視天氣而定",
+    "address": "臺南市白河區關嶺里南寮111號",
+    "verificationStatus": "廟宇位置與觀景特色有臺南旅遊網資料・夜間開放請查廟方",
+    "sources": [
+      {
+        "title": "臺南旅遊網｜崁頂福安宮",
+        "url": "https://www.twtainan.net/zh-tw/attractions/detail/1331/"
       }
     ]
   }
