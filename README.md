@@ -1,4 +1,4 @@
-# 曾文溪北，沓沓仔行｜公共行政 × 資訊管理的跨領域實作
+# 曾文溪北，沓沓仔行
 
 > **Xibei Stories — A Civic-Oriented Cultural Information System for Northern Tainan**  
 > **台南，不只有舊城。**  
