@@ -214,22 +214,24 @@
     "id": "dongshan-001",
     "districtId": "ds",
     "name": "175東山咖啡公路",
-    "category": "地方產業",
-    "summary": "沿著山線認識東山咖啡文化",
+    "category": "山區農業・咖啡文化",
+    "summary": "沿175咖啡公路走進山區咖啡產地與休閒農業，認識種植、加工及地方農民的生活",
     "address": null,
     "geoCoordinates": {
       "lat": null,
       "lng": null
     },
-    "verificationStatus": "已有官方參考資料・細節待核",
+    "verificationStatus": "農業部有175休閒農業區資料・非單一固定景點",
     "visitStatus": "未記錄",
     "sources": [
       {
-        "title": "臺南旅遊網｜175 咖啡公路相關行程",
-        "url": "https://www.twtainan.net/zh-tw/event/newsdetail/7089/"
+        "title": "農業易遊網｜東山175休閒農業區",
+        "url": "https://ezgo.ardswc.gov.tw/zh-tw/leisure-area/7200/"
       }
     ],
-    "stories": []
+    "stories": [
+      "story-dongshan-duck-coffee-rider"
+    ]
   },
   {
     "id": "xuejia-001",
@@ -884,6 +886,60 @@
       {
         "title": "臺南旅遊網｜崁頂福安宮",
         "url": "https://www.twtainan.net/zh-tw/attractions/detail/1331/"
+      }
+    ]
+  },
+  {
+    "districtId": "ds",
+    "geoCoordinates": {
+      "lat": null,
+      "lng": null
+    },
+    "visitStatus": "未記錄",
+    "stories": [
+      "story-dongshan-duck-coffee-rider"
+    ],
+    "id": "dongshan-002",
+    "name": "東山鴨頭與籃記老店",
+    "category": "地方小吃・飲食記憶",
+    "summary": "東山中興路的籃記是東山鴨頭發源故事的重要店家，滷香與炸香成為流傳全臺的地方味道",
+    "address": "臺南市東山區中興路11號",
+    "verificationStatus": "創始店背景有區公所及農會資料・營業請依店家公告",
+    "sources": [
+      {
+        "title": "東山區公所｜東山鴨頭起源",
+        "url": "https://dongshan.tainan.gov.tw/News_Content.aspx?n=6629&s=72757"
+      },
+      {
+        "title": "臺南旅遊網｜籃記東山鴨頭",
+        "url": "https://www.twtainan.net/zh-tw/shop/consume/1054/"
+      }
+    ]
+  },
+  {
+    "districtId": "ds",
+    "geoCoordinates": {
+      "lat": null,
+      "lng": null
+    },
+    "visitStatus": "未記錄",
+    "stories": [
+      "story-dongshan-duck-coffee-rider"
+    ],
+    "id": "dongshan-003",
+    "name": "174翼騎士驛站",
+    "category": "景觀餐飲・山線休憩",
+    "summary": "策展者推薦的174市道山景驛站，以透明玻璃天空步道與遼闊山谷景色聞名",
+    "address": "臺南市東山區南勢里南勢庄42-1號",
+    "verificationStatus": "地點及景觀有台灣觀巴及媒體資料・營業和步道限制依店家公告",
+    "sources": [
+      {
+        "title": "台灣觀巴｜174翼騎士驛站",
+        "url": "https://www.taiwantourbus.com.tw/C/cn/view-content/twbus/174"
+      },
+      {
+        "title": "聯合新聞網｜174翼騎士驛站",
+        "url": "https://travel.udn.com/travel/story/7208/9339517"
       }
     ]
   }
