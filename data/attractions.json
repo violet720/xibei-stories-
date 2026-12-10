@@ -160,22 +160,28 @@
     "id": "liuying-001",
     "districtId": "ly",
     "name": "德元埤荷蘭村",
-    "category": "自然地景",
-    "summary": "沿著埤塘觀察地方水岸景觀",
-    "address": null,
+    "category": "埤塘地景・休憩文化",
+    "summary": "德元埤水岸、綠地與荷蘭揚水風車相映，從水域景觀認識柳營的農村生活",
+    "address": "臺南市柳營區神農里新厝100號",
     "geoCoordinates": {
       "lat": null,
       "lng": null
     },
-    "verificationStatus": "已有官方參考資料・細節待核",
+    "verificationStatus": "地址、風車與埤塘已有官方資料・設施資訊請以現場公告",
     "visitStatus": "未記錄",
     "sources": [
       {
         "title": "臺南旅遊網｜德元埤荷蘭村",
         "url": "https://www.twtainan.net/zh-tw/attractions/detail/520/"
+      },
+      {
+        "title": "柳營區公所｜德元埤荷蘭村",
+        "url": "https://liouying.tainan.gov.tw/News_Content.aspx?n=19156&s=7807028"
       }
     ],
-    "stories": []
+    "stories": [
+      "story-liuying-dairy-windmill-tunnel"
+    ]
   },
   {
     "id": "baihe-001",
@@ -718,6 +724,83 @@
       {
         "title": "臺南市新營區公所｜歷史沿革",
         "url": "https://xinying.tainan.gov.tw/cp.aspx?n=8163"
+      }
+    ]
+  },
+  {
+    "districtId": "ly",
+    "geoCoordinates": {
+      "lat": null,
+      "lng": null
+    },
+    "visitStatus": "未記錄",
+    "stories": [
+      "story-liuying-dairy-windmill-tunnel"
+    ],
+    "id": "liuying-002",
+    "name": "八翁酪農區與乳牛的家",
+    "category": "地方酪農產業・休閒農業",
+    "summary": "走進八翁乳鄉，認識全年無休的酪農工作與乳牛的家休閒農場轉型故事",
+    "address": "臺南市柳營區八翁里93-138號",
+    "verificationStatus": "產業背景及地點有官方／農會資料・牧場營業請另查",
+    "sources": [
+      {
+        "title": "柳營區公所｜八翁酪農產業",
+        "url": "https://liouying.tainan.gov.tw/News_Content.aspx?n=19156&s=7807275"
+      },
+      {
+        "title": "柳營區農會｜乳牛的家",
+        "url": "https://www.leoyen.org.tw/attractions"
+      }
+    ]
+  },
+  {
+    "districtId": "ly",
+    "geoCoordinates": {
+      "lat": null,
+      "lng": null
+    },
+    "visitStatus": "未記錄",
+    "stories": [
+      "story-liuying-dairy-windmill-tunnel"
+    ],
+    "id": "liuying-003",
+    "name": "八老爺牧場",
+    "category": "休閒牧場・酪農文化",
+    "summary": "從酪農聚落轉型的休閒牧場，以乳製品與動物互動連結地方產業",
+    "address": "臺南市柳營區八翁里93-139號",
+    "verificationStatus": "地址與轉型脈絡有臺南旅遊網資料・營業依場域公告",
+    "sources": [
+      {
+        "title": "臺南旅遊網｜八老爺牧場",
+        "url": "https://www.twtainan.net/zh-tw/attractions/detail/880/"
+      }
+    ]
+  },
+  {
+    "districtId": "ly",
+    "geoCoordinates": {
+      "lat": null,
+      "lng": null
+    },
+    "visitStatus": "未記錄",
+    "stories": [
+      "story-liuying-dairy-windmill-tunnel"
+    ],
+    "id": "liuying-004",
+    "name": "太康綠色隧道（義士路）",
+    "category": "林蔭道路・自然景觀",
+    "summary": "沿義士路綿延的芒果老樹形成綠蔭，連結柳營的道路記憶與農村風景",
+    "address": "臺南市柳營區義士路（太康綠色隧道路段）",
+    "verificationStatus": "道路與樹種已有區公所資料・非獨立遊憩設施",
+    "sources": [
+      {
+        "title": "柳營區公所｜太康綠色隧道",
+        "url": "https://liouying.tainan.gov.tw/News_Video_Content.aspx?n=20098&s=8643787"
+      },
+      {
+        "title": "西拉雅國家風景區管理處｜柳營綠色隧道",
+        "url": "https://www.siraya-nsa.gov.tw/zh-tw/tour/19"
       }
     ]
   }
