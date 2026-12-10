@@ -395,7 +395,7 @@ function XY(g){var T='#8E3A2A',G='#D9A441',L='#E6DEC9';
  bx(g,2,.7,1.3,P.red,0,.16,-.1);
  [-.65,-.22,.22,.65].forEach(function(x){cy(g,.06,.07,.7,T,x,.16,.72,6)});
  bx(g,.5,.5,.05,'#5A2A20',0,.16,.57);bx(g,1.7,.06,.1,G,0,.86,.72);
- templePlaque(g,'玄天北極殿',.72,.82,1.52);
+ templePlaque(g,'玄天上帝廟',.72,.82,1.52);
  cn(g,1,.5,P.roof,0,.92,-.05,4,1.8,1.3);
  [-1,1].forEach(function(a){[-1,1].forEach(function(b){cn(g,.09,.3,G,a*1.22,.9,b*.85-.05,4)})});
  bx(g,1,.4,.6,P.red,0,1.05,-.1);cn(g,1,.42,P.roof,0,1.4,-.1,4,1.15,.8);cn(g,.07,.25,G,0,1.82,-.1,5);
@@ -417,7 +417,7 @@ function hall(g,k,o){o=o||{};var s=new THREE.Group(),T='#8E3A2A',G='#D9A441',L='
  s.position.set(o.x||0,0,o.z||0);s.scale.setScalar(k);g.add(s);return s}
 function fruitTree(g,x,z,c,f,n){cy(g,.05,.07,.4,P.wood,x,0,z,5);ic(g,.38,c,x,.7,z);for(var i=0;i<n;i++){var a=i*2.1+x;ic(g,.1,f,x+Math.cos(a)*.3,.55+(i%2)*.2,z+Math.sin(a)*.3)}}
 function madou(g){hall(g,.9,{x:0,z:-.4});[[-2,.9],[-1.4,1.8],[1.6,1.6],[2.2,.5],[-2.1,-.9],[2.1,-1]].forEach(function(p){fruitTree(g,p[0],p[1],P.field2,P.pomelo,4)});bx(g,.45,.2,.32,P.wood,.5,0,1.7);for(var i=0;i<3;i++)ic(g,.12,P.pomelo,.35+i*.17,.3,1.7)}
-function xuejia(g){hall(g,.95,{x:0,z:-.7,plaque:'慈濟宮'});[-.8,-.27,.27,.8].forEach(function(x){cy(g,.05,.06,.7,'#8E3A2A',x,0,1.3,6)});bx(g,1.9,.08,.14,'#D9A441',0,.7,1.3);cn(g,1,.3,P.roof,0,.78,1.3,4,1.45,.38);
+function xuejia(g){hall(g,.95,{x:0,z:-.7});templePlaque(g,'學甲慈濟宮',.99,1.62,1.72);[-.8,-.27,.27,.8].forEach(function(x){cy(g,.05,.06,.7,'#8E3A2A',x,0,1.3,6)});bx(g,1.9,.08,.14,'#D9A441',0,.7,1.3);cn(g,1,.3,P.roof,0,.78,1.3,4,1.45,.38);
  [-1,1].forEach(function(s){ic(g,.13,P.stone,s*.55,.22,1.75,1,1.1,1.3);ic(g,.09,P.stone,s*.55,.4,1.85)});
  for(var i=0;i<3;i++){var x=-1.5+i*.3;cy(g,.015,.015,1.1,P.wood,x-.45+i*.0,0,1.9+i*.2,4);bx(g,.3,.18,.02,i==1?'#D9A441':P.red,x-.3,.8,1.9+i*.2)}}
 function beimen(g){var i,j;for(i=0;i<4;i++)for(j=0;j<3;j++){bx(g,.76,.05,.56,'#B9AE98',i*.8-1.2,0,j*.6-.4);bx(g,.66,.07,.46,(i+j)%2?P.salt:P.pan,i*.8-1.2,0,j*.6-.4)}
