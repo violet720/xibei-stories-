@@ -122,6 +122,8 @@
 
 鹽水篇新增[〈當月津港亮起燈火〉](https://violet720.github.io/xibei-stories-/stories/yanshui-festivals.html)，記錄策展者對月津港燈節、鹽水蜂炮與活動後環境的親身觀察，並加入「節慶之外的鹽水」探索入口。
 
+官田篇新增[〈烏山頭水庫：不只是風景，也是農業命脈〉](https://violet720.github.io/xibei-stories-/stories/guantian-wushantou.html)，以策展者對農業灌溉與八田與一銅像的聯想為切入點，延伸嘉南大圳、水利公共建設與地方生活，並附官方歷史資料。烏山頭水庫仍收錄在官田區，**未新增六甲區**。
+
 ## 05. 設計理念與技術實作
 
 ### 為什麼用 3D，而不是一般景點清單？
@@ -168,6 +170,7 @@ data/
 stories/
   xiaying-beiji.html       下營地方故事
   yanshui-festivals.html   鹽水節慶與延伸探索
+  guantian-wushantou.html 官田烏山頭水庫與嘉南大圳故事
 docs/
   user-testing-plan.md          使用者測試流程（尚未執行）
   user-test-results-template.csv 空白測試紀錄表
