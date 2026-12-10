@@ -306,5 +306,32 @@
     "stories": [
       "story-guantian-wushantou"
     ]
+  },
+  {
+    "id": "guantian-002",
+    "districtId": "gt",
+    "name": "葫蘆埤自然公園",
+    "category": "生態與農業",
+    "summary": "從蓄水灌溉埤塘、菱角田與水雉生態，認識官田的菱香舟影",
+    "address": "臺南市官田區中山路二段207號",
+    "geoCoordinates": {
+      "lat": 23.197989,
+      "lng": 120.297533
+    },
+    "verificationStatus": "地址與地方特色已據官方資料查證・設施開放請再確認",
+    "visitStatus": "未記錄",
+    "sources": [
+      {
+        "title": "臺南旅遊網｜葫蘆埤自然公園",
+        "url": "https://www.twtainan.net/zh-tw/attractions/detail/874/"
+      },
+      {
+        "title": "官田區公所｜葫蘆埤自然生態休閒公園",
+        "url": "https://guantian132.tainan.gov.tw/cp.aspx?n=6892"
+      }
+    ],
+    "stories": [
+      "story-guantian-waterchestnut"
+    ]
   }
 ]
