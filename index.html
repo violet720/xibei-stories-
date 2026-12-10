@@ -416,7 +416,57 @@ function hall(g,k,o){o=o||{};var s=new THREE.Group(),T='#8E3A2A',G='#D9A441',L='
  if(o.plaque)templePlaque(s,o.plaque,.7,.73,1.36);
  s.position.set(o.x||0,0,o.z||0);s.scale.setScalar(k);g.add(s);return s}
 function fruitTree(g,x,z,c,f,n){cy(g,.05,.07,.4,P.wood,x,0,z,5);ic(g,.38,c,x,.7,z);for(var i=0;i<n;i++){var a=i*2.1+x;ic(g,.1,f,x+Math.cos(a)*.3,.55+(i%2)*.2,z+Math.sin(a)*.3)}}
-function madou(g){hall(g,.9,{x:0,z:-.4});[[-2,.9],[-1.4,1.8],[1.6,1.6],[2.2,.5],[-2.1,-.9],[2.1,-1]].forEach(function(p){fruitTree(g,p[0],p[1],P.field2,P.pomelo,4)});bx(g,.45,.2,.32,P.wood,.5,0,1.7);for(var i=0;i<3;i++)ic(g,.12,P.pomelo,.35+i*.17,.3,1.7)}
+/* Stylized commercial storefronts in Madou: thematic models, not verified map locations. */
+function madouShopSign(g,label,width,y,z,bg,fg){
+ var canvas=document.createElement('canvas');canvas.width=768;canvas.height=192;
+ var ctx=canvas.getContext('2d');if(!ctx)return;
+ ctx.fillStyle=bg;ctx.fillRect(0,0,768,192);
+ ctx.fillStyle=fg;ctx.font='bold 94px "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif';
+ ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(label,384,98,730);
+ var texture=new THREE.CanvasTexture(canvas);
+ if('colorSpace' in texture&&THREE.SRGBColorSpace)texture.colorSpace=THREE.SRGBColorSpace;
+ var mesh=new THREE.Mesh(new THREE.PlaneGeometry(width,.3),new THREE.MeshBasicMaterial({map:texture,side:THREE.DoubleSide}));
+ mesh.position.set(0,y,z);g.add(mesh);
+}
+function madouStore(g,x,z,kind){
+ var shop=new THREE.Group(),body,trim,sign,letters;
+ if(kind==='mcd'){body='#E9D7B3';trim='#D52B27';sign='#C92326';letters='#FFE169';shop.name='麻豆｜麥當勞店面模型'}
+ else if(kind==='starbucks'){body='#E1E6D9';trim='#08684E';sign='#075D44';letters='#FFFFFF';shop.name='麻豆｜星巴克店面模型'}
+ else{body='#F6D99B';trim='#E76630';sign='#E05C27';letters='#FFF8E6';shop.name='麻豆｜丹丹漢堡店面模型'}
+ bx(shop,1.45,.88,.88,body,0,0,0);
+ bx(shop,1.55,.12,.98,trim,0,.87,0);
+ bx(shop,1.5,.32,.10,sign,0,.56,.46);
+ var label=kind==='mcd'?'麥當勞':kind==='starbucks'?'星巴克':'丹丹漢堡';
+ madouShopSign(shop,label,1.39,.72,.519,sign,letters);
+ // Glass entry and windows, front-facing.
+ bx(shop,.34,.57,.026,'#407B88',0,.025,.457);
+ [-.49,.49].forEach(function(sx){bx(shop,.34,.38,.027,'#7ED1DB',sx,.20,.459);
+  bx(shop,.04,.42,.032,trim,sx,.18,.48)});
+ bx(shop,.035,.23,.04,'#FBE4A0',.12,.27,.486);
+ bx(shop,1.66,.07,.42,'#D5C2A4',0,0,.72);
+ if(kind==='mcd'){
+  // Two low-poly golden arches make the brand recognizable even when text is small.
+  [-.105,.105].forEach(function(ax){var arch=cn(shop,.105,.32,'#FDD345',ax,.95,.12,4,.78,.65);arch.rotation.z=ax<0?-.17:.17});
+ }else if(kind==='starbucks'){
+  cy(shop,.18,.18,.065,'#F7F7EF',0,1.00,.07,12);
+  cy(shop,.12,.12,.068,'#127B5C',0,1.04,.07,12);
+ }else{
+  bx(shop,.42,.07,.18,'#FFE8A3',0,.99,.17);
+  cy(shop,.09,.09,.07,'#ECA64E',0,1.06,.17,10);
+ }
+ shop.position.set(x,0,z);g.add(shop);
+}
+function madou(g){
+ hall(g,.9,{x:0,z:-.65});
+ // Preserve the pomelo landscape around the temple and shopping street.
+ [[-2.3,-.8],[-1.8,-1.9],[1.8,-1.9],[2.3,-.8],[-2.55,1.15],[2.55,1.15]].forEach(function(p){fruitTree(g,p[0],p[1],P.field2,P.pomelo,4)});
+ bx(g,.45,.2,.32,P.wood,.5,0,1.15);
+ for(var i=0;i<3;i++)ic(g,.12,P.pomelo,.35+i*.17,.3,1.15);
+ // Three distinctive storefronts: McDonald's, Starbucks and Dan Dan Burger.
+ madouStore(g,-1.75,2.15,'mcd');
+ madouStore(g,0,2.15,'starbucks');
+ madouStore(g,1.75,2.15,'dandan');
+}
 function xuejia(g){
  // Three visual landmarks: Ciji Temple, Hua Zong Cup volleyball, and milkfish ponds.
  hall(g,.95,{x:0,z:-.85});
