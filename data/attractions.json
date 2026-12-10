@@ -10,9 +10,14 @@
       "lat": null,
       "lng": null
     },
-    "verificationStatus": "待詳細查證",
+    "verificationStatus": "已有官方參考資料・細節待核",
     "visitStatus": "未記錄",
-    "sources": [],
+    "sources": [
+      {
+        "title": "臺南旅遊網｜下營散步導覽（含北極殿）",
+        "url": "https://www.twtainan.net/zh-tw/statics/tainan-walking-tour/"
+      }
+    ],
     "stories": [
       "story-xiaying-coin",
       "story-xiaying-incense"
@@ -45,9 +50,14 @@
       "lat": null,
       "lng": null
     },
-    "verificationStatus": "待詳細查證",
+    "verificationStatus": "已有官方參考資料・細節待核",
     "visitStatus": "未記錄",
-    "sources": [],
+    "sources": [
+      {
+        "title": "臺南旅遊網｜下營散步導覽（含產業文化館）",
+        "url": "https://www.twtainan.net/zh-tw/statics/tainan-walking-tour/"
+      }
+    ],
     "stories": []
   },
   {
@@ -55,15 +65,20 @@
     "districtId": "ys",
     "name": "月津港",
     "category": "水岸文化",
-    "summary": "從水岸認識鹽水的港鎮記憶",
+    "summary": "春節燈節與月津歷史水岸，延伸探索鹽水街區與地方文化",
     "address": null,
     "geoCoordinates": {
       "lat": null,
       "lng": null
     },
-    "verificationStatus": "待詳細查證",
+    "verificationStatus": "已有官方參考資料・細節待核",
     "visitStatus": "未記錄",
-    "sources": [],
+    "sources": [
+      {
+        "title": "臺南旅遊網｜鹽水月津港漫遊",
+        "url": "https://www.twtainan.net/zh-tw/tours/tour/225/"
+      }
+    ],
     "stories": []
   },
   {
@@ -71,15 +86,20 @@
     "districtId": "ys",
     "name": "鹽水八角樓",
     "category": "歷史建築",
-    "summary": "從歷史建築認識昔日鹽水",
-    "address": null,
+    "summary": "1847 年葉家興建的木造大宅，見證月津港商業歷史",
+    "address": "臺南市鹽水區中山路4巷1號",
     "geoCoordinates": {
       "lat": null,
       "lng": null
     },
-    "verificationStatus": "待詳細查證",
+    "verificationStatus": "歷史及地址已據官方來源核對・開放資訊請再確認",
     "visitStatus": "未記錄",
-    "sources": [],
+    "sources": [
+      {
+        "title": "臺南旅遊網｜八角樓",
+        "url": "https://www.twtainan.net/zh-tw/attractions/detail/490/"
+      }
+    ],
     "stories": []
   },
   {
@@ -109,9 +129,14 @@
       "lat": null,
       "lng": null
     },
-    "verificationStatus": "待詳細查證",
+    "verificationStatus": "已有官方參考資料・細節待核",
     "visitStatus": "未記錄",
-    "sources": [],
+    "sources": [
+      {
+        "title": "臺南旅遊網｜菁寮老街",
+        "url": "https://www.twtainan.net/zh-tw/attractions/detail/943/"
+      }
+    ],
     "stories": []
   },
   {
@@ -125,9 +150,14 @@
       "lat": null,
       "lng": null
     },
-    "verificationStatus": "待詳細查證",
+    "verificationStatus": "已有官方參考資料・細節待核",
     "visitStatus": "未記錄",
-    "sources": [],
+    "sources": [
+      {
+        "title": "臺南旅遊網｜德元埤荷蘭村",
+        "url": "https://www.twtainan.net/zh-tw/attractions/detail/520/"
+      }
+    ],
     "stories": []
   },
   {
@@ -141,9 +171,14 @@
       "lat": null,
       "lng": null
     },
-    "verificationStatus": "待詳細查證",
+    "verificationStatus": "已有官方參考資料・細節待核",
     "visitStatus": "未記錄",
-    "sources": [],
+    "sources": [
+      {
+        "title": "臺南旅遊網｜水火同源相關行程",
+        "url": "https://www.twtainan.net/zh-tw/event/newsdetail/7179/"
+      }
+    ],
     "stories": []
   },
   {
@@ -157,9 +192,14 @@
       "lat": null,
       "lng": null
     },
-    "verificationStatus": "待詳細查證",
+    "verificationStatus": "已有官方參考資料・細節待核",
     "visitStatus": "未記錄",
-    "sources": [],
+    "sources": [
+      {
+        "title": "臺南旅遊網｜175 咖啡公路相關行程",
+        "url": "https://www.twtainan.net/zh-tw/event/newsdetail/7089/"
+      }
+    ],
     "stories": []
   },
   {
@@ -173,9 +213,14 @@
       "lat": null,
       "lng": null
     },
-    "verificationStatus": "待詳細查證",
+    "verificationStatus": "已有官方參考資料・細節待核",
     "visitStatus": "未記錄",
-    "sources": [],
+    "sources": [
+      {
+        "title": "臺南旅遊網｜學甲慈濟宮相關行程",
+        "url": "https://www.twtainan.net/zh-tw/event/newsdetail/6320/"
+      }
+    ],
     "stories": []
   },
   {
@@ -183,15 +228,20 @@
     "districtId": "bm",
     "name": "井仔腳瓦盤鹽田",
     "category": "鹽業文化",
-    "summary": "認識傳統鹽田與海岸產業",
+    "summary": "保存瓦盤鹽田景觀與傳統鹽業記憶",
     "address": null,
     "geoCoordinates": {
       "lat": null,
       "lng": null
     },
-    "verificationStatus": "待詳細查證",
+    "verificationStatus": "已有官方參考資料・細節待核",
     "visitStatus": "未記錄",
-    "sources": [],
+    "sources": [
+      {
+        "title": "臺南旅遊網｜井仔腳瓦盤鹽田",
+        "url": "https://www.twtainan.net/zh-tw/attractions/detail/587/"
+      }
+    ],
     "stories": []
   },
   {
