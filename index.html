@@ -1143,7 +1143,7 @@ function loop(){requestAnimationFrame(loop);for(var k in st)st[k]+=(goal[k]-st[k
   var show=viewMode==='3d'&&(!cur||cur.id==='md');
   shop.el.style.fontSize=cur?'15px':'12px';
   if(show){v.set(shop.x,shop.y,shop.z).project(cam);show=v.z>-1&&v.z<1&&v.x>-1.05&&v.x<1.05&&v.y>-1.05&&v.y<1.05;
-   if(show)shop.el.style.transform='translate('+((v.x*.5+.5)*innerWidth)+'px,'+((-v.y*.5+.5)*innerHeight)+'px) translate(-50%,-100%)'}
+   if(show){shop.el.style.left=((v.x*.5+.5)*innerWidth)+'px';shop.el.style.top=((-v.y*.5+.5)*innerHeight)+'px'}}
   shop.el.style.display=show?'block':'none';
  });
 }
