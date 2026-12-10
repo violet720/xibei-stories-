@@ -438,6 +438,14 @@ function madouStore(g,x,z,kind){
  bx(shop,1.5,.32,.10,sign,0,.56,.46);
  var label=kind==='mcd'?'麥當勞':kind==='starbucks'?'星巴克':'丹丹漢堡';
  madouShopSign(shop,label,1.39,.72,.519,sign,letters);
+ // Raised physical rooftop billboard: readable above the facade and roofline.
+ [-.55,.55].forEach(function(px){bx(shop,.055,.39,.07,'#6D6157',px,.98,.15)});
+ bx(shop,1.64,.48,.12,'#F4DFC0',0,1.16,.18);
+ bx(shop,1.56,.40,.14,sign,0,1.20,.26);
+ madouShopSign(shop,label,1.49,1.41,.343,sign,letters);
+ // Projecting side hanging sign, visible from an oblique camera angle.
+ bx(shop,.055,.055,.31,trim,.75,.96,.48);
+ bx(shop,.34,.37,.08,sign,.75,.77,.71);
  // Glass entry and windows, front-facing.
  bx(shop,.34,.57,.026,'#407B88',0,.025,.457);
  [-.49,.49].forEach(function(sx){bx(shop,.34,.38,.027,'#7ED1DB',sx,.20,.459);
