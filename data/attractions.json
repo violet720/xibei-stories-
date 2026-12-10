@@ -254,17 +254,28 @@
     "id": "beimen-002",
     "districtId": "bm",
     "name": "北門遊客中心",
-    "category": "鹽業文化",
-    "summary": "以遊客中心為入口認識濱海風貌",
-    "address": null,
+    "category": "鹽業文化・濱海生活",
+    "summary": "舊北門洗滌鹽工廠倉庫改建，從海風裡的慢步調讀懂鹽工記憶與濱海生活",
+    "address": "臺南市北門區北門里舊埕200號",
     "geoCoordinates": {
       "lat": null,
       "lng": null
     },
-    "verificationStatus": "待詳細查證",
+    "verificationStatus": "歷史及地址已有官方資料・開放資訊請依管理單位公告",
     "visitStatus": "未記錄",
-    "sources": [],
-    "stories": []
+    "sources": [
+      {
+        "title": "臺南旅遊網｜北門遊客中心",
+        "url": "https://www.twtainan.net/zh-tw/attractions/detail/867/"
+      },
+      {
+        "title": "雲嘉南濱海國家風景區管理處｜北門遊客中心",
+        "url": "https://www.swcoast-nsa.gov.tw/zh-tw/attraction/details/154"
+      }
+    ],
+    "stories": [
+      "story-beimen-sea-medical-grocery"
+    ]
   },
   {
     "id": "jiangjun-001",
@@ -472,6 +483,60 @@
       {
         "title": "臺南市政府｜文旦產季展售",
         "url": "https://www.tainan.gov.tw/News_Content.aspx?Create=1&n=13370&s=8836457&sms=9748"
+      }
+    ]
+  },
+  {
+    "districtId": "bm",
+    "address": null,
+    "geoCoordinates": {
+      "lat": null,
+      "lng": null
+    },
+    "visitStatus": "未記錄",
+    "stories": [
+      "story-beimen-sea-medical-grocery"
+    ],
+    "id": "beimen-003",
+    "name": "臺灣烏腳病醫療紀念館",
+    "category": "醫療歷史・公共衛生",
+    "summary": "從飲用含砷深井水的烏腳病歷史、王金河醫師與地方照護，認識公共衛生與偏鄉醫療",
+    "verificationStatus": "歷史已有官方及檔案來源・館舍開放狀況尚待確認",
+    "sources": [
+      {
+        "title": "雲嘉南濱海國家風景區管理處｜臺灣烏腳病醫療紀念館",
+        "url": "https://www.swcoast-nsa.gov.tw/zh-tw/attraction/details/56"
+      },
+      {
+        "title": "國家發展委員會檔案管理局｜臺灣公衛史上的烏腳病",
+        "url": "https://www.archives.gov.tw/tw/arctw/69-1011.html"
+      }
+    ]
+  },
+  {
+    "districtId": "bm",
+    "address": "臺南市北門區舊埕187號",
+    "geoCoordinates": {
+      "lat": null,
+      "lng": null
+    },
+    "visitStatus": "未記錄",
+    "stories": [
+      "story-beimen-sea-medical-grocery"
+    ],
+    "id": "beimen-004",
+    "name": "錢來也雜貨店",
+    "category": "鹽業歷史・懷舊商店",
+    "summary": "1952 年鹽工福利社舊址轉型，從古早味零食與童年回憶看見昔日鹽工的日常",
+    "verificationStatus": "歷史與地址已有官方資料・營業時間請現場確認",
+    "sources": [
+      {
+        "title": "臺南旅遊網｜錢來也雜貨店",
+        "url": "https://www.twtainan.net/zh-tw/attractions/detail/639/"
+      },
+      {
+        "title": "雲嘉南濱海國家風景區管理處｜錢來也雜貨店",
+        "url": "https://www.swcoast-nsa.gov.tw/zh-tw/attraction/details/000138"
       }
     ]
   }
