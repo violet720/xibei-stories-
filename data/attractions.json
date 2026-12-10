@@ -122,22 +122,28 @@
     "id": "houbi-001",
     "districtId": "hb",
     "name": "菁寮老街",
-    "category": "農村聚落",
-    "summary": "走入老街與農村聚落",
+    "category": "農村聚落・影視文化",
+    "summary": "菁寮老街保存嫁妝街的生活記憶，也因《俗女養成記》在金德興藥舖取景受到關注",
     "address": null,
     "geoCoordinates": {
       "lat": null,
       "lng": null
     },
-    "verificationStatus": "已有官方參考資料・細節待核",
+    "verificationStatus": "已有觀光與官方取景資料・入內參觀需依場域公告",
     "visitStatus": "未記錄",
     "sources": [
       {
-        "title": "臺南旅遊網｜菁寮老街",
-        "url": "https://www.twtainan.net/zh-tw/attractions/detail/943/"
+        "title": "西拉雅國家風景區管理處｜菁寮老街",
+        "url": "https://www.siraya-nsa.gov.tw/zh-tw/attractions/detail/210"
+      },
+      {
+        "title": "臺南旅遊網｜俗女養成記取景與金德興藥舖",
+        "url": "https://www.twtainan.net/zh-tw/event/newsdetail/3670/"
       }
     ],
-    "stories": []
+    "stories": [
+      "story-houbi-rice-jingliao"
+    ]
   },
   {
     "id": "liuying-001",
@@ -597,6 +603,60 @@
       {
         "title": "臺南市政府｜2026將軍吼開幕活動",
         "url": "https://info.tainan.gov.tw/News_Content.aspx?n=25742&s=8828316"
+      }
+    ]
+  },
+  {
+    "districtId": "hb",
+    "address": null,
+    "geoCoordinates": {
+      "lat": null,
+      "lng": null
+    },
+    "visitStatus": "未記錄",
+    "stories": [
+      "story-houbi-rice-jingliao"
+    ],
+    "id": "houbi-002",
+    "name": "無米樂與後壁冠軍米",
+    "category": "稻作產業・農村記憶",
+    "summary": "紀錄片《無米樂》記錄老農生活；崑濱伯2006年以益全香米獲全國稻米品質競賽冠軍",
+    "verificationStatus": "歷史與得獎紀錄有農業部及官方來源・非單一固定景點",
+    "sources": [
+      {
+        "title": "農業部食農教育資訊整合平臺｜後壁無米樂與冠軍米",
+        "url": "https://fae.moa.gov.tw/theme_data.php?id=11&theme=local_articles"
+      },
+      {
+        "title": "農業易遊網｜後壁米與崑濱伯",
+        "url": "https://ezgo.ardswc.gov.tw/zh-tw/tour/1332/"
+      }
+    ]
+  },
+  {
+    "districtId": "hb",
+    "address": null,
+    "geoCoordinates": {
+      "lat": null,
+      "lng": null
+    },
+    "visitStatus": "未記錄",
+    "stories": [
+      "story-houbi-rice-jingliao"
+    ],
+    "id": "houbi-003",
+    "name": "金德興藥舖（俗女養成記取景）",
+    "category": "歷史建築・影視場景",
+    "summary": "《俗女養成記》陳嘉玲老家取景地，從菁寮老屋看見家庭與地方生活的記憶",
+    "verificationStatus": "影視取景及建築背景有官方資料・開放方式依現場公告",
+    "sources": [
+      {
+        "title": "臺南旅遊網｜陳嘉玲的家與金德興藥舖",
+        "url": "https://www.twtainan.net/zh-tw/event/newsdetail/3670/"
+      },
+      {
+        "title": "西拉雅國家風景區管理處｜菁寮老街",
+        "url": "https://www.siraya-nsa.gov.tw/zh-tw/attractions/detail/210"
       }
     ]
   }
