@@ -43,6 +43,25 @@ header p{margin:4px 0 0;font-size:13px;color:#6F6A5E;letter-spacing:.12em}
 :root[data-theme="dark"] .related-district{background:#34332e;color:#f4ead8;border-color:#706150}
 :root[data-theme="dark"] .related-district small,:root[data-theme="dark"] .related-district strong span{color:#dfcdbc}
 
+/* Source-backed comparison card for the first explainable district recommendation. */
+.culture-compare{border:1px solid #d6bfa3;background:#fff9ef;border-radius:14px;padding:14px;margin:10px 0;color:#3a3833}
+.culture-compare-kicker{font-size:11px;color:#865638;letter-spacing:.05em}
+.culture-compare h4{font-size:16px;line-height:1.5;margin:5px 0 12px}
+.culture-compare-section{font-size:13px;line-height:1.75;margin:10px 0!important}
+.culture-compare-section strong{display:block;font-size:12px;color:#865638;margin-bottom:3px}
+.culture-compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.culture-compare-grid>div{border:1px solid #ead9c3;border-radius:9px;padding:9px;background:#fffdf8}
+.culture-compare-grid strong{font-size:12px}
+.culture-compare-grid p{font-size:12px;line-height:1.65;margin:3px 0 0!important}
+.culture-compare-note{font-size:11px;line-height:1.65;color:#665d51;margin:10px 0!important}
+.culture-compare-sources{border-top:1px solid #e5d2bb;padding-top:8px;font-size:11px}
+.culture-compare-sources ul{padding-left:17px;margin:4px 0 8px}
+.culture-compare-sources a{color:#765038;overflow-wrap:anywhere}
+.culture-compare .related-district{margin-bottom:0;background:#f2e0c7;font-weight:600;text-align:center}
+:root[data-theme="dark"] .culture-compare{background:#302d29;color:#f3eadb;border-color:#78634d}
+:root[data-theme="dark"] .culture-compare-grid>div{background:#3a352f;border-color:#74614e}
+:root[data-theme="dark"] .culture-compare-note,:root[data-theme="dark"] .culture-compare-sources a{color:#e1cfbb}
+@media(max-width:390px){.culture-compare-grid{grid-template-columns:1fr}}
 /* Xibei Stories V0.4: gentle editorial UI */
 body{font-size:14px;color:#3A3833}
 header{z-index:8;left:28px;top:25px}
@@ -230,7 +249,7 @@ body.flat-mode #detail{z-index:15}
 <header><h1>曾文溪北，沓沓仔行</h1><p>台南，不只有舊城。</p></header>
 <section id="panel" aria-live="polite"></section>
 <div id="hint">✦ 旋轉島嶼 · 發現小鎮日常</div>
-<div id="intro"><b>曾文溪北，沓沓仔行。</b><p>跨過曾文溪以北，時間彷彿自動調慢了半拍。不追趕打卡景點，只在百年樟樹下吹風、在紅磚老屋裡喝杯咖啡。這是一場不趕路的約定——<strong>曾文溪北，沓沓仔行</strong>。</p><p style="margin:12px 0 4px"><strong>熱鬧是一時的，生活是一輩子的。</strong></p><p>以在地生活為本、文化保存為根，探索節慶之外的溪北。</p><small style="display:block;margin-top:10px">轉動或點擊 3D 小島探索鄉鎮；點選右下角「📚 地方故事」閱讀完整文章。場景為文化意象，非精確地圖。</small><small style="display:block;margin-top:7px">網站版本：溪北故事 2026.12.11-R</small></div>
+<div id="intro"><b>曾文溪北，沓沓仔行。</b><p>跨過曾文溪以北，時間彷彿自動調慢了半拍。不追趕打卡景點，只在百年樟樹下吹風、在紅磚老屋裡喝杯咖啡。這是一場不趕路的約定——<strong>曾文溪北，沓沓仔行</strong>。</p><p style="margin:12px 0 4px"><strong>熱鬧是一時的，生活是一輩子的。</strong></p><p>以在地生活為本、文化保存為根，探索節慶之外的溪北。</p><small style="display:block;margin-top:10px">轉動或點擊 3D 小島探索鄉鎮；點選右下角「📚 地方故事」閱讀完整文章。場景為文化意象，非精確地圖。</small><small style="display:block;margin-top:7px">網站版本：溪北故事 2026.12.11-S</small></div>
 <details id="story-hub"><summary aria-label="開啟溪北地方故事選單">📚 地方故事（13篇）</summary><nav class="story-hub-list" aria-label="地方故事導覽"><b>探索溪北故事</b><a href="./stories/dongshan-duckhead-coffee-174-rider.html?edition=20261211i">🏍️ 東山｜東山鴨頭・175咖啡・174翼騎士驛站（新）</a><a href="./stories/baihe-hot-spring-lotus-fuan.html?edition=20261211h">♨️ 白河｜水火同源・蓮香・福安宮夜景（新）</a><a href="./stories/liuying-dairy-windmill-green-tunnel.html?edition=20261211g">🐄 柳營｜乳牛的家・德元埤・太康綠色隧道（新）</a><a href="./stories/xinying-sugar-train-administration.html?edition=20261211f">🚂 新營｜五分車・甘蔗糖業・舊縣治（新）</a><a href="./stories/houbi-rice-jingliao-ordinary-woman.html?edition=20261211e">🌾 後壁｜無米樂・冠軍米・俗女養成記（新）</a><a href="./stories/jiangjun-harbor-music-fireworks.html?edition=20261211d">🎆 將軍｜漁港魚市・將軍吼・煙火（新）</a><a href="./stories/beimen-sea-medical-memory-grocery.html?edition=20261211b">🌅 北門｜井仔腳夕陽・烏腳病・錢來也</a><a href="./stories/madou-sugar-temple-pomelo.html?edition=20261211a">🍊 麻豆｜總爺・五王廟・文旦（新）</a><a href="./stories/xuejia-volleyball-temple-milkfish.html?edition=20261210j">🏐 學甲｜華宗盃・慈濟宮・虱目魚（新）</a><a href="./stories/guantian-waterchestnut.html?edition=20261210j">🌿 官田｜菱角・葫蘆埤・水雉</a><a href="./stories/guantian-wushantou.html?edition=20261210j">🌊 官田｜烏山頭水庫</a><a href="./stories/yanshui-festivals.html?edition=20261210j">🏮 鹽水｜燈節・蜂炮與地方生活</a><a href="./stories/xiaying-beiji.html?edition=20261210j">🧧 下營｜北極殿・歲幣與下營香</a></nav></details>
 <button id="open-directory" aria-controls="directory" aria-expanded="false">景點索引 · 37</button>
 <div id="mode-tools" role="group" aria-label="瀏覽模式與探索清單"><button type="button" id="mode-3d" aria-pressed="true">🌳 3D 小島</button><button type="button" id="mode-2d" aria-pressed="false">▦ 2D 圖文導覽</button><button type="button" id="open-explore">♡ 我的探索清單（0）</button><button type="button" id="open-roulette" aria-haspopup="dialog" aria-controls="roulette-dialog">🎡 溪北去哪玩？</button></div>
@@ -855,7 +874,22 @@ function districtOverview(id){
   html+='<section class="related-districts" aria-label="探索下一站"><h3>🧭 探索下一站</h3><p class="related-intro">從熟悉的地方出發，循著文化主題認識其他溪北鄉鎮。</p>';
   nextPlaces.forEach(function(link){
    var target=DISTRICTS.find(function(x){return x.id===link.to});if(!target)return;
-   html+='<button type="button" class="related-district" data-next-district="'+escapeHTML(target.id)+'"><strong>'+escapeHTML(target.name)+' <span>・'+escapeHTML(link.type)+'</span></strong><small>'+escapeHTML(link.reason)+'</small></button>';
+   if(link.comparison){
+    var c=link.comparison;
+    html+='<div class="culture-compare"><span class="culture-compare-kicker">文化比較｜'+escapeHTML(link.type)+'</span><h4>'+escapeHTML(c.theme)+'</h4>';
+    html+='<p class="culture-compare-section"><strong>共同點</strong>'+escapeHTML(c.common)+'</p>';
+    html+='<div class="culture-compare-grid"><div><strong>'+escapeHTML(c.fromLabel)+'</strong><p>'+escapeHTML(c.fromFeature)+'</p></div><div><strong>'+escapeHTML(c.toLabel)+'</strong><p>'+escapeHTML(c.toFeature)+'</p></div></div>';
+    html+='<p class="culture-compare-section"><strong>為什麼推薦？</strong>'+escapeHTML(c.insight)+'</p>';
+    html+='<p class="culture-compare-note">'+escapeHTML(c.note)+'</p>';
+    if(Array.isArray(c.sources)&&c.sources.length){
+     html+='<div class="culture-compare-sources"><strong>資料來源</strong><ul>';
+     c.sources.forEach(function(src){if(src&&/^https:\/\//.test(src.url)&&src.title)html+='<li><a href="'+escapeHTML(src.url)+'" target="_blank" rel="noopener noreferrer">'+escapeHTML(src.title)+' ↗</a></li>'});
+     html+='</ul></div>';
+    }
+    html+='<button type="button" class="related-district" data-next-district="'+escapeHTML(target.id)+'">前往'+escapeHTML(target.name)+'探索 →</button></div>';
+   }else{
+    html+='<button type="button" class="related-district" data-next-district="'+escapeHTML(target.id)+'"><strong>'+escapeHTML(target.name)+' <span>・'+escapeHTML(link.type)+'</span></strong><small>'+escapeHTML(link.reason)+'</small></button>';
+   }
   });
   html+='</section>';
  }
