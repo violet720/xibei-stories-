@@ -393,5 +393,86 @@
     "stories": [
       "story-xuejia-three-lines"
     ]
+  },
+  {
+    "districtId": "md",
+    "geoCoordinates": {
+      "lat": null,
+      "lng": null
+    },
+    "visitStatus": "未記錄",
+    "stories": [
+      "story-madou-life"
+    ],
+    "id": "madou-001",
+    "name": "總爺藝文中心",
+    "category": "糖業文化・公共休憩",
+    "summary": "從昔日總爺糖廠的產業記憶到今日的展覽、樹蔭散步與親子假日生活",
+    "address": "臺南市麻豆區南勢里總爺5號",
+    "verificationStatus": "歷史及地址已有官方來源・寵物及展館規定請現場確認",
+    "sources": [
+      {
+        "title": "總爺藝文中心｜園區沿革",
+        "url": "https://tyart.tnc.gov.tw/index.php?id=1&inter=about"
+      },
+      {
+        "title": "臺南旅遊網｜總爺藝文中心",
+        "url": "https://www.twtainan.net/zh-tw/attractions/detail/480/"
+      }
+    ]
+  },
+  {
+    "districtId": "md",
+    "geoCoordinates": {
+      "lat": null,
+      "lng": null
+    },
+    "visitStatus": "未記錄",
+    "stories": [
+      "story-madou-life"
+    ],
+    "id": "madou-002",
+    "name": "麻豆代天府（五王廟）",
+    "category": "宗教文化",
+    "summary": "五府千歲信仰、廟埕活動與地方傳承；祭典時間請以廟方公告為準",
+    "address": "臺南市麻豆區南勢里關帝廟60號",
+    "verificationStatus": "信仰背景及地址已據官方來源查證・儀典時程請再確認",
+    "sources": [
+      {
+        "title": "臺南旅遊網｜麻豆代天府",
+        "url": "https://www.twtainan.net/zh-tw/attractions/detail/479/"
+      },
+      {
+        "title": "麻豆代天府｜官方網站",
+        "url": "https://www.5god.com.tw/index.html"
+      }
+    ]
+  },
+  {
+    "districtId": "md",
+    "geoCoordinates": {
+      "lat": null,
+      "lng": null
+    },
+    "visitStatus": "未記錄",
+    "stories": [
+      "story-madou-life"
+    ],
+    "id": "madou-003",
+    "name": "麻豆文旦產業",
+    "category": "農業產銷・節令文化",
+    "summary": "從文旦栽培、採收與果農勞動，看見中秋前的地方產銷與季節節奏",
+    "address": null,
+    "verificationStatus": "已有臺南市政府產業資料・非單一固定開放景點",
+    "sources": [
+      {
+        "title": "臺南市政府｜2026 麻豆文旦節",
+        "url": "https://www.tainan.gov.tw/News_Content.aspx?n=13370&s=8835800&sms=9748"
+      },
+      {
+        "title": "臺南市政府｜文旦產季展售",
+        "url": "https://www.tainan.gov.tw/News_Content.aspx?Create=1&n=13370&s=8836457&sms=9748"
+      }
+    ]
   }
 ]
