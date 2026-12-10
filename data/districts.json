@@ -7,7 +7,7 @@
       "z": -2.5
     },
     "model": "xiaying",
-    "description": "北極殿・地方信仰"
+    "description": "北極殿・歲幣・下營香"
   },
   {
     "id": "ys",
@@ -17,7 +17,7 @@
       "z": -5.4
     },
     "model": "houbi",
-    "description": "月津港・港鎮記憶"
+    "description": "月津港・燈節・蜂炮"
   },
   {
     "id": "xyg",
@@ -27,7 +27,7 @@
       "z": -7.4
     },
     "model": "jiali",
-    "description": "糖業・五分車"
+    "description": "五分車・甘蔗糖業・舊縣治"
   },
   {
     "id": "hb",
@@ -37,7 +37,7 @@
       "z": -6
     },
     "model": "houbi",
-    "description": "農村・菁寮"
+    "description": "無米樂・冠軍米・菁寮老街"
   },
   {
     "id": "ly",
@@ -47,7 +47,7 @@
       "z": -2.7
     },
     "model": "guantian",
-    "description": "埤塘與水岸"
+    "description": "八翁酪農・德元埤・太康綠廊"
   },
   {
     "id": "bh",
@@ -57,7 +57,7 @@
       "z": -8.2
     },
     "model": "baihe",
-    "description": "關子嶺・水火同源"
+    "description": "水火同源・泥漿溫泉・蓮香・福安宮"
   },
   {
     "id": "ds",
@@ -67,7 +67,7 @@
       "z": -5.2
     },
     "model": "dongshan",
-    "description": "山城與咖啡"
+    "description": "東山鴨頭・175咖啡・174騎士驛站"
   },
   {
     "id": "xj",
@@ -77,7 +77,7 @@
       "z": -2
     },
     "model": "xuejia",
-    "description": "保生大帝信仰"
+    "description": "華宗盃・慈濟宮・虱目魚"
   },
   {
     "id": "bm",
@@ -87,7 +87,7 @@
       "z": -3.4
     },
     "model": "beimen",
-    "description": "鹽業文化"
+    "description": "井仔腳夕陽・烏腳病・錢來也"
   },
   {
     "id": "jj",
@@ -97,7 +97,7 @@
       "z": 3.6
     },
     "model": "jiali",
-    "description": "海岸聚落"
+    "description": "漁港魚市・海鮮・將軍吼"
   },
   {
     "id": "gt",
@@ -107,6 +107,16 @@
       "z": 0.6
     },
     "model": "guantian",
-    "description": "水利・農業"
+    "description": "烏山頭・菱角・水雉"
+  },
+  {
+    "id": "md",
+    "name": "麻豆",
+    "scenePosition": {
+      "x": 2.3,
+      "z": 2.5
+    },
+    "model": "madou",
+    "description": "總爺・代天府・文旦"
   }
 ]
