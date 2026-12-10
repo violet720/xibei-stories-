@@ -105,18 +105,29 @@
   {
     "id": "xinying-001",
     "districtId": "xyg",
-    "name": "新營鐵道文化園區",
-    "category": "產業記憶",
-    "summary": "以糖業鐵道探索地方產業記憶",
-    "address": null,
+    "name": "新營鐵道文化園區（五分車）",
+    "category": "糖業鐵道・產業記憶",
+    "summary": "新營糖廠轉型的鐵道文化園區；搭乘觀光五分車遠望嘉南平原，理解從運蔗到載客的歷史",
+    "address": "臺南市新營區中興路42號",
     "geoCoordinates": {
       "lat": null,
       "lng": null
     },
-    "verificationStatus": "待詳細查證",
+    "verificationStatus": "園區與路線有台糖官方資料・班次依最新公告",
     "visitStatus": "未記錄",
-    "sources": [],
-    "stories": []
+    "sources": [
+      {
+        "title": "台糖｜新營鐵道文化園區與五分車",
+        "url": "https://www.taisugar.com.tw/Chinese/Attractions_detail.aspx?n=10048&s=46"
+      },
+      {
+        "title": "臺南旅遊網｜新營鐵道文化園區",
+        "url": "https://www.twtainan.net/zh-tw/attractions/detail/498/"
+      }
+    ],
+    "stories": [
+      "story-xinying-sugar-train-administration"
+    ]
   },
   {
     "id": "houbi-001",
@@ -657,6 +668,56 @@
       {
         "title": "西拉雅國家風景區管理處｜菁寮老街",
         "url": "https://www.siraya-nsa.gov.tw/zh-tw/attractions/detail/210"
+      }
+    ]
+  },
+  {
+    "districtId": "xyg",
+    "address": null,
+    "geoCoordinates": {
+      "lat": null,
+      "lng": null
+    },
+    "visitStatus": "未記錄",
+    "stories": [
+      "story-xinying-sugar-train-administration"
+    ],
+    "id": "xinying-002",
+    "name": "新營糖廠與甘蔗產業記憶",
+    "category": "糖業產業史",
+    "summary": "曾為重要糖業基地的製糖廠與甘蔗運輸網絡，2001 年停榨、2003 年轉型鐵道文化園區",
+    "verificationStatus": "已據台糖歷史資料核對・歷史主題非獨立開放景點",
+    "sources": [
+      {
+        "title": "台糖通訊｜新營糖鐵歷史",
+        "url": "https://www.taisugar.com.tw/monthly/CPN.aspx?ms=1492&p=13389114&s=13389134"
+      },
+      {
+        "title": "台糖｜新營糖業鐵道文化園區",
+        "url": "https://www.taisugar.com.tw/Chinese/Attractions_detail.aspx?n=10048&s=45"
+      }
+    ]
+  },
+  {
+    "districtId": "xyg",
+    "address": null,
+    "geoCoordinates": {
+      "lat": null,
+      "lng": null
+    },
+    "visitStatus": "未記錄",
+    "stories": [
+      "story-xinying-sugar-train-administration"
+    ],
+    "id": "xinying-003",
+    "name": "新營舊縣治與民治市政中心",
+    "category": "行政歷史・城市發展",
+    "summary": "1945 年起為臺南縣政府所在地，見證新營成為溪北重要行政、商業及農產集散中心",
+    "verificationStatus": "歷史已有新營區公所官方資料・行政發展主題非觀光設施",
+    "sources": [
+      {
+        "title": "臺南市新營區公所｜歷史沿革",
+        "url": "https://xinying.tainan.gov.tw/cp.aspx?n=8163"
       }
     ]
   }
