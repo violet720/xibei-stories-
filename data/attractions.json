@@ -281,15 +281,30 @@
     "districtId": "gt",
     "name": "烏山頭水庫風景區",
     "category": "水利文化",
-    "summary": "從水庫認識地方水利與農業發展",
+    "summary": "從農業灌溉、嘉南大圳與八田與一銅像理解水利建設與地方生活",
     "address": null,
     "geoCoordinates": {
       "lat": null,
       "lng": null
     },
-    "verificationStatus": "待詳細查證",
+    "verificationStatus": "已有官方文史來源・開放資訊待確認",
     "visitStatus": "未記錄",
-    "sources": [],
-    "stories": []
+    "sources": [
+      {
+        "title": "經濟部水利署｜烏山頭水庫",
+        "url": "https://www.wra.gov.tw/News_Content.aspx?n=3254&s=19384"
+      },
+      {
+        "title": "文化部國家文化資產網｜烏山頭水庫暨嘉南大圳水利系統",
+        "url": "https://nchdb.boch.gov.tw/assets/overview/culturalLandscape/20091005000001"
+      },
+      {
+        "title": "農田水利署嘉南管理處｜烏山頭水庫環境教育據點",
+        "url": "https://wreef.com.tw/WREEF/web_page/WREEF020300.jsp"
+      }
+    ],
+    "stories": [
+      "story-guantian-wushantou"
+    ]
   }
 ]
