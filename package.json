@@ -1,0 +1,12 @@
+{
+  "name": "xibei-stories-visual-checks",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test:smoke": "node --test tests/source.test.mjs",
+    "test:visual": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.58.0"
+  }
+}
