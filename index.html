@@ -162,6 +162,26 @@ body.flat-mode #detail{z-index:15}
 #detail .district-item:hover,#detail .district-item:focus-visible{background:#e8f2e5;outline:2px solid #7f9c7f}
 #detail .district-return{border-radius:12px;background:#e6eee3;color:#23543c;border:1px solid #a4baa6;padding:7px 12px;cursor:pointer;font-weight:700}
 #detail .district-story-link{background:#326952}
+
+/* Destination roulette: optional, lightweight entry into district storytelling. */
+#open-roulette{background:#f9e5cd!important;border-color:#d4b68e!important;color:#664a2e!important}
+#roulette-dialog[hidden]{display:none!important}
+#roulette-dialog{position:fixed;inset:0;z-index:60;background:rgba(30,41,34,.6);display:flex;justify-content:center;align-items:center;padding:16px;color:#35473c}
+#roulette-card{position:relative;background:#fffaf0;width:min(420px,100%);max-height:min(93vh,850px);overflow-y:auto;border-radius:22px;border:1px solid #dec9ae;padding:18px 22px 22px;text-align:center;box-shadow:0 20px 64px #17291d55}
+#roulette-card h2{font:600 24px/1.4 'Noto Serif TC',serif;margin:5px 0}
+#roulette-card p{font-size:13px;line-height:1.7;margin:6px 0 12px;color:#6e665a}
+#roulette-close{position:absolute;right:13px;top:12px;width:34px;height:34px;border-radius:50%;background:#f3ebdb;color:#594d40;border:1px solid #d4c3ae;font-size:24px;cursor:pointer}
+#roulette-wrap{position:relative;width:min(300px,73vw,48vh);height:min(300px,73vw,48vh);margin:18px auto 12px}
+#roulette-pointer{position:absolute;z-index:2;top:-15px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:15px solid transparent;border-right:15px solid transparent;border-top:29px solid #bb5c43;filter:drop-shadow(0 3px 2px #0003)}
+#roulette-wheel{height:100%;width:100%;position:relative;overflow:hidden;border-radius:50%;border:8px solid #fff5dd;box-shadow:0 0 0 2px #bca888,0 10px 25px #0002;transform:rotate(0deg);transition:transform 4.3s cubic-bezier(.12,.7,.12,1);will-change:transform}
+.roulette-label{position:absolute;left:50%;top:50%;font-size:12px;font-weight:800;color:#344c3c;text-shadow:0 1px 1px #fffded;white-space:nowrap;line-height:1.2;pointer-events:none}
+#roulette-wheel:after{content:'✦';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:45px;height:45px;border-radius:50%;background:#fff7e6;border:3px solid #bba88e;display:grid;place-items:center;font-size:21px;color:#b36947}
+.roulette-action{background:#346c50;color:white;border:0;border-radius:99px;font:700 14px 'Noto Sans TC',sans-serif;padding:11px 20px;margin:5px;cursor:pointer}
+.roulette-action:disabled{opacity:.6;cursor:wait}
+#roulette-go[hidden]{display:none!important}
+#roulette-result{font-weight:700;color:#315843;min-height:44px;margin:8px 0;font-size:14px;line-height:1.6}
+@media(max-width:640px){#mode-tools{padding-right:0}#roulette-card{padding:15px 14px 17px}#roulette-card h2{font-size:20px}#roulette-wrap{margin:10px auto}#roulette-dialog{padding:9px}}
+@media(prefers-reduced-motion:reduce){#roulette-wheel{transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
@@ -170,11 +190,12 @@ body.flat-mode #detail{z-index:15}
 <header><h1>曾文溪北，沓沓仔行</h1><p>台南，不只有舊城。</p></header>
 <section id="panel" aria-live="polite"></section>
 <div id="hint">✦ 旋轉島嶼 · 發現小鎮日常</div>
-<div id="intro"><b>曾文溪北，沓沓仔行。</b><p>跨過曾文溪以北，時間彷彿自動調慢了半拍。不追趕打卡景點，只在百年樟樹下吹風、在紅磚老屋裡喝杯咖啡。這是一場不趕路的約定——<strong>曾文溪北，沓沓仔行</strong>。</p><p style="margin:12px 0 4px"><strong>熱鬧是一時的，生活是一輩子的。</strong></p><p>以在地生活為本、文化保存為根，探索節慶之外的溪北。</p><small style="display:block;margin-top:10px">轉動或點擊 3D 小島探索鄉鎮；點選右下角「📚 地方故事」閱讀完整文章。場景為文化意象，非精確地圖。</small><small style="display:block;margin-top:7px">網站版本：溪北故事 2026.12.11-J</small></div>
+<div id="intro"><b>曾文溪北，沓沓仔行。</b><p>跨過曾文溪以北，時間彷彿自動調慢了半拍。不追趕打卡景點，只在百年樟樹下吹風、在紅磚老屋裡喝杯咖啡。這是一場不趕路的約定——<strong>曾文溪北，沓沓仔行</strong>。</p><p style="margin:12px 0 4px"><strong>熱鬧是一時的，生活是一輩子的。</strong></p><p>以在地生活為本、文化保存為根，探索節慶之外的溪北。</p><small style="display:block;margin-top:10px">轉動或點擊 3D 小島探索鄉鎮；點選右下角「📚 地方故事」閱讀完整文章。場景為文化意象，非精確地圖。</small><small style="display:block;margin-top:7px">網站版本：溪北故事 2026.12.11-K</small></div>
 <details id="story-hub"><summary aria-label="開啟溪北地方故事選單">📚 地方故事（13篇）</summary><nav class="story-hub-list" aria-label="地方故事導覽"><b>探索溪北故事</b><a href="./stories/dongshan-duckhead-coffee-174-rider.html?edition=20261211i">🏍️ 東山｜東山鴨頭・175咖啡・174翼騎士驛站（新）</a><a href="./stories/baihe-hot-spring-lotus-fuan.html?edition=20261211h">♨️ 白河｜水火同源・蓮香・福安宮夜景（新）</a><a href="./stories/liuying-dairy-windmill-green-tunnel.html?edition=20261211g">🐄 柳營｜乳牛的家・德元埤・太康綠色隧道（新）</a><a href="./stories/xinying-sugar-train-administration.html?edition=20261211f">🚂 新營｜五分車・甘蔗糖業・舊縣治（新）</a><a href="./stories/houbi-rice-jingliao-ordinary-woman.html?edition=20261211e">🌾 後壁｜無米樂・冠軍米・俗女養成記（新）</a><a href="./stories/jiangjun-harbor-music-fireworks.html?edition=20261211d">🎆 將軍｜漁港魚市・將軍吼・煙火（新）</a><a href="./stories/beimen-sea-medical-memory-grocery.html?edition=20261211b">🌅 北門｜井仔腳夕陽・烏腳病・錢來也</a><a href="./stories/madou-sugar-temple-pomelo.html?edition=20261211a">🍊 麻豆｜總爺・五王廟・文旦（新）</a><a href="./stories/xuejia-volleyball-temple-milkfish.html?edition=20261210j">🏐 學甲｜華宗盃・慈濟宮・虱目魚（新）</a><a href="./stories/guantian-waterchestnut.html?edition=20261210j">🌿 官田｜菱角・葫蘆埤・水雉</a><a href="./stories/guantian-wushantou.html?edition=20261210j">🌊 官田｜烏山頭水庫</a><a href="./stories/yanshui-festivals.html?edition=20261210j">🏮 鹽水｜燈節・蜂炮與地方生活</a><a href="./stories/xiaying-beiji.html?edition=20261210j">🧧 下營｜北極殿・歲幣與下營香</a></nav></details>
 <button id="open-directory" aria-controls="directory" aria-expanded="false">景點索引 · 37</button>
-<div id="mode-tools" role="group" aria-label="瀏覽模式與探索清單"><button type="button" id="mode-3d" aria-pressed="true">🌳 3D 小島</button><button type="button" id="mode-2d" aria-pressed="false">▦ 2D 圖文導覽</button><button type="button" id="open-explore">♡ 我的探索清單（0）</button></div>
+<div id="mode-tools" role="group" aria-label="瀏覽模式與探索清單"><button type="button" id="mode-3d" aria-pressed="true">🌳 3D 小島</button><button type="button" id="mode-2d" aria-pressed="false">▦ 2D 圖文導覽</button><button type="button" id="open-explore">♡ 我的探索清單（0）</button><button type="button" id="open-roulette" aria-haspopup="dialog" aria-controls="roulette-dialog">🎡 溪北去哪玩？</button></div>
 <section id="flat-view" hidden aria-label="2D 圖文導覽"><h2 id="flat-title">以行政區探索溪北</h2><p class="flat-intro" id="flat-description">依鄉鎮閱讀景點、地方故事與來源。這是圖文瀏覽模式，不是精確地理底圖。</p><div id="flat-districts" class="flat-districts" aria-label="行政區選擇"></div><div id="flat-grid" class="flat-grid"></div></section>
+<div id="roulette-dialog" hidden role="dialog" aria-modal="true" aria-labelledby="roulette-title"><div id="roulette-card"><button type="button" id="roulette-close" aria-label="關閉轉盤">×</button><h2 id="roulette-title">🎡 溪北去哪玩？</h2><p>讓轉盤替今天選一個小鎮，從地方故事開始探索。</p><div id="roulette-wrap"><div id="roulette-pointer" aria-hidden="true"></div><div id="roulette-wheel" aria-hidden="true"></div></div><div id="roulette-result" role="status" aria-live="polite">12 個行政區，準備好了嗎？</div><button id="roulette-spin" class="roulette-action" type="button">🎲 開始轉盤</button><button id="roulette-go" class="roulette-action" type="button" hidden>📍 探索這個地方</button><p style="font-size:11px;margin-top:10px">每區機率相同，結果為隨機推薦，不代表交通路線或店家營業狀況。</p></div></div>
 <aside id="directory" hidden aria-label="景點索引">
  <div class="directory-head"><div><h2>景點索引</h2><p class="subline">11 個鄉鎮 · 18 處候選景點</p></div><button class="icon-button" id="close-directory" aria-label="關閉索引">×</button></div>
  <input id="query" placeholder="搜尋景點、行政區、文化主題" aria-label="搜尋景點">
@@ -723,6 +744,31 @@ function showAttraction(id,focus){var a=ATTRACTIONS.find(function(a){return a.id
  if(a.sources&&a.sources.length){html+='<section class="story"><h3>資料來源</h3>';a.sources.forEach(function(src){if(typeof src==='object'&&src.url&&src.url.indexOf('https://')===0){html+='<p><a href="'+escapeHTML(src.url)+'" target="_blank" rel="noopener noreferrer">'+escapeHTML(src.title||'官方資料')+' ↗</a></p>'}});html+='</section>'}
  html+='<small>開放時間與未核實資料請以官方資訊確認；地景為文化意象。</small><a href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent('臺南市 '+d.name+' '+a.name)+'" target="_blank" rel="noopener noreferrer">在 Google 地圖搜尋 ↗</a><p class="caution">3D 地景為文化意象；導航連結採名稱搜尋，請以地圖搜尋結果與官方資訊核實。</p>';
  detail.innerHTML=html;detail.hidden=false;document.getElementById('back').onclick=home;document.getElementById('district-return').onclick=function(){districtOverview(a.districtId)};document.getElementById('favorite-toggle').onclick=function(){toggleFavorite(a.id)};detail.scrollTop=0}
+
+// Interactive roulette: all 12 districts have equal probability. The arrow at twelve o'clock determines the selected district.
+(function initRoulette(){
+ var openBtn=document.getElementById('open-roulette'),dialog=document.getElementById('roulette-dialog'),closeBtn=document.getElementById('roulette-close'),wheel=document.getElementById('roulette-wheel'),spin=document.getElementById('roulette-spin'),goBtn=document.getElementById('roulette-go'),result=document.getElementById('roulette-result');
+ var colors=['#dae9ce','#f2e5bb','#e9d6bd','#cfe5d9','#dfdcc2','#d7e6c9','#ecd2bd','#dce2ba','#ecdcc9','#d5e8d8','#ebddbd','#d5e0c7'];
+ var angle=360/DISTRICTS.length,stops=[];DISTRICTS.forEach(function(d,i){stops.push(colors[i]+' '+(i*angle)+'deg '+((i+1)*angle)+'deg')});wheel.style.background='conic-gradient('+stops.join(',')+')';
+ DISTRICTS.forEach(function(d,i){var label=document.createElement('span');label.className='roulette-label';label.textContent=d.name;var theta=(i+.5)*angle*Math.PI/180;label.style.transform='translate(-50%,-50%) translate('+Math.sin(theta)*98+'px,'+(-Math.cos(theta)*98)+'px)';wheel.appendChild(label)});
+ var currentAngle=0,chosen=null,busy=false,finishTimer=null,priorFocus=null;
+ function open(){priorFocus=document.activeElement;dialog.hidden=false;closeBtn.focus()}
+ function close(){if(busy)return;dialog.hidden=true;if(priorFocus&&priorFocus.focus)priorFocus.focus()}
+ openBtn.onclick=open;closeBtn.onclick=close;
+ dialog.addEventListener('click',function(e){if(e.target===dialog)close()});
+ dialog.addEventListener('keydown',function(e){if(e.key==='Escape'){e.preventDefault();close()}if(e.key==='Tab'){var focusable=[closeBtn,spin];if(!goBtn.hidden)focusable.push(goBtn);var index=focusable.indexOf(document.activeElement);if(e.shiftKey&&index===0){focusable[focusable.length-1].focus();e.preventDefault()}else if(!e.shiftKey&&index===focusable.length-1){focusable[0].focus();e.preventDefault()}}});
+ spin.onclick=function(){
+  if(busy)return;busy=true;spin.disabled=true;closeBtn.disabled=true;goBtn.hidden=true;chosen=DISTRICTS[Math.floor(Math.random()*DISTRICTS.length)];result.textContent='轉盤轉動中……';
+  var ix=DISTRICTS.indexOf(chosen),target=((360-((ix+.5)*angle))%360+360)%360,current=((currentAngle%360)+360)%360;
+  currentAngle+=1800+((target-current+360)%360);
+  wheel.style.transform='rotate('+currentAngle+'deg)';
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(finishTimer)clearTimeout(finishTimer);
+  finishTimer=setTimeout(function(){result.textContent='🎉 抽到 '+chosen.name+'！'+chosen.description+'。';goBtn.hidden=false;busy=false;spin.disabled=false;closeBtn.disabled=false;spin.textContent='🔄 再轉一次'},reduced?30:4380);
+ };
+ goBtn.onclick=function(){if(!chosen||busy)return;dialog.hidden=true;setBrowseMode('3d');toggleDirectory(false);var target=DATA.find(function(x){return x.id===chosen.id});if(target)go(target);};
+})();
+
 document.getElementById('open-directory').onclick=function(){toggleDirectory(directory.hidden)};document.getElementById('close-directory').onclick=function(){toggleDirectory(false)};search.addEventListener('input',renderList);renderFilters();renderList();
 var st={tx:0,ty:0,tz:0,r:36,th:.55,ph:1.0},goal={tx:0,ty:0,tz:0,r:30,th:.55,ph:1.0};
 home();
