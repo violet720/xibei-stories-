@@ -14,8 +14,32 @@
   {
     "from": "ys",
     "to": "xj",
-    "type": "民俗信仰",
-    "reason": "從鹽水蜂炮的祭典文化，延伸認識學甲慈濟宮與在地信仰。"
+    "type": "宗教文化",
+    "reason": "同樣能觀察宗教祭典如何形塑地方生活，但鹽水的蜂炮與學甲的上白礁呈現不同的儀式特色。",
+    "comparison": {
+      "theme": "兩種祭典，如何凝聚地方記憶？",
+      "common": "兩地都有以廟宇信仰為核心的祭典與遶境活動，居民透過參與延續地方民俗。",
+      "fromLabel": "鹽水｜蜂炮",
+      "fromFeature": "以武廟關聖帝君遶境及元宵蜂炮施放聞名，呈現迎神祈安與蜂炮民俗。",
+      "toLabel": "學甲｜上白礁",
+      "toFeature": "以慈濟宮保生大帝信仰、上白礁謁祖、遶境及傳統藝陣為特色。",
+      "insight": "先認識鹽水的迎神與蜂炮，再比較學甲的謁祖與藝陣，觀察同屬地方信仰的祭典，如何發展不同的表現形式。",
+      "note": "此為文化主題比較，不代表兩地祭典具有直接傳承關係；實際活動日期與安排請以主辦單位公告為準。",
+      "sources": [
+        {
+          "title": "內政部｜鹽水蜂炮",
+          "url": "https://taiwangods.moi.gov.tw/html/landscape/1_0011.aspx?i=82"
+        },
+        {
+          "title": "臺南市文化資產管理處｜學甲慈濟宮",
+          "url": "https://tmach-culture.tainan.gov.tw/templemuseums/templepage.asp?mainid=EA88681D-D30D-45A3-A318-BDF96EB69C03"
+        },
+        {
+          "title": "內政部｜學甲上白礁暨刈香",
+          "url": "https://taiwangods.moi.gov.tw/html/cultural/3_0011.aspx?i=80"
+        }
+      ]
+    }
   },
   {
     "from": "ys",
