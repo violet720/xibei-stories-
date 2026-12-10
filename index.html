@@ -117,6 +117,28 @@ body{background:linear-gradient(180deg,#66AAFA 0%,#8CCDF8 43%,#B8E9F3 100%)!impo
 #intro{background:rgba(255,249,229,.95)!important}
 header{background:rgba(255,249,229,.92)!important}
 #hint{color:#6B5948;background:rgba(255,247,225,.9)}
+
+#mode-tools{position:fixed;z-index:14;top:78px;right:24px;display:flex;gap:6px;flex-wrap:wrap;max-width:min(510px,calc(100% - 24px))}
+#mode-tools button{border:1px solid #91b28f;border-radius:999px;background:#fffaf0;color:#335b45;font:700 12px 'Noto Sans TC',sans-serif;padding:8px 12px;cursor:pointer;box-shadow:0 4px 12px #0001}
+#mode-tools button[aria-pressed=true]{background:#2e765c;color:white}
+#flat-view{position:fixed;z-index:8;inset:128px 24px 22px;background:#faf5e9f7;border:1px solid #d8cbb5;border-radius:22px;padding:18px 20px;overflow-y:auto;box-shadow:0 12px 35px #0002;color:#3a3833}
+#flat-view[hidden]{display:none}
+#flat-view h2{font:600 23px 'Noto Serif TC',serif;margin:0 0 8px}
+.flat-intro{font-size:13px;color:#5f6154;margin:4px 0 15px}
+.flat-districts{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.flat-districts button{border:1px solid #c7d2bf;border-radius:999px;padding:5px 12px;background:#fffaf1;cursor:pointer;color:#415845}
+.flat-districts button[aria-pressed=true]{background:#337457;color:white}
+.flat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.flat-card{background:#fffdf7;border:1px solid #e3d9c8;border-radius:15px;padding:15px}
+.flat-card h3{margin:0;font-size:16px}.flat-card p{font-size:12px;margin:7px 0;color:#655e54}
+.flat-card button{border:0;background:#e2f0dc;border-radius:10px;color:#22583d;padding:7px 11px;cursor:pointer;font-weight:700}
+.flat-card .flat-save{background:#f9ece4;color:#8e4939;margin-left:6px}
+.flat-card small{display:block;font-size:11px;color:#777;margin-bottom:9px}
+.flat-empty{font-size:14px;padding:22px;background:#fff9ef;border-radius:12px}
+body.flat-mode .tag{display:none!important}
+body.flat-mode #intro,body.flat-mode #hint{display:none!important}
+body.flat-mode #detail{z-index:15}
+@media(max-width:640px){#mode-tools{top:72px;left:12px;right:12px;max-width:none;justify-content:flex-start}#mode-tools button{font-size:11px;padding:6px 9px}#flat-view{top:122px;left:10px;right:10px;bottom:10px;padding:13px}body.flat-mode #detail{max-height:53vh}}
 </style>
 </head>
 <body>
@@ -125,8 +147,10 @@ header{background:rgba(255,249,229,.92)!important}
 <header><h1>曾文溪北，沓沓仔行</h1><p>台南，不只有舊城。</p></header>
 <section id="panel" aria-live="polite"></section>
 <div id="hint">✦ 旋轉島嶼 · 發現小鎮日常</div>
-<div id="intro"><b>曾文溪北，沓沓仔行。</b><p>跨過曾文溪以北，時間彷彿自動調慢了半拍。不追趕打卡景點，只在百年樟樹下吹風、在紅磚老屋裡喝杯咖啡。這是一場不趕路的約定——<strong>曾文溪北，沓沓仔行</strong>。</p><small>轉動島嶼探索鄉鎮。場景為文化意象，非精確地圖。</small><p style="margin:12px 0 0"><a href="./stories/xiaying-beiji.html?edition=20261210b" style="display:inline-block;padding:8px 13px;border-radius:12px;background:#e2f0d8;color:#22583d;font-weight:700;border:1px solid #a4c4a0;text-decoration:none">📖 新增專題｜下營北極殿：歲幣、犁轎與大廟故事</a></p><p style="margin:10px 0 4px"><strong>熱鬧是一時的，生活是一輩子的。</strong><br><small>以在地生活為本、文化保存為根，探索節慶之外的溪北。</small></p><p style="margin:8px 0 0"><a href="./stories/yanshui-festivals.html?edition=20261210c#beyond-festival" style="display:inline-block;padding:8px 13px;border-radius:12px;background:#e2f0d8;color:#22583d;font-weight:700;border:1px solid #a4c4a0;text-decoration:none">📖 鹽水新篇｜燈節、蜂炮與熱鬧之後的日常</a></p><small style="display:block;margin-top:5px">網站版本：溪北故事 2026.12.10-C</small></div>
+<div id="intro"><b>曾文溪北，沓沓仔行。</b><p>跨過曾文溪以北，時間彷彿自動調慢了半拍。不追趕打卡景點，只在百年樟樹下吹風、在紅磚老屋裡喝杯咖啡。這是一場不趕路的約定——<strong>曾文溪北，沓沓仔行</strong>。</p><small>轉動島嶼探索鄉鎮。場景為文化意象，非精確地圖。</small><p style="margin:12px 0 0"><a href="./stories/xiaying-beiji.html?edition=20261210b" style="display:inline-block;padding:8px 13px;border-radius:12px;background:#e2f0d8;color:#22583d;font-weight:700;border:1px solid #a4c4a0;text-decoration:none">📖 新增專題｜下營北極殿：歲幣、犁轎與大廟故事</a></p><p style="margin:10px 0 4px"><strong>熱鬧是一時的，生活是一輩子的。</strong><br><small>以在地生活為本、文化保存為根，探索節慶之外的溪北。</small></p><p style="margin:8px 0 0"><a href="./stories/yanshui-festivals.html?edition=20261210c#beyond-festival" style="display:inline-block;padding:8px 13px;border-radius:12px;background:#e2f0d8;color:#22583d;font-weight:700;border:1px solid #a4c4a0;text-decoration:none">📖 鹽水新篇｜燈節、蜂炮與熱鬧之後的日常</a></p><small style="display:block;margin-top:5px">網站版本：溪北故事 2026.12.10-D</small></div>
 <button id="open-directory" aria-controls="directory" aria-expanded="false">景點索引 · 15</button>
+<div id="mode-tools" role="group" aria-label="瀏覽模式與探索清單"><button type="button" id="mode-3d" aria-pressed="true">🌳 3D 小島</button><button type="button" id="mode-2d" aria-pressed="false">▦ 2D 圖文導覽</button><button type="button" id="open-explore">♡ 我的探索清單（0）</button></div>
+<section id="flat-view" hidden aria-label="2D 圖文導覽"><h2 id="flat-title">以行政區探索溪北</h2><p class="flat-intro" id="flat-description">依鄉鎮閱讀景點、地方故事與來源。這是圖文瀏覽模式，不是精確地理底圖。</p><div id="flat-districts" class="flat-districts" aria-label="行政區選擇"></div><div id="flat-grid" class="flat-grid"></div></section>
 <aside id="directory" hidden aria-label="景點索引">
  <div class="directory-head"><div><h2>景點索引</h2><p class="subline">11 個鄉鎮 · 15 處候選景點</p></div><button class="icon-button" id="close-directory" aria-label="關閉索引">×</button></div>
  <input id="query" placeholder="搜尋景點、行政區、文化主題" aria-label="搜尋景點">
@@ -590,9 +614,36 @@ var favorites=[];
 try{var stored=JSON.parse(localStorage.getItem(FAVORITES_KEY)||'[]');if(Array.isArray(stored))favorites=stored.filter(function(id){return typeof id==='string'&&ATTRACTIONS.some(function(a){return a.id===id})})}catch(err){favorites=[]}
 function isFavorite(id){return favorites.indexOf(id)!==-1}
 function toggleFavorite(id){if(!ATTRACTIONS.some(function(a){return a.id===id}))return;favorites=isFavorite(id)?favorites.filter(function(x){return x!==id}):favorites.concat([id]);try{localStorage.setItem(FAVORITES_KEY,JSON.stringify(favorites))}catch(err){/* Private mode may block saving; session still works. */}
- renderFilters();renderList();
+ renderFilters();renderList();updateExploreCount();if(viewMode==='2d')renderFlatView();
  var control=document.getElementById('favorite-toggle');if(control){control.textContent=isFavorite(id)?'♥ 已收藏｜取消收藏':'♡ 收藏這個景點';control.setAttribute('aria-pressed',String(isFavorite(id)))}}
 
+var flatView=document.getElementById('flat-view'),flatGrid=document.getElementById('flat-grid');
+var flatSelected='all',flatCollection=false,viewMode='3d';
+var btn3D=document.getElementById('mode-3d'),btn2D=document.getElementById('mode-2d'),exploreBtn=document.getElementById('open-explore');
+function setBrowseMode(mode){
+ viewMode=mode;document.body.classList.toggle('flat-mode',mode==='2d');
+ flatView.hidden=mode!=='2d';btn3D.setAttribute('aria-pressed',String(mode==='3d'));btn2D.setAttribute('aria-pressed',String(mode==='2d'));
+ if(mode==='2d'){directory.hidden=true;document.getElementById('open-directory').setAttribute('aria-expanded','false');renderFlatView()}else{flatCollection=false}
+}
+function renderFlatView(){
+ var head=document.getElementById('flat-title'),desc=document.getElementById('flat-description'),bar=document.getElementById('flat-districts');
+ head.textContent=flatCollection?'♡ 我的探索清單':'以行政區探索溪北';
+ desc.textContent=flatCollection?'收藏的景點保存在目前瀏覽器中，可點選閱讀故事或查詢地圖；不是已安排好的路線。':'依行政區閱讀景點、地方故事與資料來源；此模式為圖文導覽，非精確 2D 地理地圖。';
+ bar.innerHTML='';flatGrid.innerHTML='';
+ if(!flatCollection){[['all','全部']].concat(DISTRICTS.map(function(d){return[d.id,d.name]})).forEach(function(pair){var b=document.createElement('button');b.type='button';b.textContent=pair[1];b.setAttribute('aria-pressed',String(flatSelected===pair[0]));b.onclick=function(){flatSelected=pair[0];renderFlatView()};bar.appendChild(b)})}
+ var items=ATTRACTIONS.filter(function(a){return flatCollection?isFavorite(a.id):(flatSelected==='all'||a.districtId===flatSelected)});
+ if(!items.length){flatGrid.innerHTML='<p class="flat-empty">'+(flatCollection?'尚未收藏景點。先到景點資訊按「♡ 收藏」即可加入探索清單。':'此行政區尚無候選景點。')+'</p>';return}
+ items.forEach(function(a){var d=DISTRICTS.find(function(x){return x.id===a.districtId});var card=document.createElement('article');card.className='flat-card';
+ card.innerHTML='<small>'+escapeHTML(d?d.name:'')+'區 · '+escapeHTML(a.category)+' · '+escapeHTML(a.verificationStatus)+'</small><h3>'+escapeHTML(a.name)+'</h3><p>'+escapeHTML(a.summary)+'</p>';
+ var open=document.createElement('button');open.type='button';open.textContent='閱讀景點資訊';open.onclick=function(){showAttraction(a.id,false)};card.appendChild(open);
+ var save=document.createElement('button');save.type='button';save.className='flat-save';save.textContent=isFavorite(a.id)?'♥ 取消收藏':'♡ 加入清單';save.onclick=function(){toggleFavorite(a.id);renderFlatView()};card.appendChild(save);flatGrid.appendChild(card)
+ })
+}
+btn3D.onclick=function(){setBrowseMode('3d');home()};
+btn2D.onclick=function(){flatCollection=false;setBrowseMode('2d');detail.hidden=true};
+exploreBtn.onclick=function(){flatCollection=true;setBrowseMode('2d');detail.hidden=true};
+function updateExploreCount(){exploreBtn.textContent='♡ 我的探索清單（'+favorites.length+'）'}
+updateExploreCount();
 function escapeHTML(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function toggleDirectory(open){directory.hidden=!open;document.getElementById('open-directory').setAttribute('aria-expanded',String(open));if(open){renderList();search.focus()}}
 function renderFilters(){filters.innerHTML='';[['all','全部'],['favorites','♡ 我的收藏（'+favorites.length+'）']].concat(DISTRICTS.map(function(d){return [d.id,d.name]})).forEach(function(item){var b=document.createElement('button');b.className='filter'+(selectedDistrict===item[0]?' active':'');b.textContent=item[1];b.onclick=function(){selectedDistrict=item[0];renderFilters();renderList()};filters.appendChild(b)})}
@@ -607,7 +658,8 @@ function showAttraction(id,focus){var a=ATTRACTIONS.find(function(a){return a.id
  html+='<p><button type="button" id="favorite-toggle" class="favorite-button" aria-pressed="'+String(isFavorite(a.id))+'">'+(isFavorite(a.id)?'♥ 已收藏｜取消收藏':'♡ 收藏這個景點')+'</button></p>';
   var related=STORIES.filter(function(s){return s.attractionId===a.id});if(related.length){html+='<p class="eyebrow">溪北人說故事 · LOCAL STORIES</p>';related.forEach(function(s){html+='<section class="story"><h3>'+escapeHTML(s.title)+'</h3><p>'+escapeHTML(s.body)+'</p><small>'+escapeHTML(s.provenance)+'</small></section>'})}else{html+='<div class="story"><p>這個地方的完整文化故事仍在整理中。歡迎先透過地圖認識它的位置與主題。</p></div>'}
 
- html+='<small>地址、開放資訊及文史來源將逐筆補查；目前為策展候選資料。</small><a href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent('臺南市 '+d.name+' '+a.name)+'" target="_blank" rel="noopener noreferrer">在 Google 地圖搜尋 ↗</a><p class="caution">3D 地景為文化意象；導航連結採名稱搜尋，請以地圖搜尋結果與官方資訊核實。</p>';
+ if(a.sources&&a.sources.length){html+='<section class="story"><h3>資料來源</h3>';a.sources.forEach(function(src){if(typeof src==='object'&&src.url&&src.url.indexOf('https://')===0){html+='<p><a href="'+escapeHTML(src.url)+'" target="_blank" rel="noopener noreferrer">'+escapeHTML(src.title||'官方資料')+' ↗</a></p>'}});html+='</section>'}
+ html+='<small>開放時間與未核實資料請以官方資訊確認；地景為文化意象。</small><a href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent('臺南市 '+d.name+' '+a.name)+'" target="_blank" rel="noopener noreferrer">在 Google 地圖搜尋 ↗</a><p class="caution">3D 地景為文化意象；導航連結採名稱搜尋，請以地圖搜尋結果與官方資訊核實。</p>';
  detail.innerHTML=html;detail.hidden=false;document.getElementById('back').onclick=home;document.getElementById('favorite-toggle').onclick=function(){toggleFavorite(a.id)};detail.scrollTop=0}
 document.getElementById('open-directory').onclick=function(){toggleDirectory(directory.hidden)};document.getElementById('close-directory').onclick=function(){toggleDirectory(false)};search.addEventListener('input',renderList);renderFilters();renderList();
 var st={tx:0,ty:0,tz:0,r:36,th:.55,ph:1.0},goal={tx:0,ty:0,tz:0,r:30,th:.55,ph:1.0};
