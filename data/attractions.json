@@ -207,21 +207,27 @@
     "districtId": "xj",
     "name": "學甲慈濟宮",
     "category": "宗教文化",
-    "summary": "以廟宇了解地方信仰文化",
+    "summary": "保生大帝信仰、學甲上白礁重要民俗與地方庄頭文化",
     "address": null,
     "geoCoordinates": {
       "lat": null,
       "lng": null
     },
-    "verificationStatus": "已有官方參考資料・細節待核",
+    "verificationStatus": "已有官方文化資產與景點資料",
     "visitStatus": "未記錄",
     "sources": [
       {
-        "title": "臺南旅遊網｜學甲慈濟宮相關行程",
-        "url": "https://www.twtainan.net/zh-tw/event/newsdetail/6320/"
+        "title": "臺南旅遊網｜學甲慈濟宮",
+        "url": "https://www.twtainan.net/zh-tw/attractions/detail/475/"
+      },
+      {
+        "title": "國家文化資產網｜學甲上白礁",
+        "url": "https://nchdb.boch.gov.tw/city/TN/assets/overview/folklore/20220926000003/"
       }
     ],
-    "stories": []
+    "stories": [
+      "story-xuejia-three-lines"
+    ]
   },
   {
     "id": "beimen-001",
@@ -332,6 +338,60 @@
     ],
     "stories": [
       "story-guantian-waterchestnut"
+    ]
+  },
+  {
+    "id": "xuejia-002",
+    "districtId": "xj",
+    "name": "華宗盃排球錦標賽",
+    "category": "地方體育活動",
+    "summary": "紀念陳華宗的全國性排球賽事，連結學甲校園、運動文化與地方記憶",
+    "address": null,
+    "geoCoordinates": {
+      "lat": null,
+      "lng": null
+    },
+    "verificationStatus": "已有排球協會與臺南市體育局資料・賽程場館依每屆公告",
+    "visitStatus": "未記錄",
+    "sources": [
+      {
+        "title": "中華民國排球協會｜115年第47屆華宗盃",
+        "url": "https://www.ctvba.org.tw/article/1981/115%E5%B9%B4%E5%85%A8%E5%9C%8B%E7%AC%AC47%E5%B1%86%E8%8F%AF%E5%AE%97%E7%9B%83%E6%8E%92%E7%90%83%E9%8C%A6%E6%A8%99%E8%B3%BD%E7%AB%B6%E8%B3%BD%E8%A6%8F%E7%A8%8B-%E6%9B%B4%E6%96%B0%E6%88%90%E7%B8%BE%E4%B8%80%E8%A6%BD%E8%A1%A8-"
+      },
+      {
+        "title": "臺南市體育局｜華宗盃背景",
+        "url": "https://sports.tainan.gov.tw/html2/governance?gmc_guid=&sid=655c5cddc1f4b"
+      }
+    ],
+    "stories": [
+      "story-xuejia-three-lines"
+    ]
+  },
+  {
+    "id": "xuejia-003",
+    "districtId": "xj",
+    "name": "學甲虱目魚養殖產業",
+    "category": "地方養殖產業",
+    "summary": "從養殖魚塭、漁民勞動到虱目魚加工與產銷，理解學甲的產業日常",
+    "address": null,
+    "geoCoordinates": {
+      "lat": null,
+      "lng": null
+    },
+    "verificationStatus": "已有區公所與農業部資料・非單一開放景點",
+    "visitStatus": "未記錄",
+    "sources": [
+      {
+        "title": "學甲區公所｜虱目魚產業",
+        "url": "https://syuejia.tainan.gov.tw/cp.aspx?n=6028"
+      },
+      {
+        "title": "農業部食農教育平台｜虱目魚",
+        "url": "https://fae.moa.gov.tw/map/food_item.php?id=2&type=AS03"
+      }
+    ],
+    "stories": [
+      "story-xuejia-three-lines"
     ]
   }
 ]
