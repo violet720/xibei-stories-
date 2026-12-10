@@ -27,3 +27,32 @@ jobs:
             test-results/
             playwright-report/
           if-no-files-found: ignore
+
+  # Quality Gate: deployment is allowed only after browser-check succeeds.
+  # Keep this disabled while Pages still deploys directly from the main branch.
+  # To activate: Settings > Pages > Source: GitHub Actions
+  # and Settings > Secrets and variables > Actions > Variables:
+  # ENABLE_GATED_DEPLOY = true
+  deploy-pages:
+    if: ${{ github.event_name == 'push' && vars.ENABLE_GATED_DEPLOY == 'true' }}
+    needs: browser-check
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    concurrency:
+      group: github-pages
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: '.'
+      - name: Deploy only after all tests pass
+        id: deployment
+        uses: actions/deploy-pages@v4
