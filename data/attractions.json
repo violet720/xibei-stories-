@@ -234,21 +234,27 @@
     "districtId": "bm",
     "name": "井仔腳瓦盤鹽田",
     "category": "鹽業文化",
-    "summary": "保存瓦盤鹽田景觀與傳統鹽業記憶",
+    "summary": "夕陽灑落瓦盤鹽田，映照傳統曬鹽產業的地方記憶；策展者總會想起田馥甄的〈懸日〉",
     "address": null,
     "geoCoordinates": {
       "lat": null,
       "lng": null
     },
-    "verificationStatus": "已有官方參考資料・細節待核",
+    "verificationStatus": "鹽業歷史有官方資料・夕陽與音樂聯想屬個人感受",
     "visitStatus": "未記錄",
     "sources": [
       {
         "title": "臺南旅遊網｜井仔腳瓦盤鹽田",
         "url": "https://www.twtainan.net/zh-tw/attractions/detail/587/"
+      },
+      {
+        "title": "雲嘉南濱海國家風景區管理處｜井仔腳瓦盤鹽田",
+        "url": "https://www.swcoast-nsa.gov.tw/zh-tw/attraction/details/369"
       }
     ],
-    "stories": []
+    "stories": [
+      "story-beimen-sea-medical-grocery"
+    ]
   },
   {
     "id": "beimen-002",
@@ -537,6 +543,60 @@
       {
         "title": "雲嘉南濱海國家風景區管理處｜錢來也雜貨店",
         "url": "https://www.swcoast-nsa.gov.tw/zh-tw/attraction/details/000138"
+      }
+    ]
+  },
+  {
+    "districtId": "jj",
+    "address": null,
+    "geoCoordinates": {
+      "lat": null,
+      "lng": null
+    },
+    "visitStatus": "未記錄",
+    "stories": [
+      "story-jiangjun-harbor-music"
+    ],
+    "id": "jiangjun-002",
+    "name": "將軍漁港觀光魚市",
+    "category": "漁業文化・海鮮餐飲",
+    "summary": "從魚市的生鮮漁獲、港邊海鮮料理，到漁民靠港與交易的日常",
+    "verificationStatus": "已有官方觀光資料・魚貨及店家營業依現場資訊",
+    "sources": [
+      {
+        "title": "臺南旅遊網｜將軍漁港",
+        "url": "https://www.twtainan.net/zh-tw/attractions/detail/469/"
+      },
+      {
+        "title": "雲嘉南濱海國家風景區管理處｜將軍觀光漁港",
+        "url": "https://www.swcoast-nsa.gov.tw/zh-tw/attraction/details/51"
+      }
+    ]
+  },
+  {
+    "districtId": "jj",
+    "address": null,
+    "geoCoordinates": {
+      "lat": null,
+      "lng": null
+    },
+    "visitStatus": "未記錄",
+    "stories": [
+      "story-jiangjun-harbor-music"
+    ],
+    "id": "jiangjun-003",
+    "name": "臺南夏日音樂節－將軍吼",
+    "category": "夏季音樂活動",
+    "summary": "夏季港邊音樂節與煙火展演；實際日期、演出與煙火以當屆公告為準",
+    "verificationStatus": "已有官方活動資料・非常態開放展演",
+    "sources": [
+      {
+        "title": "臺南旅遊網｜2026將軍吼",
+        "url": "https://www.twtainan.net/zh-tw/event/newsdetail/7972/"
+      },
+      {
+        "title": "臺南市政府｜2026將軍吼開幕活動",
+        "url": "https://info.tainan.gov.tw/News_Content.aspx?n=25742&s=8828316"
       }
     ]
   }
