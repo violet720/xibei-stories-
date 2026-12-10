@@ -945,6 +945,18 @@ var hit=[],tags=[],cur=null,items=[];
 DATA.forEach(function(d){var g=new THREE.Group();g.position.set(d.x,TOP,d.z);d.b(g);decorateDistrict(g,d);g.traverse(function(o){if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});S.add(g);
  var h=new THREE.Mesh(new THREE.SphereGeometry(2,6,6),new THREE.MeshBasicMaterial({visible:false}));h.position.set(d.x,TOP+.6,d.z);h.userData.d=d;S.add(h);hit.push(h);
  var b=document.createElement('button');b.className='tag';b.textContent=d.n;b.onclick=function(){go(d)};document.body.appendChild(b);d.tag=b});
+// Screen-space labels are anchored to the three 3D storefronts so their names remain legible.
+var madouScene=DATA.find(function(d){return d.id==='md'});
+var madouShopTags=[];
+if(madouScene){
+ [['麥當勞',-1.75,'#C92326'],['星巴克',0,'#075D44'],['丹丹漢堡',1.75,'#E05C27']].forEach(function(shop){
+  var tag=document.createElement('div');tag.textContent=shop[0];
+  tag.setAttribute('aria-label','麻豆店面：'+shop[0]);
+  tag.style.cssText='position:fixed;left:0;top:0;z-index:9;display:none;pointer-events:none;border:2px solid #fff7e7;border-radius:7px;padding:5px 9px;background:'+shop[2]+';color:white;font:700 15px/1.25 "Noto Sans TC",sans-serif;white-space:nowrap;box-shadow:0 3px 12px #0006;transform:translate(-50%,-100%)';
+  document.body.appendChild(tag);
+  madouShopTags.push({el:tag,x:madouScene.x+shop[1],z:madouScene.z+1.95,y:TOP+2.18});
+ });
+}
 var panel=document.getElementById('panel');
 var directory=document.getElementById('directory'), detail=document.getElementById('detail'), list=document.getElementById('list'), search=document.getElementById('query'), filters=document.getElementById('filters');
 var selectedDistrict='all';
@@ -1108,7 +1120,14 @@ var v=new THREE.Vector3();
 function loop(){requestAnimationFrame(loop);for(var k in st)st[k]+=(goal[k]-st[k])*.08;
  cam.position.set(st.tx+st.r*Math.sin(st.ph)*Math.sin(st.th),st.ty+st.r*Math.cos(st.ph),st.tz+st.r*Math.sin(st.ph)*Math.cos(st.th));cam.lookAt(st.tx,st.ty,st.tz);
  walk(performance.now()/1000);if(!RM){var ct=performance.now()/1000;islandCritters.forEach(function(c){c.p.position.y=TOP+Math.max(0,Math.sin(ct*2.3+c.phase))*.038;c.p.rotation.y=Math.sin(ct*.64+c.phase)*.19;c.p.rotation.z=c.action==='wave'?Math.sin(ct*1.3+c.phase)*.045:Math.sin(ct*.65+c.phase)*.016})}R.render(S,cam);
- DATA.forEach(function(d){v.set(d.x,TOP+(d.id=='xy'?3:1.7),d.z).project(cam);var vis=v.z<1&&(!cur||cur===d||st.r>14);d.tag.style.display=vis?'block':'none';d.tag.style.transform='translate('+((v.x*.5+.5)*innerWidth)+'px,'+((-v.y*.5+.5)*innerHeight)+'px) translate(-50%,-100%)'})}
+ DATA.forEach(function(d){v.set(d.x,TOP+(d.id=='xy'?3:1.7),d.z).project(cam);var vis=v.z<1&&(!cur||cur===d||st.r>14);d.tag.style.display=vis?'block':'none';d.tag.style.transform='translate('+((v.x*.5+.5)*innerWidth)+'px,'+((-v.y*.5+.5)*innerHeight)+'px) translate(-50%,-100%)'});
+ madouShopTags.forEach(function(shop){
+  var show=viewMode==='3d'&&cur&&cur.id==='md';
+  if(show){v.set(shop.x,shop.y,shop.z).project(cam);show=v.z>-1&&v.z<1&&v.x>-1.05&&v.x<1.05&&v.y>-1.05&&v.y<1.05;
+   if(show)shop.el.style.transform='translate('+((v.x*.5+.5)*innerWidth)+'px,'+((-v.y*.5+.5)*innerHeight)+'px) translate(-50%,-100%)'}
+  shop.el.style.display=show?'block':'none';
+ });
+}
 loop();
 };
 </script>
