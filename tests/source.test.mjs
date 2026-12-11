@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { parse } from 'parse5';
-import { Script } from 'node:vm';
+import { Script, runInNewContext } from 'node:vm';
 
 const html = readFileSync(
   new URL('../index.html', import.meta.url),
@@ -68,4 +68,39 @@ test('inline JavaScript has valid syntax', () => {
   for (const code of scripts) {
     assert.doesNotThrow(() => new Script(code));
   }
+});
+
+test('favorites module toggles valid attractions and persists selection', () => {
+  const source = readFileSync(new URL('../src/favorites.js', import.meta.url), 'utf8');
+  const values = new Map();
+  const storage = {
+    getItem: key => values.get(key) ?? null,
+    setItem: (key, value) => values.set(key, value)
+  };
+  const window = { localStorage: storage };
+  runInNewContext(source, { window, Set, JSON });
+
+  const favorites = window.XibeiFavorites.createStore(['a', 'b']);
+  assert.equal(favorites.count(), 0);
+  assert.equal(favorites.toggle('a'), true);
+  assert.equal(favorites.has('a'), true);
+  assert.equal(favorites.count(), 1);
+  assert.equal(favorites.toggle('missing'), false);
+  assert.deepEqual(JSON.parse(values.get('xibei-stories:favorites:v1')), ['a']);
+  assert.equal(favorites.toggle('a'), true);
+  assert.equal(favorites.has('a'), false);
+  assert.equal(favorites.count(), 0);
+});
+
+test('favorites module keeps session state if localStorage write fails', () => {
+  const source = readFileSync(new URL('../src/favorites.js', import.meta.url), 'utf8');
+  const window = {};
+  runInNewContext(source, { window, Set, JSON });
+  const storage = {
+    getItem: () => '[]',
+    setItem: () => { throw new Error('Storage unavailable'); }
+  };
+  const favorites = window.XibeiFavorites.createStore(['a'], storage);
+  assert.equal(favorites.toggle('a'), true);
+  assert.equal(favorites.has('a'), true);
 });
