@@ -129,6 +129,6 @@ test('SHA-256 verification matches reviewed districts baseline', async () => {
   const results = verifyManifest(manifest);
   assert.equal(results.length, 2);
   assert.equal(results[0].path, 'data/districts.json');
-  assert.equal(results[0].matches, true);
+  assert.equal(results.every(result => result.matches), true);
   assert.equal(compareDigest(Buffer.from('changed'), results[0].expected).matches, false);
 });
