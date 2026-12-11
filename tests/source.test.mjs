@@ -104,3 +104,21 @@ test('favorites module keeps session state if localStorage write fails', () => {
   assert.equal(favorites.toggle('a'), true);
   assert.equal(favorites.has('a'), true);
 });
+
+test('SHA-256 produces the published digest for a known input', async () => {
+  const { sha256, hashProjectData, DATA_FILES } = await import('../scripts/hash-data.mjs');
+  assert.equal(
+    sha256(Buffer.from('abc')),
+    'ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad'
+  );
+  const results = hashProjectData();
+  assert.equal(results.length, DATA_FILES.length);
+  for (const item of results) {
+    assert.match(item.sha256, /^[a-f0-9]{64}$/);
+  }
+});
+
+test('SHA-256 detects a change in file content', async () => {
+  const { sha256 } = await import('../scripts/hash-data.mjs');
+  assert.notEqual(sha256(Buffer.from('original')), sha256(Buffer.from('modified')));
+});
