@@ -2,7 +2,7 @@
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { parse } from 'parse5';
+import { parse } from 'parse5'；
 import { Script } from 'node:vm';
 
 const html = readFileSync(
