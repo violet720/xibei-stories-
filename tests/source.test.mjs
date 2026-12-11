@@ -122,3 +122,13 @@ test('SHA-256 detects a change in file content', async () => {
   const { sha256 } = await import('../scripts/hash-data.mjs');
   assert.notEqual(sha256(Buffer.from('original')), sha256(Buffer.from('modified')));
 });
+
+test('SHA-256 verification matches reviewed districts baseline', async () => {
+  const { verifyManifest, compareDigest } = await import('../scripts/verify-data-integrity.mjs');
+  const manifest = JSON.parse(readFileSync(new URL('../security/data-integrity.json', import.meta.url), 'utf8'));
+  const results = verifyManifest(manifest);
+  assert.equal(results.length, 1);
+  assert.equal(results[0].path, 'data/districts.json');
+  assert.equal(results[0].matches, true);
+  assert.equal(compareDigest(Buffer.from('changed'), results[0].expected).matches, false);
+});
