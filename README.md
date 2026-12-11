@@ -83,7 +83,7 @@
 
 現階段採取 HTML、CSS、Vanilla JavaScript、Three.js 和 GitHub Pages，以較低部署門檻完成可公開操作的靜態原型；收藏使用瀏覽器 `localStorage`，不需要帳號系統。
 
-第一輪技術債修正已將行政區、探索項目與嵌入式故事改由 JSON 檔載入，並加入基本關聯檢核；但介面與 3D 渲染的耦合度仍高，故事 HTML 尚未納入統一資料管理。**下一階段應建立 CI 驗證、連結檢查與回歸測試**，再評估擴充功能。
+第一輪技術債修正已將行政區、探索項目與嵌入式故事改由 JSON 檔載入，並加入基本關聯檢核；但介面與 3D 渲染的耦合度仍高，故事 HTML 尚未納入統一資料管理。**目前已建立基本 CI 測試；下一階段需擴充資料驗證、連結檢查與回歸測試**，再評估擴充功能。
 
 ### 7. 驗證、反思與迭代（Validation & Iteration）
 
@@ -207,7 +207,7 @@ Three.js 用於呈現空間意象與探索介面；原生 JavaScript 適合現�
 
 `Attraction.districtId` 用於連結探索項目與行政區；地方故事以獨立頁面和前端明確維護的連結整合，**尚未實作後端關聯模型**。
 
-正式網站啟動時，會先讀取 `data/districts.json`、`data/attractions.json` 與 `data/stories.json`，並檢查必填欄位、ID 唯一性與資料間的參照關係。修改資料時以這三個 JSON 檔案為準，不需再同步修改 `index.html` 中的行政區、探索項目或嵌入式故事陣列。**注意：** `data/stories.json` 的 2 筆是嵌入式短故事資料；另外 13 篇完整地方故事仍各自保存在 `stories/` 下的 HTML 頁面，尚未整合成同一套內容管理模型。資料檢查目前在瀏覽器啟動時執行，尚未建置 CI 自動測試。
+正式網站啟動時，會先讀取 `data/districts.json`、`data/attractions.json` 與 `data/stories.json`，並檢查必填欄位、ID 唯一性與資料間的參照關係。修改資料時以這三個 JSON 檔案為準，不需再同步修改 `index.html` 中的行政區、探索項目或嵌入式故事陣列。**注意：** `data/stories.json` 的 2 筆是嵌入式短故事資料；另外 13 篇完整地方故事仍各自保存在 `stories/` 下的 HTML 頁面，尚未整合成同一套內容管理模型。資料檢查目前主要於瀏覽器啟動時執行；雖已建立基本 CI，尚未將完整 JSON 關聯檢核納入自動化測試。
 
 ### 3.3 使用流程
 
@@ -332,11 +332,84 @@ src/             模組化程式實驗版本（非正式站點入口）
 
 **維護注意：** 正式版仍由 `index.html` 的互動程式驅動，但行政區、探索項目與嵌入式故事資料改為在啟動時載入 `data/` 下的 JSON；`src/` 是實驗性模組化成果。這不是完整前端模組化、後端資料庫或 CMS。使用本機開發時請透過 HTTP 靜態伺服器開啟，以免瀏覽器阻擋 `fetch()` 讀取 JSON。
 
-## 08｜限制、風險與後續發展
+## 08｜應用程式安全與軟體品質保證（Application Security & Software Assurance）
+
+本專案將靜態程式碼安全分析（SAST）、自動化測試及變更管理納入開發流程。現階段以 GitHub CodeQL 辨識程式碼安全警示，搭配 GitHub Actions 的 CI 工作流程驗證修改，並透過 Pull Request 保留可追溯的修復紀錄。
+
+### 8.1 靜態安全分析與警示修復（Static Analysis & Remediation）
+
+2026 年 12 月 11 日，CodeQL 偵測到 `tests/source.test.mjs` 使用正規表示式解析 HTML 的問題：
+
+| 項目 | 檢測與處置結果 |
+| --- | --- |
+| 工具與方法 | GitHub CodeQL／Static Application Security Testing（SAST） |
+| Rule ID | `js/bad-tag-filter` |
+| 警示 | Bad HTML filtering regexp |
+| Severity | High（掃描規則分級） |
+| 受影響檔案 | `tests/source.test.mjs` |
+| 處置狀態 | Fixed |
+| 修復紀錄 | [Pull Request #2](https://github.com/violet720/xibei-stories-/pull/2) |
+
+**問題分析（Root Cause Analysis）**
+
+原測試程式以 Regex 擷取 HTML 中的 `<script>` 元素。正規表示式不適合完整解析 HTML 語法，可能因標籤形式或內容差異產生錯誤的解析結果。此警示發生於開發測試程式，不是已確認正式網站存在可利用的 XSS 漏洞；CodeQL 的 High 分級也不等同於此應用情境的實際利用風險。
+
+**修補與驗證（Remediation & Verification）**
+
+- 改用 `parse5` HTML Parser 解析文件節點，再透過 Tree Traversal 取得內嵌 JavaScript。
+- 使用 Node.js `vm.Script` 進行語法解析，不執行頁面程式碼。
+- 在 `fix/codeql-html-parser` 分支修改、除錯，保留原有 Smoke Test。
+- 以 GitHub Actions 執行 Smoke Test 與 Playwright 瀏覽器測試，通過後透過 PR #2 合併至 `main`。
+- 重新掃描後，CodeQL 將該警示標記為 `Fixed`。
+
+上述結果證明這一項靜態分析警示已完成修補，不代表整體網站不存在其他安全風險。
+
+### 8.2 攻擊面與安全控制（Attack Surface & Controls）
+
+目前正式網站採 GitHub Pages 靜態部署，未建置後端 API、使用者帳號與伺服器端資料庫。因此優先盤點前端動態內容、第三方程式庫與本機資料儲存等風險。
+
+| 元件／攻擊面 | 安全考量 | 現況與待辦 |
+| --- | --- | --- |
+| Dynamic HTML Rendering | DOM-based XSS、資料輸出編碼 | 部分動態字串已使用 HTML Escaping；仍需逐一檢查 DOM Sink 與資料流 |
+| Third-party JavaScript | 供應鏈與 CDN 資源風險 | Three.js 使用指定版本；資源完整性與依賴管理仍待強化 |
+| Browser `localStorage` | 用戶端資料可見性與竄改 | 僅用於本機收藏，不作為敏感資料或可信授權狀態的儲存機制 |
+| External Links | Reverse Tabnabbing | 部分另開視窗連結已設定 `rel="noopener noreferrer"` |
+| Content Security Policy | 限制不必要的程式載入與執行 | 尚未導入；須先處理內嵌 JavaScript 的相容性 |
+| Development Dependencies | 已知漏洞與版本變動 | 以 npm 管理開發套件；依賴與 CDN 安全檢查持續改善 |
+
+此表為初步攻擊面盤點，不是已完成的滲透測試或完整威脅模型。
+
+### 8.3 持續整合與安全修補流程（CI & Secure Development）
+
+GitHub Actions 在 Pull Request 與 `main` 分支 Push 時執行測試；CodeQL 用於靜態安全分析。修改透過分支、測試及 PR 管理，避免直接以未測試程式取代正式版本。
+
+```text
+CodeQL Alert → Scope / Root Cause Analysis
+             → Fix Branch → Code Remediation
+             → Smoke Test / Playwright Browser Test
+             → Pull Request → Merge to main
+             → CodeQL Re-analysis → Fixed
+```
+
+| 工具 | 用途 |
+| --- | --- |
+| GitHub CodeQL | JavaScript 靜態程式碼安全分析 |
+| Node.js Test Runner | Smoke Test、原始碼結構與語法檢查 |
+| Playwright / Chromium | 瀏覽器操作與視覺檢查 |
+| GitHub Actions | CI 執行與測試結果紀錄 |
+| Git / Pull Request | 修復分支、變更紀錄與合併管理 |
+
+現階段尚未建置完整的 Security Quality Gate；GitHub Pages 的正式部署也尚未強制以 CI 測試通過為前提。
+
+### 8.4 安全測試限制與後續規劃（Security Backlog）
+
+後續依風險優先程度擴充 DOM XSS 資料流檢查、第三方依賴與 CDN 資源完整性評估、CSP、回歸測試及修復案例紀錄。既有 CodeQL 與 CI 僅涵蓋部分安全風險及測試情境；目前尚未執行完整威脅建模、動態應用程式安全測試（DAST）或滲透測試。
+
+## 09｜限制、風險與後續發展
 
 | 優先方向 | 已知限制 | 後續工作 |
 | --- | --- | --- |
-| 資料一致性 | 已整合 3 份 JSON 作為正式版資料來源，仍需確認內容與故事頁的關聯 | 建立 CI 自動驗證與連結檢查 |
+| 資料一致性 | 已整合 3 份 JSON 作為正式版資料來源，仍需確認內容與故事頁的關聯 | 將 JSON 關聯驗證及連結檢查納入既有 CI |
 | 使用者研究 | 缺乏正式任務測試與訪談 | 進行測試並修正導覽流程 |
 | 內容治理 | 部分地方故事與時效性資訊仍需查核 | 建立來源分類、更新週期與審查流程 |
 | 系統架構 | 靜態網站與實驗模組尚未整合 | 評估漸進式模組化 |
@@ -346,7 +419,7 @@ src/             模組化程式實驗版本（非正式站點入口）
 
 任何延伸至地方政策、觀光或文化保存的建議，都必須先經過利害關係人討論與實證驗證，避免將個人敘事直接視為地方共識。
 
-## 09｜專案角色、方法與反思
+## 10｜專案角色、方法與反思
 
 本專案以個人對溪北的地方認識及公共行政訓練為基礎，負責**問題界定、需求思考、地方內容規劃、資料查核方向、資訊組織與介面決策**；並透過自學程式及 AI 輔助開發，完成網站原型、程式調整與除錯。AI 協作是開發方法的一部分，不代表具備完整獨立手刻所有程式的經驗。
 
