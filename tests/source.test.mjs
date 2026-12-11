@@ -127,7 +127,7 @@ test('SHA-256 verification matches reviewed districts baseline', async () => {
   const { verifyManifest, compareDigest } = await import('../scripts/verify-data-integrity.mjs');
   const manifest = JSON.parse(readFileSync(new URL('../security/data-integrity.json', import.meta.url), 'utf8'));
   const results = verifyManifest(manifest);
-  assert.equal(results.length, 3);
+  assert.equal(results.length, Object.keys(manifest.files).length);
   assert.equal(results[0].path, 'data/districts.json');
   assert.equal(results.every(result => result.matches), true);
   assert.equal(compareDigest(Buffer.from('changed'), results[0].expected).matches, false);
