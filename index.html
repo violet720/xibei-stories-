@@ -71,6 +71,7 @@
   window.addEventListener('load', attempt, { once: true });
 })();
 </script>
+<script src="./src/favorites.js"></script>
 <script>
 window.bootIsland = async function(){
 /* Canonical JSON data: load before initializing the 3D scene. */
@@ -742,13 +743,14 @@ window.__xibeiSceneCheck={
 var panel=document.getElementById('panel');
 var directory=document.getElementById('directory'), detail=document.getElementById('detail'), list=document.getElementById('list'), search=document.getElementById('query'), filters=document.getElementById('filters');
 var selectedDistrict='all';
-var FAVORITES_KEY='xibei-stories:favorites:v1';
-var favorites=[];
-try{var stored=JSON.parse(localStorage.getItem(FAVORITES_KEY)||'[]');if(Array.isArray(stored))favorites=stored.filter(function(id){return typeof id==='string'&&ATTRACTIONS.some(function(a){return a.id===id})})}catch(err){favorites=[]}
-function isFavorite(id){return favorites.indexOf(id)!==-1}
-function toggleFavorite(id){if(!ATTRACTIONS.some(function(a){return a.id===id}))return;favorites=isFavorite(id)?favorites.filter(function(x){return x!==id}):favorites.concat([id]);try{localStorage.setItem(FAVORITES_KEY,JSON.stringify(favorites))}catch(err){/* Private mode may block saving; session still works. */}
+var favoritesStore=window.XibeiFavorites.createStore(ATTRACTIONS.map(function(a){return a.id}));
+function isFavorite(id){return favoritesStore.has(id)}
+function toggleFavorite(id){
+ if(!favoritesStore.toggle(id))return;
  renderFilters();renderList();updateExploreCount();if(viewMode==='2d')renderFlatView();
- var control=document.getElementById('favorite-toggle');if(control){control.textContent=isFavorite(id)?'♥ 已收藏｜取消收藏':'♡ 收藏這個景點';control.setAttribute('aria-pressed',String(isFavorite(id)))}}
+ var control=document.getElementById('favorite-toggle');
+ if(control){control.textContent=isFavorite(id)?'♥ 已收藏｜取消收藏':'♡ 收藏這個景點';control.setAttribute('aria-pressed',String(isFavorite(id)))}
+}
 
 var flatView=document.getElementById('flat-view'),flatGrid=document.getElementById('flat-grid');
 var flatSelected='all',flatCollection=false,viewMode='3d';
@@ -786,11 +788,11 @@ function renderFlatView(){
 btn3D.onclick=function(){setBrowseMode('3d');home()};
 btn2D.onclick=function(){flatCollection=false;setBrowseMode('2d');detail.hidden=true};
 exploreBtn.onclick=function(){flatCollection=true;setBrowseMode('2d');detail.hidden=true};
-function updateExploreCount(){exploreBtn.textContent='♡ 我的探索清單（'+favorites.length+'）'}
+function updateExploreCount(){exploreBtn.textContent='♡ 我的探索清單（'+favoritesStore.count()+'）'}
 updateExploreCount();
 function escapeHTML(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function toggleDirectory(open){directory.hidden=!open;document.getElementById('open-directory').setAttribute('aria-expanded',String(open));if(open){renderList();search.focus()}}
-function renderFilters(){filters.innerHTML='';[['all','全部'],['favorites','♡ 我的收藏（'+favorites.length+'）']].concat(DISTRICTS.map(function(d){return [d.id,d.name]})).forEach(function(item){var b=document.createElement('button');b.className='filter'+(selectedDistrict===item[0]?' active':'');b.textContent=item[1];b.onclick=function(){selectedDistrict=item[0];renderFilters();renderList()};filters.appendChild(b)})}
+function renderFilters(){filters.innerHTML='';[['all','全部'],['favorites','♡ 我的收藏（'+favoritesStore.count()+'）']].concat(DISTRICTS.map(function(d){return [d.id,d.name]})).forEach(function(item){var b=document.createElement('button');b.className='filter'+(selectedDistrict===item[0]?' active':'');b.textContent=item[1];b.onclick=function(){selectedDistrict=item[0];renderFilters();renderList()};filters.appendChild(b)})}
 function renderList(){list.innerHTML='';var q=search.value.trim();var filtered=ATTRACTIONS.filter(function(a){var d=DISTRICTS.find(function(x){return x.id===a.districtId});return (selectedDistrict==='all'||(selectedDistrict==='favorites'&&isFavorite(a.id))||a.districtId===selectedDistrict)&&(!q||(a.name+a.summary+a.category+(d?d.name:'')).includes(q))});if(!filtered.length){list.textContent=selectedDistrict==='favorites'?'尚未收藏符合條件的景點。開啟景點資訊，按「♡ 收藏這個景點」即可加入。':'目前沒有符合條件的景點。';return}filtered.forEach(function(a){var d=DISTRICTS.find(function(x){return x.id===a.districtId});var b=document.createElement('button');b.className='attraction';b.innerHTML='<strong>'+escapeHTML(a.name)+'</strong><small>'+escapeHTML(d.name)+' · '+escapeHTML(a.category)+' · '+escapeHTML(a.summary)+'</small>';b.onclick=function(){toggleDirectory(false);showAttraction(a.id)};list.appendChild(b)})}
 function home(){cur=null;detail.hidden=true;DATA.forEach(function(d){d.tag.classList.remove('on')});goal.tx=0;goal.ty=0;goal.tz=0;goal.r=30;goal.ph=1.0;document.getElementById('intro').hidden=false}
 var DISTRICT_STORY_LINKS={"xy":["🧧 下營｜北極殿與歲幣","stories/xiaying-beiji.html"],"ys":["🏮 鹽水｜燈節與蜂炮","stories/yanshui-festivals.html"],"xj":["🏐 學甲｜華宗盃・慈濟宮・虱目魚","stories/xuejia-volleyball-temple-milkfish.html"],"bm":["🌅 北門｜井仔腳・醫療記憶・錢來也","stories/beimen-sea-medical-memory-grocery.html"],"md":["🍊 麻豆｜總爺・五王廟與文旦","stories/madou-sugar-temple-pomelo.html"],"gt":["🌿 官田｜菱角與葫蘆埤","stories/guantian-waterchestnut.html"],"jj":["🎆 將軍｜漁港・將軍吼・煙火","stories/jiangjun-harbor-music-fireworks.html"],"hb":["🌾 後壁｜無米樂・菁寮老街・俗女養成記","stories/houbi-rice-jingliao-ordinary-woman.html"],"xyg":["🚂 新營｜五分車・甘蔗糖業・舊縣治","stories/xinying-sugar-train-administration.html"],"ly":["🐄 柳營｜八翁酪農・德元埤・太康綠廊","stories/liuying-dairy-windmill-green-tunnel.html"],"bh":["♨️ 白河｜水火同源・蓮花・關子嶺福安宮","stories/baihe-hot-spring-lotus-fuan.html"],"ds":["🏍️ 東山｜鴨頭・175咖啡・174騎士驛站","stories/dongshan-duckhead-coffee-174-rider.html"]};
