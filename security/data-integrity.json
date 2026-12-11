@@ -1,0 +1,6 @@
+{
+  "description": "Reviewed SHA-256 baseline for selected cultural data. Update only after intentional changes and PR review.",
+  "files": {
+    "data/districts.json": "25b81783045d1840a02f950c36eec9458e069ef4c16a86ea51e8411973f5f4d0"
+  }
+}
