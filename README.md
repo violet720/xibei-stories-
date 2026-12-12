@@ -197,15 +197,15 @@ Three.js 用於呈現空間意象與探索介面；原生 JavaScript 適合現�
 
 **重要限制：** 3D 場景是藝術化地方意象，不是 GIS、精確比例地圖或導航工具。
 
-### 3.1.1 GIS Data Preparation｜Python × GeoJSON × Leaflet（持續開發）
+### 3.1.1 GIS Boundary Map｜Python × GeoJSON × Leaflet（持續開發）
 
-已新增 [Python GIS 轉檔腳本](scripts/prepare-gis-boundaries.py)、[GIS 資料處理操作文件](docs/gis-boundary-pipeline.md)、[GeoJSON 結構驗證器](scripts/validate-gis.mjs) 與 [Leaflet GIS 地圖試作頁](gis-map.html)。
+**已匯入 12 個溪北行政區的真實地理邊界（2026-12-12）。** [GIS 地圖試作頁](gis-map.html) 以 Leaflet 搭配 OpenStreetMap 底圖呈現 12 個行政區的 GeoJSON 多邊形，並提供「放大溪北西北側」與「查看溪北全區」兩種視角；地圖會依所選行政區界線自動縮放。原有 Three.js 3D 小島是文化意象，兩者用途不同。
 
-**官方圖資：** [內政部國土測繪中心鄉鎮市區界線](https://data.gov.tw/dataset/7441)，下載頁為 [國土測繪圖資服務雲](https://maps.nlsc.gov.tw/pro/download.jsp)。Python 腳本會確認輸入圖資使用 TWD97 經緯度（EPSG:3824），過濾臺南市溪北 12 個行政區，轉換至 WGS84（EPSG:4326），再輸出標準 GeoJSON 與原始檔 SHA-256／來源紀錄。這是**可重複執行的轉檔工具**，不能取代對官方圖資內容及版本的人工查核。
+**來源與轉製揭露：** 地圖資料不是直接下載官方 ZIP。本次使用 [plotdb/pdmaptw](https://github.com/plotdb/pdmaptw) 對**內政部國土測繪中心 2025 年鄉鎮市區界線（TOWN_MOI_1140318）**進行的第三方 TopoJSON 轉製，選出臺南市 12 區、解碼並輸出 [GeoJSON](data/gis/district-boundaries.geojson)。資料檔另附 [來源、版本、授權與限制紀錄](data/gis/provenance.json)；原始官方資料集：[鄉鎮市區界線](https://data.gov.tw/dataset/7441)。此圖資經簡化，適合地方探索與區域展示，**不適合用於法定界址、地籍測量或精密導航**。
 
-**地圖視角優化：** GIS 試作頁已將預設視角聚焦溪北西北側（北門、將軍、學甲、鹽水一帶），並加入「放大溪北西北側／查看溪北全區」切換。正式 GeoJSON 界線匯入後，將優先依所選行政區的實際邊界自動縮放；目前尚無真實界線，僅調整底圖觀看範圍，不表示已完成 GIS 邊界分析。
+**可重現的官方原始檔流程：** 另備有 [Python／GeoPandas 轉檔腳本](scripts/prepare-gis-boundaries.py)、[操作文件](docs/gis-boundary-pipeline.md) 及 [GeoJSON 結構驗證器](scripts/validate-gis.mjs)。Python 腳本要求來源為 TWD97 經緯度（EPSG:3824）的官方 SHP，並可轉為 WGS84（EPSG:4326）。由於本次開發環境無法直接下載官方 ZIP，**這份已匯入的 GeoJSON 並非該 Python 腳本的實際輸出**；未來仍應與官方原始圖資對照。
 
-**目前限制（2026-12-12）：** 官方 ZIP 在開發環境中未能成功下載，因此 **尚未提交正式的 12 區 GeoJSON 邊界**。`gis-map.html` 已建立底圖與讀取邏輯；缺少界線時會明確顯示「尚未匯入官方資料」，不會以示意多邊形冒充 GIS。既有 `scenePosition` 是藝術化 3D 位置，**不是經緯度**；部分景點 `geoCoordinates` 仍為 `null`，不可任意補值。GIS 相關擴充尚不代表已完成空間統計、實際路線計算或 GIS 研究驗證。
+**目前驗證範圍：** 已核對 12 區 ID、名稱、行政區代碼、GeoJSON 封閉座標環與經緯度範圍，並將 [GeoJSON 基本驗證](scripts/validate-gis.mjs) 加入 CI。這些檢查不代表已完成 GIS 幾何精度稽核、景點定位、空間統計或使用者研究。景點 `geoCoordinates` 尚待依可信來源填入；3D `scenePosition` 不可直接當作經緯度。
 
 ### 3.2 資料結構與關聯
 
@@ -531,7 +531,7 @@ SHA-256 是雜湊演算法，**不是加密或身分認證**；它可用於檢�
 | 使用者研究 | 缺乏正式任務測試與訪談 | 進行測試並修正導覽流程 |
 | 內容治理 | 部分地方故事與時效性資訊仍需查核 | 建立來源分類、更新週期與審查流程 |
 | 系統架構 | Vue 3 獨立資料頁已建立，但 GitHub Pages 回報 404 | 核對 Pages 發布設定、部署記錄與公開網址，驗證後再公告上線 |
-| GIS 空間資料 | Python 轉檔工具與 Leaflet 地圖試作已建置，官方 12 區界線尚未匯入 | 取得官方 SHP，確認 EPSG:3824、轉成 EPSG:4326 GeoJSON，完成來源及地理驗證 |
+| GIS 空間資料 | 已匯入官方衍生的 2025 年簡化版 12 區 GeoJSON 並建立來源紀錄，尚未核對官方最新 SHP 或實測空間分析 | 與官方原始界線對照、驗證精度與授權，再逐步建置景點定位與空間統計 |
 | 資安與依賴 | 已做 PHP 漏洞適用性評估與 CI 檔案盤點，但非全面弱點掃描 | 盤點 CDN／npm 依賴、檢查 DOM XSS、CSP 及部署閘門 |
 | 推薦解釋與可用性 | 24 筆文化關聯由策展者初步整理，尚未實測 | 測試從已知行政區探索陌生鄉鎮、理解理由的完成率 |
 | 利害關係人參與 | 尚未訪談居民及地方組織 | 蒐集地方回饋、辨識不同觀點 |
