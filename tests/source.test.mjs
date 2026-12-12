@@ -172,3 +172,33 @@ test('GIS GeoJSON validator checks district IDs and polygon structure', async ()
   duplicate.features[1].properties.districtId = duplicate.features[0].properties.districtId;
   assert.ok(validateDistrictGeoJSON(duplicate).some(e => e.includes('duplicate districtId')));
 });
+
+test('GIS spatial stats calculate positive area and preserve catalog count totals', () => {
+  const source = readFileSync(new URL('../src/gis-stats.js', import.meta.url), 'utf8');
+  const context = { module: { exports: {} } };
+  runInNewContext(source, context);
+  const stats = context.module.exports;
+  const geo = JSON.parse(readFileSync(new URL('../data/gis/district-boundaries.geojson', import.meta.url), 'utf8'));
+  const attractions = JSON.parse(readFileSync(new URL('../data/attractions.json', import.meta.url), 'utf8'));
+  const summaries = stats.summarize(geo.features, attractions);
+  assert.equal(summaries.length, 12);
+  assert.equal(summaries.reduce((n, item) => n + item.count, 0), attractions.length);
+  for (const row of summaries) {
+    assert.ok(row.areaKm2 > 0 && row.areaKm2 < 1000, row.name + ' area out of plausible bound');
+    assert.ok(Number.isFinite(row.density));
+  }
+  const rect = { geometry: { type: 'Polygon', coordinates: [[[120, 23], [120.1, 23], [120.1, 23.1], [120, 23.1], [120, 23]]] } };
+  assert.ok(stats.featureArea(rect) > 100);
+  assert.ok(stats.featureArea(rect) < 130);
+});
+
+test('GIS map provides high-saturation relative scale and metric selector', () => {
+  const page = readFileSync(new URL('../gis-map.html', import.meta.url), 'utf8');
+  const script = readFileSync(new URL('../src/gis-map.js', import.meta.url), 'utf8');
+  assert.match(page, /id="gis-metric"/);
+  assert.match(page, /id="gis-stats-table"/);
+  assert.match(page, /src="\.\/src\/gis-stats\.js"/);
+  assert.match(script, /#FFDE59/);
+  assert.match(script, /#753FAD/);
+  assert.match(script, /fillOpacity: 0\.83/);
+});
