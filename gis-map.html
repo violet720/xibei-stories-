@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>溪北 GIS 地圖｜Xibei Stories</title>
+<meta name="description" content="台南溪北行政區界線 GIS 地圖試作，資料須經來源驗證。">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f7f2;color:#263b32;font-family:system-ui,"Noto Sans TC",sans-serif}
+main{max-width:1200px;margin:auto;padding:22px}header a{color:#3e8062}h1{margin:18px 0 4px;font-size:clamp(26px,4vw,39px)}
+p{line-height:1.7}.note{font-size:13px;color:#6b766d}
+#gis-map{height:min(68vh,690px);min-height:360px;border:1px solid #cbd7cb;border-radius:14px;background:#e7ede4;overflow:hidden}
+#gis-status{padding:13px 15px;border-radius:9px;background:#eef2eb;margin:14px 0}
+#gis-status.error{background:#fff4e9;color:#855321}
+#gis-legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.gis-chip{display:inline-flex;border:1px solid #c6d3c5;background:white;border-radius:20px;padding:7px 12px}
+footer{font-size:12px;color:#6b766d;margin:20px 0}a{color:#3e8062}
+</style>
+<link rel="stylesheet" href="./styles/gis.css">
+<script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script defer src="./src/gis-map.js"></script>
+</head>
+<body>
+<main>
+<header><a href="./index.html">← 返回 Xibei Stories</a><h1>溪北 GIS 地圖</h1>
+<p>以可信行政區界線資料呈現溪北地理位置。3D 小島仍是文化意象，兩種地圖不互相取代。</p></header>
+<div id="gis-status" role="status" aria-live="polite">正在檢查 GIS 界線資料……</div>
+<div id="gis-map" role="region" aria-label="溪北行政區地圖"></div>
+<div id="gis-legend" aria-label="行政區名稱"></div>
+<p class="note">地理圖資來源規劃：內政部國土測繪中心鄉鎮市區界線，需先確認來源、日期、授權及 TWD97 → WGS84 座標轉換。地圖不得作為測量或導航依據。</p>
+<footer>© Xibei Stories · 地圖底圖 © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> · <a href="./vue-explore.html">資料探索面板</a></footer>
+</main>
+<noscript>此 GIS 地圖需要 JavaScript；原有文化故事和資料探索功能仍可使用。</noscript>
+</body>
+</html>
