@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>溪北資料探索｜Xibei Stories</title>
+<meta name="description" content="以 Vue 3 瀏覽溪北 12 個行政區的文化探索項目及資料統計。">
+<link rel="stylesheet" href="./styles/vue-explore.css">
+<script defer src="https://cdn.jsdelivr.net/npm/vue@3.5.13/dist/vue.global.prod.js"></script>
+<script defer src="./src/vue-explore.js"></script>
+</head>
+<body>
+<main id="explore-app" v-cloak>
+  <header class="masthead">
+    <a class="back" href="./index.html">← 返回 3D 小島</a>
+    <p class="eyebrow">XIBEI STORIES · DATA EXPLORER</p>
+    <h1>溪北資料探索</h1>
+    <p class="subtitle">用另一種方式閱讀溪北：從行政區、文化類別與來源紀錄探索地方資訊。</p>
+    <p class="scope">Vue 3 獨立試作模組 · 依現有 JSON 即時整理 · 非 GIS 地圖或觀光推薦排名</p>
+  </header>
+  <section v-if="error" class="notice error" role="alert">{{ error }}</section>
+  <section v-else-if="loading" class="notice" role="status">正在載入地方資料……</section>
+  <template v-else>
+    <section class="metrics" aria-label="資料摘要">
+      <div><strong>{{ districts.length }}</strong><span>行政區</span></div>
+      <div><strong>{{ attractions.length }}</strong><span>探索項目</span></div>
+      <div><strong>{{ categories.length }}</strong><span>文化類別</span></div>
+      <div><strong>{{ visibleAttractions.length }}</strong><span>目前篩選結果</span></div>
+    </section>
+    <section class="layout">
+      <aside class="filters" aria-label="探索篩選">
+        <h2>資料篩選</h2>
+        <label for="explore-query">關鍵字</label>
+        <input id="explore-query" v-model.trim="query" type="search" placeholder="搜尋名稱、摘要、類別" autocomplete="off">
+        <label for="explore-district">行政區</label>
+        <select id="explore-district" v-model="districtId">
+          <option value="">全部行政區</option>
+          <option v-for="d in districts" :key="d.id" :value="d.id">{{ d.name }}</option>
+        </select>
+        <label for="explore-category">文化類別</label>
+        <select id="explore-category" v-model="category">
+          <option value="">全部類別</option>
+          <option v-for="item in categories" :key="item" :value="item">{{ item }}</option>
+        </select>
+        <button type="button" class="reset" @click="clearFilters">清除篩選</button>
+        <p class="footnote">統計反映本專案目前收錄的資料數量，不代表各地區實際景點總數或文化資源多寡。</p>
+      </aside>
+      <div class="content">
+        <section class="distribution" aria-label="各行政區收錄項目數">
+          <h2>行政區資料分布</h2>
+          <p class="muted">依目前 JSON 收錄量計算，點選行政區可切換篩選。</p>
+          <div class="district-grid">
+            <button v-for="d in districtCounts" :key="d.id" type="button" class="district" :class="{selected:districtId===d.id}" :aria-pressed="districtId===d.id" @click="districtId = districtId===d.id?'':d.id">
+              <span>{{ d.name }}</span><strong>{{ d.count }} 筆</strong>
+              <span class="bar"><span :style="{width: (d.count/maxCount*100)+'%'}"></span></span>
+            </button>
+          </div>
+        </section>
+        <section class="results" aria-label="探索項目清單">
+          <div class="results-head"><h2>探索項目</h2><span>{{ visibleAttractions.length }} 筆結果</span></div>
+          <p v-if="!visibleAttractions.length" class="notice">沒有符合條件的項目。可以調整關鍵字或清除篩選。</p>
+          <div v-else class="cards">
+            <article v-for="item in visibleAttractions" :key="item.id" class="item">
+              <div class="item-meta"><span>{{ districtName(item.districtId) }}</span><span>{{ item.category }}</span></div>
+              <h3>{{ item.name }}</h3><p>{{ item.summary }}</p>
+              <div class="item-footer"><span>查證狀態：{{ item.verificationStatus || '未標示' }}</span><span>來源 {{ Array.isArray(item.sources)?item.sources.length:0 }} 筆</span></div>
+            </article>
+          </div>
+        </section>
+      </div>
+    </section>
+  </template>
+  <footer>本頁只顯示已收錄資料；景點資訊及開放狀況請以官方來源為準。<a href="./index.html">返回文化探索首頁</a></footer>
+</main>
+<noscript>此頁面使用 Vue 3，需要啟用 JavaScript。原有 3D／2D 網站仍可從首頁使用。</noscript>
+</body>
+</html>
