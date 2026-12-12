@@ -4,9 +4,14 @@
 
 2026 年 10 月 21 日 PHP 專案釋出安全更新，修補 PHP2Shell 相關的遠端程式執行漏洞 **CVE-2026-109618**、**CVE-2026-109619**。多個資安機構後續通報已有實際利用案例；攻擊嘗試、漏洞利用成功案例與「全球大規模入侵成功」是不同概念，不能混為一談。
 
-- PHP 官方安全公告：https://www.php.net/
-- 新加坡 CSA 警示：https://www.csa.gov.sg/alerts-and-advisories/alerts/al-2026-151/
-- ENISA：https://www.enisa.europa.eu/news/joint-statement-on-critical-php-vulnerabilities
+### Verified dated references (news / advisories)
+
+- **2026-10-21｜PHP 官方安全公告**：「Critical remote code execution vulnerabilities, update now」，公告修補版本 PHP 8.5.12／8.4.27／8.3.36／8.2.35：https://www.php.net/
+- **2026-10-22｜日本 IPA 官方警示**：「PHPの脆弱性対策について」：https://www.ipa.go.jp/security/security-alert/2026/alert20261022.html
+- **2026-10-26｜加拿大網路安全中心通報**：CISA 已把 CVE-2026-109618／109619 列入 Known Exploited Vulnerabilities：https://www.cyber.gc.ca/en/alerts-advisories/al26-026-critical-vulnerabilities-impacting-php-cve-2026-109618-and-cve-2026-109619
+- **2026-11-19 更新｜Palo Alto Networks Unit 42 威脅分析**：PHP2Shell 漏洞及實際利用通報：https://unit42.paloaltonetworks.com/cve-2026-109618-cve-2026-109619/
+
+**Evidence interpretation:** 以上資料分別是安全公告、政府警示和威脅研究，不是 Xibei Stories 遭入侵的證據。請依來源發布／更新日期區分首次揭露、列入已知遭利用漏洞清單與後續研究。
 
 ## Applicability / 影響範圍
 
