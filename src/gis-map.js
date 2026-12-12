@@ -73,8 +73,8 @@
       }
       seen.add(id);
     });
-    // Sunset over Xibei: a warm sequential ramp with restrained hue shifts.
-    var colors = ['#FFE16B', '#F7C873', '#F29F67', '#E76F51', '#B84A62'];
+    // Sunset over Xibei: warm palette ordered low-to-high, with yellow highlighting higher values.
+    var colors = ['#B84A62', '#E76F51', '#F29F67', '#F7C873', '#FFE16B'];
     var stats = window.XibeiGISStats.summarize(data.features, attractions);
     var byId = new Map(stats.map(function (row) { return [row.id, row]; }));
     var chosenMetric = 'count';
@@ -84,8 +84,8 @@
       return stats.map(function (row) { return metric === 'density' ? row.density : row.count; });
     }
     function paletteIndex(value, minValue, maxValue) {
-      // Normalize to observed minimum and maximum, so the smallest district
-      // is genuinely yellow (never an empty, hypothetical zero-value bin).
+      // Normalize to observed minimum and maximum, so the lowest district
+      // is berry red and the highest is bright sunset yellow.
       if (maxValue <= minValue) return 0;
       var normalized = (value - minValue) / (maxValue - minValue);
       return Math.max(0, Math.min(colors.length - 1, Math.floor(normalized * (colors.length - 1) + 1e-9)));
