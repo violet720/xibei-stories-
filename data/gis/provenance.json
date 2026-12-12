@@ -1,0 +1,22 @@
+{
+  "provider": "內政部國土測繪中心（原始圖資）",
+  "original_dataset": "https://data.gov.tw/dataset/7441",
+  "original_dataset_name": "鄉鎮市區界線（TWD97 經緯度）",
+  "original_version": "TOWN_MOI_1140318",
+  "original_reference_date": "2025-03-18",
+  "derived_from": "plotdb/pdmaptw（第三方衍生轉製、TopoJSON 簡化）",
+  "derived_source_repo": "https://github.com/plotdb/pdmaptw",
+  "derived_source_file": "https://github.com/plotdb/pdmaptw/blob/c2c91b305f8692972c674e45d8fe38c3c1768ac8/src/topojson/county/%E8%87%BA%E5%8D%97%E5%B8%82.topo.json",
+  "derived_source_meta": "https://github.com/plotdb/pdmaptw/blob/c2c91b305f8692972c674e45d8fe38c3c1768ac8/src/topojson/town.meta.json",
+  "derived_source_commit": "c2c91b305f8692972c674e45d8fe38c3c1768ac8",
+  "source_crs": "原始 TWD97 經緯度（EPSG:3824）",
+  "derived_crs": "衍生 TopoJSON 經緯度（已轉換）",
+  "output_crs": "GeoJSON WGS84 經緯度（EPSG:4326）",
+  "conversion_note": "以第三方預處理的 TopoJSON arcs 解碼、座標量化至小數點七位；不是直接處理官方 ZIP 或本專案 Python SHP 轉檔產物。",
+  "feature_count": 12,
+  "official_town_codes": true,
+  "generated_on": "2026-12-12",
+  "retrieval_note": "開發環境無法直接下載官方 ZIP，改採附版本與來源資訊的政府圖資衍生版本；日後需和官方最新版比對。",
+  "license": "政府資料開放授權條款－第1版（原始資料；第三方加工內容請一併遵守其授權條件）",
+  "limitations": "經簡化的行政區示意／探索界線，不能當地籍測量、精確界址、導航或正式法律界線；來源及幾何精確度仍需額外對照。"
+}
