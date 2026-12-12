@@ -152,3 +152,23 @@ test('roulette exposes both sampling modes, statistics and deterministic angle m
   assert.match(html, /counts\[ix\]\+\+/);
   assert.match(html, /counts\.fill\(0\)/);
 });
+
+test('GIS GeoJSON validator checks district IDs and polygon structure', async () => {
+  const { validateDistrictGeoJSON } = await import('../scripts/validate-gis.mjs');
+  const districts = JSON.parse(readFileSync(new URL('../data/districts.json', import.meta.url), 'utf8'));
+  const geojson = {
+    type: 'FeatureCollection',
+    features: districts.map(d => ({
+      type: 'Feature',
+      properties: { districtId: d.id, name: d.name },
+      geometry: { type: 'Polygon', coordinates: [[[120,23],[120.01,23],[120.01,23.01],[120,23]]] }
+    }))
+  };
+  assert.deepEqual(validateDistrictGeoJSON(geojson), []);
+  const malformed = structuredClone(geojson);
+  malformed.features[0].geometry.coordinates[0].pop();
+  assert.ok(validateDistrictGeoJSON(malformed).some(e => e.includes('invalid polygon')));
+  const duplicate = structuredClone(geojson);
+  duplicate.features[1].properties.districtId = duplicate.features[0].properties.districtId;
+  assert.ok(validateDistrictGeoJSON(duplicate).some(e => e.includes('duplicate districtId')));
+});
