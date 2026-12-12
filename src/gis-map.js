@@ -88,7 +88,7 @@
     }
     showView(selectedView);
     status.className = '';
-    status.textContent = '已載入 ' + seen.size + ' 個行政區的 GeoJSON 界線（仍須對照圖資版本與來源記錄）。';
+    status.textContent = '已載入 ' + seen.size + ' 個行政區界線。來源：國土測繪中心 2025 年圖資之第三方簡化轉製版；僅供地方探索，不可作測量界址。';
   } catch (error) {
     console.error('[Xibei GIS]', error);
     status.className = 'error';
