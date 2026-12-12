@@ -7,7 +7,8 @@
 **專案定位：** 為個人持續開發的跨領域資訊系統專案 
 **知識領域：** 公共行政、資訊管理、地方文化、區域發展與數位治理  
 **線上系統：** [曾文溪北，沓沓仔行](https://violet720.github.io/xibei-stories-/)  
-**技術：** HTML5、CSS3、Vanilla JavaScript、Three.js r128、WebGL、GitHub Pages
+**正式站點技術：** HTML5、CSS3、Vanilla JavaScript、Three.js r128、WebGL、GitHub Pages  
+**擴充與開發中：** Vue 3 獨立資料探索頁（部署待確認）、GIS GeoJSON 資料驗證（尚未導入真實界線）
 
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white)
 ![CSS3](https://img.shields.io/badge/CSS3-1572B6?logo=css3&logoColor=white)
@@ -329,7 +330,11 @@ GIS 模式目前處於**資料整備階段**，尚未載入行政區界線或真
 
 ### Vue 3 Data Explorer｜獨立探索資料面板（試作）
 
-已新增 [Vue 3 探索資料頁](vue-explore.html)（[線上開啟](https://violet720.github.io/xibei-stories-/vue-explore.html)），提供 12 區與景點收錄數、文化類別、關鍵字搜尋及行政區篩選。面板使用 Vue 3 CDN 固定版本並讀取現有 `data/districts.json`、`data/attractions.json`；與 Three.js 3D 主程式分離，未取代原本 3D／2D 導覽。**這是文化資料探索，不是 GIS 空間分析或景點排名。** 外部 Vue CDN 依賴仍待進一步供應鏈風險與 CSP 評估。
+已新增 [Vue 3 探索資料頁原始碼](vue-explore.html)、[Vue 程式](src/vue-explore.js) 與 [專用樣式](styles/vue-explore.css)，並在首頁新增「📊 資料探索」入口。資料面板讀取既有 `data/districts.json`、`data/attractions.json`，提供 12 區與探索項目收錄數、文化類別、關鍵字搜尋及行政區篩選；和 Three.js 3D 主程式分離，不影響既有 3D／2D 導覽。
+
+**部署與驗證狀態（2026-12-12）：** 原始碼已提交至 `main`，GitHub Actions／CodeQL 最近一次檢查通過；但使用者回報 [Vue 頁面預定網址](https://violet720.github.io/xibei-stories-/vue-explore.html) 顯示 **404**，因此**尚未確認該頁面可由 GitHub Pages 正常存取**。需核對 Settings → Pages 的部署來源（`main` 與 `/(root)` 或有效的 Actions 部署）、發布記錄及部署成品；不能僅以原始碼存在或 CI 成功推論已上線。
+
+此模組是**文化資料探索**，並非 GIS 空間分析、實地景點數排名或統計推論；Vue CDN 依賴仍需後續評估 SRI、自管資產與 CSP 相容性。
 
 ## 06｜網站使用與本機開發
 
@@ -489,21 +494,26 @@ SHA-256 是雜湊演算法，**不是加密或身分認證**；它可用於檢�
 
 **維護原則：** 先辨識資產、部署架構與漏洞適用條件，再安排修補與驗證。未實作的控制列為待辦；不將「使用安全工具」或「修補特定警示」等同於系統整體安全。
 
-資料參考：
-- [PHP 官方安全公告](https://www.php.net/)（CVE-2026-109618、CVE-2026-109619）
-- [Canadian Centre for Cyber Security｜PHP 漏洞警示](https://www.cyber.gc.ca/en/alerts-advisories/al26-026-critical-vulnerabilities-impacting-php-cve-2026-109618-and-cve-2026-109619)
+**2026-12 資安維護實作與證據**
+
+- 建立 [PHP2Shell 威脅適用性評估、日期與新聞／官方警示來源](docs/security-threat-review-2026-12.md)，區分事件背景、漏洞直接適用性與本專案風險。
+- 新增 [PHP 程式與設定檔盤點腳本](scripts/check-php-exposure.mjs)，並接入 [GitHub Actions CI](.github/workflows/visual-check.yml)。僅能檢查儲存庫內追蹤的相關檔案，不是 PHP 漏洞掃描器。
+- **本專案無 PHP 後端**；不把外部攻擊新聞描述為本站受害或已完成漏洞修補。
+- 截至 2026-12-12 最近一次推送的 CI 與 CodeQL 工作流程顯示成功，但不等同於已完成部署驗證、滲透測試或全面安全保證。
+
+**資安新聞與官方來源（依日期區分事件發展）**
+
+- [2026-10-21｜PHP 官方安全公告（PHP 官網）](https://www.php.net/)
+- [2026-10-22｜日本 IPA：PHP 漏洞對策警示](https://www.ipa.go.jp/security/security-alert/2026/alert20261022.html)
+- [2026-10-26｜加拿大網路安全中心：關鍵 PHP 漏洞警示](https://www.cyber.gc.ca/en/alerts-advisories/al26-026-critical-vulnerabilities-impacting-php-cve-2026-109618-and-cve-2026-109619)
+- [2026-11-19 更新｜Unit 42：PHP2Shell 漏洞與威脅分析](https://unit42.paloaltonetworks.com/cve-2026-109618-cve-2026-109619/)
+
+以上為外部事件與威脅情資參考，**並非本專案遭攻擊或已證實修復 PHP 漏洞的證據**。
 
 ### 8.6 安全測試限制與後續規劃（Security Backlog）
 
 後續依風險優先程度擴充 DOM XSS 資料流檢查、第三方依賴與 CDN 資源完整性評估、CSP、回歸測試及修復案例紀錄。既有 CodeQL 與 CI 僅涵蓋部分安全風險及測試情境；目前尚未執行完整威脅建模、動態應用程式安全測試（DAST）或滲透測試。
 
-### 8.6 Threat-Informed Security Maintenance｜外部資安威脅與持續維護
-
-2026 年 10 月 PHP2Shell（CVE-2026-109618、CVE-2026-109619）安全公告與實際利用案例，促使本專案重新檢視攻擊面與持續維護機制。**本專案由 GitHub Pages 靜態部署，沒有 PHP 後端；這些 PHP 漏洞並非本網站已確認的漏洞或入侵事件。**
-
-已建立 [威脅適用性評估與維護清單](docs/security-threat-review-2026-12.md)，並在 CI 加入 [PHP 程式與常見設定檔盤點](scripts/check-php-exposure.mjs)。此項檢查僅能辨識 repository 中新加入的 PHP 相關檔案，不等同於漏洞掃描或部署環境安全驗證。
-
-下一階段依風險優先處理 JavaScript 依賴與 CDN、DOM XSS 資料流、CSP 相容性、回歸測試及 GitHub Actions 部署品質閘門；未完成的項目仍列為待辦。外部威脅情資的用途是**評估適用性與調整維護優先序**，而非僅以新聞事件宣稱資安能力。
 
 ## 09｜持續優化、限制與後續發展（Continuous Improvement）
 
@@ -514,7 +524,9 @@ SHA-256 是雜湊演算法，**不是加密或身分認證**；它可用於檢�
 | 資料一致性 | 已整合 3 份 JSON 作為正式版資料來源，仍需確認內容與故事頁的關聯 | 將 JSON 關聯驗證及連結檢查納入既有 CI |
 | 使用者研究 | 缺乏正式任務測試與訪談 | 進行測試並修正導覽流程 |
 | 內容治理 | 部分地方故事與時效性資訊仍需查核 | 建立來源分類、更新週期與審查流程 |
-| 系統架構 | 靜態網站與實驗模組尚未整合 | 評估漸進式模組化 |
+| 系統架構 | Vue 3 獨立資料頁已建立，但 GitHub Pages 回報 404 | 核對 Pages 發布設定、部署記錄與公開網址，驗證後再公告上線 |
+| GIS 空間資料 | 已有 GeoJSON 驗證腳本，尚未取得與確認 12 區正式界線 | 下載官方資料、確認 CRS、驗證 GeoJSON，再評估地圖與統計分析 |
+| 資安與依賴 | 已做 PHP 漏洞適用性評估與 CI 檔案盤點，但非全面弱點掃描 | 盤點 CDN／npm 依賴、檢查 DOM XSS、CSP 及部署閘門 |
 | 推薦解釋與可用性 | 24 筆文化關聯由策展者初步整理，尚未實測 | 測試從已知行政區探索陌生鄉鎮、理解理由的完成率 |
 | 利害關係人參與 | 尚未訪談居民及地方組織 | 蒐集地方回饋、辨識不同觀點 |
 | 公共價值評估 | 缺少可觀察的地方影響證據 | 設計資訊理解、地方認知與公共成本評估 |
