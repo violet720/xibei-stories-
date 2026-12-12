@@ -19,7 +19,7 @@
 <button id="open-directory" aria-controls="directory" aria-expanded="false">景點索引 · 37</button>
 <div id="mode-tools" role="group" aria-label="瀏覽模式與探索清單"><button type="button" id="mode-3d" aria-pressed="true">🌳 3D 小島</button><button type="button" id="mode-2d" aria-pressed="false">▦ 2D 圖文導覽</button><button type="button" id="open-explore">♡ 我的探索清單（0）</button><button type="button" id="open-roulette" aria-haspopup="dialog" aria-controls="roulette-dialog">🎡 溪北去哪玩？</button></div>
 <section id="flat-view" hidden aria-label="2D 圖文導覽"><h2 id="flat-title">以行政區探索溪北</h2><p class="flat-intro" id="flat-description">依鄉鎮閱讀景點、地方故事與來源。這是圖文瀏覽模式，不是精確地理底圖。</p><div id="flat-districts" class="flat-districts" aria-label="行政區選擇"></div><div id="flat-grid" class="flat-grid"></div></section>
-<div id="roulette-dialog" hidden role="dialog" aria-modal="true" aria-labelledby="roulette-title"><div id="roulette-card"><button type="button" id="roulette-close" aria-label="關閉轉盤">×</button><h2 id="roulette-title">🎡 溪北去哪玩？</h2><p>選擇障礙的最愛 ♡ 不知道去哪裡？讓轉盤幫你決定！</p><div id="roulette-wrap"><div id="roulette-pointer" aria-hidden="true"></div><div id="roulette-wheel" aria-hidden="true"></div></div><div id="roulette-result" role="status" aria-live="polite">12 個行政區，準備好了嗎？</div><button id="roulette-spin" class="roulette-action" type="button">🎲 開始轉盤</button><button id="roulette-go" class="roulette-action" type="button" hidden>📍 探索這個地方</button><p id="roulette-probability" style="font-size:12px;margin:9px 0 3px;color:#865271;font-weight:700">🎯 每區抽中機率：1/12 ≈ 8.33%</p><p style="font-size:11px;margin-top:5px">每次獨立隨機抽選，可能連續轉到同一區；不考量距離、交通或店家營業狀況。</p></div></div>
+<div id="roulette-dialog" hidden role="dialog" aria-modal="true" aria-labelledby="roulette-title"><div id="roulette-card"><button type="button" id="roulette-close" aria-label="關閉轉盤">×</button><h2 id="roulette-title">🎡 溪北去哪玩？</h2><p>選擇障礙的最愛 ♡ 不知道去哪裡？讓轉盤幫你決定！</p><div id="roulette-wrap"><div id="roulette-pointer" aria-hidden="true"></div><div id="roulette-wheel" aria-hidden="true"></div></div><label class="roulette-mode-label" for="roulette-mode">抽樣模式</label><select id="roulette-mode" aria-describedby="roulette-probability"><option value="replace">等機率放回抽樣</option><option value="unique">不放回抽樣（12 區一輪）</option></select><div id="roulette-result" role="status" aria-live="polite">12 個行政區，準備好了嗎？</div><button id="roulette-spin" class="roulette-action" type="button">🎲 開始轉盤</button><button id="roulette-go" class="roulette-action" type="button" hidden>📍 探索這個地方</button><p id="roulette-probability" style="font-size:12px;margin:9px 0 3px;color:#865271;font-weight:700">🎯 放回抽樣：每區 1/12 ≈ 8.33%</p><p style="font-size:11px;margin-top:5px">抽樣不考量距離、交通或店家營業狀況。</p><section class="roulette-stats" aria-label="本次抽樣統計"><div class="roulette-stats-head"><strong>本次抽樣統計</strong><button type="button" id="roulette-reset">重設紀錄</button></div><p id="roulette-stats-summary">目前共 0 次抽樣</p><div id="roulette-stats-list" class="roulette-stats-list"></div><small>僅記錄本次開啟網頁期間的抽樣；切換模式保留統計，重設則清除統計及不放回抽樣進度。</small></section></div></div>
 <aside id="directory" hidden aria-label="景點索引">
  <div class="directory-head"><div><h2>景點索引</h2><p class="subline">11 個鄉鎮 · 18 處候選景點</p></div><button class="icon-button" id="close-directory" aria-label="關閉索引">×</button></div>
  <input id="query" placeholder="搜尋景點、行政區、文化主題" aria-label="搜尋景點">
@@ -863,28 +863,58 @@ function showAttraction(id,focus){var a=ATTRACTIONS.find(function(a){return a.id
  html+='<small>開放時間與未核實資料請以官方資訊確認；地景為文化意象。</small><a href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent('臺南市 '+d.name+' '+a.name)+'" target="_blank" rel="noopener noreferrer">在 Google 地圖搜尋 ↗</a><p class="caution">3D 地景為文化意象；導航連結採名稱搜尋，請以地圖搜尋結果與官方資訊核實。</p>';
  detail.innerHTML=html;detail.hidden=false;document.getElementById('back').onclick=home;document.getElementById('district-return').onclick=function(){districtOverview(a.districtId)};document.getElementById('favorite-toggle').onclick=function(){toggleFavorite(a.id)};detail.scrollTop=0}
 
-// Interactive roulette: all 12 districts have equal probability. The arrow at twelve o'clock determines the selected district.
+// Destination roulette: equal-probability sampling with/without replacement.
 (function initRoulette(){
  var openBtn=document.getElementById('open-roulette'),dialog=document.getElementById('roulette-dialog'),closeBtn=document.getElementById('roulette-close'),wheel=document.getElementById('roulette-wheel'),spin=document.getElementById('roulette-spin'),goBtn=document.getElementById('roulette-go'),result=document.getElementById('roulette-result');
+ var mode=document.getElementById('roulette-mode'),probability=document.getElementById('roulette-probability'),reset=document.getElementById('roulette-reset'),summary=document.getElementById('roulette-stats-summary'),statsList=document.getElementById('roulette-stats-list');
  var colors=['#F8CBD9','#FFE5A9','#C5E9DE','#DCD1FA','#FFD7C1','#D4E8B8','#F5D1EB','#FFEFC5','#BFDDEC','#F7D8C7','#D2E0FF','#F6D6A7'];
- var angle=360/DISTRICTS.length,stops=[];DISTRICTS.forEach(function(d,i){stops.push(colors[i]+' '+(i*angle)+'deg '+((i+1)*angle)+'deg')});wheel.style.background='conic-gradient('+stops.join(',')+')';
+ var angle=360/DISTRICTS.length,stops=[];DISTRICTS.forEach(function(d,i){stops.push(colors[i%colors.length]+' '+(i*angle)+'deg '+((i+1)*angle)+'deg')});wheel.style.background='conic-gradient('+stops.join(',')+')';
  DISTRICTS.forEach(function(d,i){var label=document.createElement('span');label.className='roulette-label';label.textContent=d.name;var theta=(i+.5)*angle*Math.PI/180;label.style.transform='translate(-50%,-50%) translate('+Math.sin(theta)*98+'px,'+(-Math.cos(theta)*98)+'px)';wheel.appendChild(label)});
- var currentAngle=0,chosen=null,busy=false,finishTimer=null,priorFocus=null;
+ var currentAngle=0,chosen=null,busy=false,finishTimer=null,priorFocus=null,remaining=[],total=0;
+ var counts=DISTRICTS.map(function(){return 0});
+ function renderStats(){
+  summary.textContent='目前共 '+total+' 次抽樣；理論平均每區 '+(total/DISTRICTS.length).toFixed(2)+' 次（放回模式）';
+  statsList.replaceChildren();
+  DISTRICTS.forEach(function(d,i){
+   var line=document.createElement('div');line.className='roulette-stat-row';
+   var name=document.createElement('span');name.textContent=d.name;
+   var track=document.createElement('div');track.className='roulette-stat-track';
+   var bar=document.createElement('span');bar.style.width=(total?counts[i]/total*100:0)+'%';track.appendChild(bar);
+   var value=document.createElement('span');value.textContent=counts[i]+' 次';
+   line.appendChild(name);line.appendChild(track);line.appendChild(value);statsList.appendChild(line);
+  });
+ }
+ function updateProbability(){
+  if(mode.value==='replace')probability.textContent='🎯 放回抽樣：每區 1/'+DISTRICTS.length+' ≈ '+(100/DISTRICTS.length).toFixed(2)+'%；每次獨立，可能重複';
+  else probability.textContent='🎯 不放回抽樣：本輪剩 '+(remaining.length||DISTRICTS.length)+' 區，剩餘各區等機率；抽完自動開始新一輪';
+ }
  function open(){priorFocus=document.activeElement;dialog.hidden=false;closeBtn.focus()}
  function close(){if(busy)return;dialog.hidden=true;if(priorFocus&&priorFocus.focus)priorFocus.focus()}
  openBtn.onclick=open;closeBtn.onclick=close;
  dialog.addEventListener('click',function(e){if(e.target===dialog)close()});
- dialog.addEventListener('keydown',function(e){if(e.key==='Escape'){e.preventDefault();close()}if(e.key==='Tab'){var focusable=[closeBtn,spin];if(!goBtn.hidden)focusable.push(goBtn);var index=focusable.indexOf(document.activeElement);if(e.shiftKey&&index===0){focusable[focusable.length-1].focus();e.preventDefault()}else if(!e.shiftKey&&index===focusable.length-1){focusable[0].focus();e.preventDefault()}}});
+ dialog.addEventListener('keydown',function(e){if(e.key==='Escape'){e.preventDefault();close()}if(e.key==='Tab'){var focusable=[closeBtn,mode,spin,reset];if(!goBtn.hidden)focusable.splice(3,0,goBtn);var index=focusable.indexOf(document.activeElement);if(e.shiftKey&&index===0){focusable[focusable.length-1].focus();e.preventDefault()}else if(!e.shiftKey&&index===focusable.length-1){focusable[0].focus();e.preventDefault()}}});
+ mode.onchange=function(){updateProbability()};
+ reset.onclick=function(){if(busy)return;counts.fill(0);total=0;remaining=[];chosen=null;goBtn.hidden=true;result.textContent='紀錄已重設，準備開始新一輪探索。';spin.textContent='🎲 開始轉盤';renderStats();updateProbability()};
  spin.onclick=function(){
-  if(busy)return;busy=true;spin.disabled=true;closeBtn.disabled=true;goBtn.hidden=true;chosen=DISTRICTS[Math.floor(Math.random()*DISTRICTS.length)];result.textContent='轉盤轉動中……';
-  var ix=DISTRICTS.indexOf(chosen),target=((360-((ix+.5)*angle))%360+360)%360,current=((currentAngle%360)+360)%360;
+  if(busy)return;
+  busy=true;spin.disabled=true;closeBtn.disabled=true;mode.disabled=true;reset.disabled=true;goBtn.hidden=true;
+  var ix;
+  if(mode.value==='unique'){
+   if(remaining.length===0)remaining=DISTRICTS.map(function(d,i){return i});
+   var pick=Math.floor(Math.random()*remaining.length);
+   ix=remaining.splice(pick,1)[0];
+  }else ix=Math.floor(Math.random()*DISTRICTS.length);
+  chosen=DISTRICTS[ix];counts[ix]++;total++;renderStats();updateProbability();
+  result.textContent='轉盤轉動中……';
+  var target=((360-((ix+.5)*angle))%360+360)%360,current=((currentAngle%360)+360)%360;
   currentAngle+=1800+((target-current+360)%360);
   wheel.style.transform='rotate('+currentAngle+'deg)';
   var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if(finishTimer)clearTimeout(finishTimer);
-  finishTimer=setTimeout(function(){result.textContent='🎉 抽到 '+chosen.name+'！'+chosen.description+'。';goBtn.hidden=false;busy=false;spin.disabled=false;closeBtn.disabled=false;spin.textContent='🔄 再轉一次'},reduced?30:4380);
+  finishTimer=setTimeout(function(){result.textContent='🎉 抽到 '+chosen.name+'！'+chosen.description+'。';goBtn.hidden=false;busy=false;spin.disabled=false;closeBtn.disabled=false;mode.disabled=false;reset.disabled=false;spin.textContent='🔄 再轉一次'},reduced?30:4380);
  };
  goBtn.onclick=function(){if(!chosen||busy)return;dialog.hidden=true;setBrowseMode('3d');toggleDirectory(false);var target=DATA.find(function(x){return x.id===chosen.id});if(target)go(target);};
+ renderStats();updateProbability();
 })();
 
 document.getElementById('open-directory').onclick=function(){toggleDirectory(directory.hidden)};document.getElementById('close-directory').onclick=function(){toggleDirectory(false)};search.addEventListener('input',renderList);renderFilters();renderList();
