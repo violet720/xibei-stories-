@@ -74,7 +74,7 @@
       seen.add(id);
     });
     // Sunset over Xibei: a warm sequential ramp with restrained hue shifts.
-    var colors = ['#FCECC9', '#F7C873', '#F29F67', '#E76F51', '#B84A62'];
+    var colors = ['#FFE16B', '#F7C873', '#F29F67', '#E76F51', '#B84A62'];
     var stats = window.XibeiGISStats.summarize(data.features, attractions);
     var byId = new Map(stats.map(function (row) { return [row.id, row]; }));
     var chosenMetric = 'count';
@@ -83,10 +83,12 @@
     function valuesForMetric(metric) {
       return stats.map(function (row) { return metric === 'density' ? row.density : row.count; });
     }
-    function paletteIndex(value, maxValue) {
-      if (maxValue <= 0) return 0;
-      // Equal-interval ramp keeps the legend interpretable across both modes.
-      return Math.min(colors.length - 1, Math.floor(value / maxValue * (colors.length - 1) + 1e-9));
+    function paletteIndex(value, minValue, maxValue) {
+      // Normalize to observed minimum and maximum, so the smallest district
+      // is genuinely yellow (never an empty, hypothetical zero-value bin).
+      if (maxValue <= minValue) return 0;
+      var normalized = (value - minValue) / (maxValue - minValue);
+      return Math.max(0, Math.min(colors.length - 1, Math.floor(normalized * (colors.length - 1) + 1e-9)));
     }
     function valueText(row, metric) {
       return metric === 'density' ? row.density.toFixed(1) + ' 筆／100 km²' : row.count + ' 筆';
@@ -94,11 +96,12 @@
     function renderStatistics() {
       chosenMetric = metricSelect.value === 'density' ? 'density' : 'count';
       var values = valuesForMetric(chosenMetric);
-      var max = Math.max(0, ...values);
+      var min = Math.min(...values);
+      var max = Math.max(...values);
       boundary.setStyle(function (feature) {
         var row = byId.get(feature.properties.districtId);
         return {
-          color: '#704B43', weight: 1.8, fillColor: colors[paletteIndex(chosenMetric === 'density' ? row.density : row.count, max)],
+          color: '#704B43', weight: 1.8, fillColor: colors[paletteIndex(chosenMetric === 'density' ? row.density : row.count, min, max)],
           fillOpacity: 0.86
         };
       });
@@ -113,17 +116,28 @@
         summaryEl.appendChild(item);
       });
       colorScaleEl.replaceChildren();
-      for (var i = 0; i < colors.length; i++) {
+      // Show only color classes actually used; no misleading empty legend ranges.
+      var grouped = new Map();
+      stats.forEach(function (row) {
+        var n = chosenMetric === 'density' ? row.density : row.count;
+        var index = paletteIndex(n, min, max);
+        if (!grouped.has(index)) grouped.set(index, []);
+        grouped.get(index).push(n);
+      });
+      Array.from(grouped.keys()).sort(function (a, b) { return a - b; }).forEach(function (i) {
         var item = document.createElement('span'); item.className = 'gis-scale-item';
         var swatch = document.createElement('span'); swatch.className = 'gis-swatch';
         swatch.style.background = colors[i]; swatch.setAttribute('aria-hidden', 'true');
         var value = document.createElement('span');
-        var lower = i === 0 ? 0 : (i / (colors.length - 1)) * max;
-        var upper = i === colors.length - 1 ? max : ((i + 1) / (colors.length - 1)) * max;
-        value.textContent = (chosenMetric === 'density' ? lower.toFixed(1) + '–' + upper.toFixed(1) : lower.toFixed(1) + '–' + upper.toFixed(1)) +
+        var observed = grouped.get(i);
+        var low = Math.min(...observed);
+        var high = Math.max(...observed);
+        var formatter = chosenMetric === 'density'
+          ? function (n) { return n.toFixed(1); } : function (n) { return String(n); };
+        value.textContent = formatter(low) + (high > low ? '–' + formatter(high) : '') +
           (chosenMetric === 'density' ? ' 筆／100 km²' : ' 筆');
         item.append(swatch, value); colorScaleEl.appendChild(item);
-      }
+      });
       statsBody.replaceChildren();
       stats.slice().sort(function (a, b) { return (chosenMetric === 'density' ? b.density-a.density : b.count-a.count) || a.name.localeCompare(b.name, 'zh-Hant'); })
         .forEach(function (row) {
