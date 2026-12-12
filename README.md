@@ -8,7 +8,7 @@
 **知識領域：** 公共行政、資訊管理、地方文化、區域發展與數位治理  
 **線上系統：** [曾文溪北，沓沓仔行](https://violet720.github.io/xibei-stories-/)  
 **正式站點技術：** HTML5、CSS3、Vanilla JavaScript、Three.js r128、WebGL、GitHub Pages  
-**擴充與開發中：** Vue 3 獨立資料探索頁（部署待確認）、GIS GeoJSON 資料驗證（尚未導入真實界線）
+**擴充與開發中：** Vue 3 獨立資料探索、Python／GeoPandas GIS 前處理、Leaflet 地圖試作（尚未匯入官方界線）
 
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white)
 ![CSS3](https://img.shields.io/badge/CSS3-1572B6?logo=css3&logoColor=white)
@@ -197,9 +197,13 @@ Three.js 用於呈現空間意象與探索介面；原生 JavaScript 適合現�
 
 **重要限制：** 3D 場景是藝術化地方意象，不是 GIS、精確比例地圖或導航工具。
 
-### 3.1.1 GIS Data Preparation｜空間資料準備（進行中）
+### 3.1.1 GIS Data Preparation｜Python × GeoJSON × Leaflet（持續開發）
 
-GIS 模式目前處於**資料整備階段**，尚未載入行政區界線或真實座標地圖。已建立 [GIS 導入規格](docs/gis-integration.md) 與 [GeoJSON 驗證工具](scripts/validate-gis.mjs)，規劃以內政部國土測繪中心的官方鄉鎮市區界線資料作為來源，先核對座標系統、授權、版本與 12 區識別碼，再進行地圖整合。現有 `scenePosition` 是 3D 文化意象配置，不能用於地理定位；尚未查核的景點座標維持 `null`。
+已新增 [Python GIS 轉檔腳本](scripts/prepare-gis-boundaries.py)、[GIS 資料處理操作文件](docs/gis-boundary-pipeline.md)、[GeoJSON 結構驗證器](scripts/validate-gis.mjs) 與 [Leaflet GIS 地圖試作頁](gis-map.html)。
+
+**官方圖資：** [內政部國土測繪中心鄉鎮市區界線](https://data.gov.tw/dataset/7441)，下載頁為 [國土測繪圖資服務雲](https://maps.nlsc.gov.tw/pro/download.jsp)。Python 腳本會確認輸入圖資使用 TWD97 經緯度（EPSG:3824），過濾臺南市溪北 12 個行政區，轉換至 WGS84（EPSG:4326），再輸出標準 GeoJSON 與原始檔 SHA-256／來源紀錄。這是**可重複執行的轉檔工具**，不能取代對官方圖資內容及版本的人工查核。
+
+**目前限制（2026-12-12）：** 官方 ZIP 在開發環境中未能成功下載，因此 **尚未提交正式的 12 區 GeoJSON 邊界**。`gis-map.html` 已建立底圖與讀取邏輯；缺少界線時會明確顯示「尚未匯入官方資料」，不會以示意多邊形冒充 GIS。既有 `scenePosition` 是藝術化 3D 位置，**不是經緯度**；部分景點 `geoCoordinates` 仍為 `null`，不可任意補值。GIS 相關擴充尚不代表已完成空間統計、實際路線計算或 GIS 研究驗證。
 
 ### 3.2 資料結構與關聯
 
@@ -525,7 +529,7 @@ SHA-256 是雜湊演算法，**不是加密或身分認證**；它可用於檢�
 | 使用者研究 | 缺乏正式任務測試與訪談 | 進行測試並修正導覽流程 |
 | 內容治理 | 部分地方故事與時效性資訊仍需查核 | 建立來源分類、更新週期與審查流程 |
 | 系統架構 | Vue 3 獨立資料頁已建立，但 GitHub Pages 回報 404 | 核對 Pages 發布設定、部署記錄與公開網址，驗證後再公告上線 |
-| GIS 空間資料 | 已有 GeoJSON 驗證腳本，尚未取得與確認 12 區正式界線 | 下載官方資料、確認 CRS、驗證 GeoJSON，再評估地圖與統計分析 |
+| GIS 空間資料 | Python 轉檔工具與 Leaflet 地圖試作已建置，官方 12 區界線尚未匯入 | 取得官方 SHP，確認 EPSG:3824、轉成 EPSG:4326 GeoJSON，完成來源及地理驗證 |
 | 資安與依賴 | 已做 PHP 漏洞適用性評估與 CI 檔案盤點，但非全面弱點掃描 | 盤點 CDN／npm 依賴、檢查 DOM XSS、CSP 及部署閘門 |
 | 推薦解釋與可用性 | 24 筆文化關聯由策展者初步整理，尚未實測 | 測試從已知行政區探索陌生鄉鎮、理解理由的完成率 |
 | 利害關係人參與 | 尚未訪談居民及地方組織 | 蒐集地方回饋、辨識不同觀點 |
