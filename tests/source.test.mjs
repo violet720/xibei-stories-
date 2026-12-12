@@ -192,13 +192,13 @@ test('GIS spatial stats calculate positive area and preserve catalog count total
   assert.ok(stats.featureArea(rect) < 130);
 });
 
-test('GIS map provides high-saturation relative scale and metric selector', () => {
+test('GIS map provides Sunset Xibei palette and metric selector', () => {
   const page = readFileSync(new URL('../gis-map.html', import.meta.url), 'utf8');
   const script = readFileSync(new URL('../src/gis-map.js', import.meta.url), 'utf8');
   assert.match(page, /id="gis-metric"/);
   assert.match(page, /id="gis-stats-table"/);
   assert.match(page, /src="\.\/src\/gis-stats\.js"/);
-  assert.match(script, /#FFDE59/);
-  assert.match(script, /#753FAD/);
-  assert.match(script, /fillOpacity: 0\.83/);
+  assert.match(script, /#FCECC9/);
+  assert.match(script, /#B84A62/);
+  assert.match(script, /fillOpacity: 0\.86/);
 });
