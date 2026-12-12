@@ -467,7 +467,29 @@ data/*.json → SHA-256 Digest → Approved Hash Baseline
 
 SHA-256 是雜湊演算法，**不是加密或身分認證**；它可用於檢測資料與基準值是否一致，卻無法單獨證明資料來源可信或內容真實。若資料與基準值同時遭修改，僅靠此機制仍可能無法辨識竄改。後續將評估受保護的基準值審核、Branch Protection、PR Review、受控資料異動負向測試，以及以 CI 通過作為部署前提的 Quality Gate。目前不宣稱已完成上述所有安全控制。
 
-### 8.5 安全測試限制與後續規劃（Security Backlog）
+### 8.5 威脅情報驅動的持續資安維護（Threat-Informed Security Maintenance）
+
+**背景與適用性（2026 年 12 月）**
+
+2026 年 10 月，PHP 核心遠端程式碼執行漏洞 `CVE-2026-109618` 與 `CVE-2026-109619` 引發國際安全警戒，並被 CISA 列入 Known Exploited Vulnerabilities（KEV）清單。這反映了公開網站需要追蹤上游元件漏洞與修補資訊，不能只依賴一次性的安全掃描。
+
+**本專案暴露面判斷：** Xibei Stories 目前採 GitHub Pages 靜態部署，不使用 PHP 執行環境或自建 PHP 後端，因此**不屬於上述 PHP 核心漏洞的直接受影響部署類型**。此事件作為持續風險管理的外部案例，而非本網站已遭攻擊或存在相關 PHP 漏洞的證據。
+
+| 維護方向 | 本專案適用風險 | 措施與狀態 |
+| --- | --- | --- |
+| 漏洞情報與元件盤點 | 前端 CDN、npm 開發依賴與 GitHub Actions | 持續關注官方公告、CVE／KEV；核對實際使用版本後評估修補（持續進行） |
+| 依賴安全 | 第三方 JavaScript 與測試套件 | 透過 Dependabot 與套件更新紀錄追蹤；評估 CDN 資源固定版本與 SRI（待強化） |
+| 前端攻擊面 | DOM XSS、動態 HTML、外部連結與 `localStorage` | 逐項審查資料流、輸出編碼、URL 與 DOM Sink（持續檢查） |
+| 自動化驗證 | 修改造成回歸或安全檢查漏失 | 維護 CodeQL、Smoke Test、Playwright 與 CI；後續評估安全品質閘門 |
+| 部署與變更管理 | 未審查的資料或程式變更 | 保留分支／PR／CI 紀錄，評估分支保護、依賴更新審查與安全事件處理程序（待強化） |
+
+**維護原則：** 先辨識資產、部署架構與漏洞適用條件，再安排修補與驗證。未實作的控制列為待辦；不將「使用安全工具」或「修補特定警示」等同於系統整體安全。
+
+資料參考：
+- [PHP 官方安全公告](https://www.php.net/)（CVE-2026-109618、CVE-2026-109619）
+- [Canadian Centre for Cyber Security｜PHP 漏洞警示](https://www.cyber.gc.ca/en/alerts-advisories/al26-026-critical-vulnerabilities-impacting-php-cve-2026-109618-and-cve-2026-109619)
+
+### 8.6 安全測試限制與後續規劃（Security Backlog）
 
 後續依風險優先程度擴充 DOM XSS 資料流檢查、第三方依賴與 CDN 資源完整性評估、CSP、回歸測試及修復案例紀錄。既有 CodeQL 與 CI 僅涵蓋部分安全風險及測試情境；目前尚未執行完整威脅建模、動態應用程式安全測試（DAST）或滲透測試。
 
