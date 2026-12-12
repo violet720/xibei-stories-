@@ -1,6 +1,6 @@
 # GIS Integration｜第一階段：空間資料準備
 
-**狀態：GIS 資料整備中；尚未導入地圖或完成空間分析。**
+**狀態（2026-12-12）：已匯入 12 區官方圖資衍生版 GeoJSON 並建置 Leaflet GIS 地圖；仍未完成官方原始 SHP 比對、景點定位或空間分析。**
 
 ## Goal
 
@@ -10,7 +10,7 @@
 
 - `data/districts.json`：12 個行政區的 `id`、`name` 及 3D `scenePosition`。視覺位置不是 GIS 座標。
 - `data/attractions.json`：景點已定義 `geoCoordinates.lat/lng`；目前應將 `null` 視為未核實，不自行推測座標。
-- GIS 界線圖資預計另外放在 `data/gis/district-boundaries.geojson`，與文化資料分離。
+- GIS 界線資料已獨立置於 `data/gis/district-boundaries.geojson`，由第三方基於國土測繪中心 2025 年圖資簡化轉製，詳見 `data/gis/provenance.json`。
 
 ## Candidate Official Source
 
@@ -33,7 +33,8 @@
 - [x] 確認現有 `scenePosition` 與景點欄位的用途
 - [x] 確定官方候選來源及驗證規格
 - [x] 建立獨立 GeoJSON 驗證腳本
-- [ ] 取得及確認官方界線圖資、轉換 CRS、整理 12 區 GeoJSON
+- [x] 取得具有官方圖資版本紀錄的第三方衍生 TopoJSON，整理為 12 區 GeoJSON 並保留溯源資訊
+- [ ] 取得官方原始 SHP，透過 Python 流程轉換並與目前簡化版本比對
 - [ ] 經 GIS 軟體或來源比對抽查邊界與名稱
 - [ ] 加入景點座標及來源追蹤
-- [ ] GIS 地圖 MVP，與 3D 模式並存
+- [x] Leaflet GIS 地圖 MVP，與 Three.js 3D 模式並存（非精密測量用途）
