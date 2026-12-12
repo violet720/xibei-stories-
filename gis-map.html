@@ -12,6 +12,10 @@ main{max-width:1200px;margin:auto;padding:22px}header a{color:#3e8062}h1{margin:
 p{line-height:1.7}.note{font-size:13px;color:#6b766d}
 #gis-map{height:min(68vh,690px);min-height:360px;border:1px solid #cbd7cb;border-radius:14px;background:#e7ede4;overflow:hidden}
 #gis-status{padding:13px 15px;border-radius:9px;background:#eef2eb;margin:14px 0}
+.gis-views{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:12px 0}
+.gis-views button{border:1px solid #a7c9b5;border-radius:10px;background:#fff;color:#285b43;font:600 14px system-ui,sans-serif;padding:10px 14px;cursor:pointer}
+.gis-views button[aria-pressed="true"]{background:#356f54;color:#fff}
+.gis-views button:focus-visible{outline:3px solid #75b795;outline-offset:2px}
 #gis-status.error{background:#fff4e9;color:#855321}
 #gis-legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.gis-chip{display:inline-flex;border:1px solid #c6d3c5;background:white;border-radius:20px;padding:7px 12px}
 footer{font-size:12px;color:#6b766d;margin:20px 0}a{color:#3e8062}
@@ -25,6 +29,7 @@ footer{font-size:12px;color:#6b766d;margin:20px 0}a{color:#3e8062}
 <header><a href="./index.html">← 返回 Xibei Stories</a><h1>溪北 GIS 地圖</h1>
 <p>以可信行政區界線資料呈現溪北地理位置。3D 小島仍是文化意象，兩種地圖不互相取代。</p></header>
 <div id="gis-status" role="status" aria-live="polite">正在檢查 GIS 界線資料……</div>
+<div class="gis-views" role="group" aria-label="地圖顯示範圍"><button type="button" id="gis-view-northwest" aria-pressed="true">🔎 放大溪北西北側</button><button type="button" id="gis-view-all" aria-pressed="false">🗺️ 查看溪北全區</button></div>
 <div id="gis-map" role="region" aria-label="溪北行政區地圖"></div>
 <div id="gis-legend" aria-label="行政區名稱"></div>
 <p class="note">地理圖資來源規劃：內政部國土測繪中心鄉鎮市區界線，需先確認來源、日期、授權及 TWD97 → WGS84 座標轉換。地圖不得作為測量或導航依據。</p>
