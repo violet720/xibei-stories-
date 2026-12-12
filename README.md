@@ -327,6 +327,10 @@ GIS 模式目前處於**資料整備階段**，尚未載入行政區界線或真
 
 **驗證狀態：** 已建立 [使用者測試計畫](docs/user-testing-plan.md) 與 [空白紀錄表](docs/user-test-results-template.csv)，但尚未完成正式測試、居民訪談或量化分析。因此目前不能推論本系統已提升使用者文化理解、觀光意願或地方經濟效益。
 
+### Vue 3 Data Explorer｜獨立探索資料面板（試作）
+
+已新增 [Vue 3 探索資料頁](vue-explore.html)（[線上開啟](https://violet720.github.io/xibei-stories-/vue-explore.html)），提供 12 區與景點收錄數、文化類別、關鍵字搜尋及行政區篩選。面板使用 Vue 3 CDN 固定版本並讀取現有 `data/districts.json`、`data/attractions.json`；與 Three.js 3D 主程式分離，未取代原本 3D／2D 導覽。**這是文化資料探索，不是 GIS 空間分析或景點排名。** 外部 Vue CDN 依賴仍待進一步供應鏈風險與 CSP 評估。
+
 ## 06｜網站使用與本機開發
 
 1. 開啟[線上網站](https://violet720.github.io/xibei-stories-/)。
