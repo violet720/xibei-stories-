@@ -429,6 +429,10 @@ data/*.json → SHA-256 Digest → Approved Hash Baseline
 
 目前基準值清單包含四項資料資產：`data/districts.json`、`data/attractions.json`、`data/stories.json` 及 `data/district-relations.json`。系統會在 CI 流程中檢查已登錄的資料檔案；比對失敗時，驗證程式將回傳非零結束碼。四份資料已納入基準值管理，並於 **macOS 本機（Node.js v26.13.1）**執行完整性驗證，四項比對均為 `PASS`；修復基準值格式的 [PR #6](https://github.com/violet720/xibei-stories-/pull/6) 亦已通過 **GitHub Actions Ubuntu Linux Runner** 的 CI 測試並合併至 `main`。此結果驗證了已登錄資料與核准基準值的一致性，以及跨平台自動化驗證流程；尚不代表已完成蓄意竄改的負向測試或強制部署閘門。
 
+**跨平台開發與 Linux CI（Cross-Platform Development & Linux-Based CI）**
+
+本專案以 **macOS Terminal** 進行本機開發、Git 版本控制及 Node.js SHA-256 完整性驗證，再透過 **GitHub Actions 的 Ubuntu Linux Runner** 執行 Smoke Test、雜湊基準值比對與 Playwright 瀏覽器測試。SHA-256 基準值修復經由獨立 Git 分支、Commit、Push、[PR #6](https://github.com/violet720/xibei-stories-/pull/6) 與 Linux CI 驗證後合併，形成可追溯的跨平台變更管理流程。此經驗屬 **Linux-Based CI**，不等同於已完成 Linux 本機安裝或系統管理實作。
+
 **資訊管理意涵（Data Governance & Change Management）**
 
 此機制將密碼學完整性檢查納入**資訊資產管理、資料品質控制與變更管理（Change Management）**。合法資料更新應先審查內容與來源，再同步檢視基準值變更，避免將任何摘要差異一律解讀為安全入侵。雜湊比對提供可重複執行的技術檢查，但不能替代文化事實查證或利害關係人審核。
