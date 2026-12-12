@@ -132,3 +132,23 @@ test('SHA-256 verification matches reviewed districts baseline', async () => {
   assert.equal(results.every(result => result.matches), true);
   assert.equal(compareDigest(Buffer.from('changed'), results[0].expected).matches, false);
 });
+
+test('roulette exposes both sampling modes, statistics and deterministic angle mapping', () => {
+  const document = parse(html);
+  const ids = new Map();
+  function walk(node) {
+    for (const a of node.attrs || []) if (a.name === 'id') ids.set(a.value, node);
+    for (const child of node.childNodes || []) walk(child);
+  }
+  walk(document);
+  for (const id of ['roulette-mode','roulette-probability','roulette-reset','roulette-stats-list','roulette-stats-summary']) {
+    assert.ok(ids.has(id), id + ' is missing');
+  }
+  const options = (ids.get('roulette-mode').childNodes || []).filter(n => n.tagName === 'option');
+  assert.deepEqual(options.map(n => (n.attrs || []).find(a => a.name === 'value')?.value), ['replace','unique']);
+  assert.match(html, /Math\.floor\(Math\.random\(\)\*DISTRICTS\.length\)/);
+  assert.match(html, /remaining\.splice\(pick,1\)\[0\]/);
+  assert.match(html, /\(ix\+\.5\)\*angle/);
+  assert.match(html, /counts\[ix\]\+\+/);
+  assert.match(html, /counts\.fill\(0\)/);
+});
