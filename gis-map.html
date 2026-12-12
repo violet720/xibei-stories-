@@ -37,6 +37,28 @@ footer{font-size:12px;color:#6b766d;margin:20px 0}a{color:#3e8062}
 #gis-stats-table td:not(:first-child){text-align:right}
 .gis-analytics select:focus-visible{outline:3px solid #56a483;outline-offset:2px}
 @media(max-width:570px){.gis-analytics{padding:13px}.gis-analytics-heading{align-items:start}.gis-analytics label{width:100%}}
+
+/* 夕照溪北 | warm, saturated but coherent map presentation */
+body{background:#FBF7F0;color:#513E37}
+header a,footer a{color:#AD514B}
+#gis-map{background:#F5E9DB;border-color:#E5C8AC;box-shadow:0 8px 30px #8C514014}
+#gis-status{background:#FAE8DA;color:#795246}
+#gis-status.error{background:#FFF1E7;color:#924E3D}
+.gis-views button{background:#FFFBF5;color:#954A47;border-color:#D8A797}
+.gis-views button[aria-pressed="true"]{background:#B84A62;color:#FFF9F4;border-color:#B84A62}
+.gis-views button:focus-visible,.gis-analytics select:focus-visible{outline:3px solid #E76F51;outline-offset:2px}
+.gis-analytics{background:#FFFDF8;border-color:#EBD8C9;box-shadow:0 6px 24px #9D65400D}
+.gis-analytics p{color:#80665C}
+.gis-analytics select{border-color:#D8A797;color:#774D45;background:#FFF9F4}
+.gis-summary span{background:#FCE6DC;color:#894B43}
+.gis-color-scale{color:#74564F}
+.gis-swatch{border-color:#9A7162}
+.gis-chip{background:#FFF8F2;border-color:#EAC6B5;color:#875048}
+#gis-stats-table{background:#FFFEFB}
+#gis-stats-table th{background:#F8DFD2;color:#71443D}
+#gis-stats-table th,#gis-stats-table td{border-bottom-color:#F1DDD0}
+#gis-stats-table tbody tr:nth-child(even){background:#FFF8F2}
+#gis-stats-table tbody tr:hover{background:#FBE9DF}
 </style>
 <link rel="stylesheet" href="./styles/gis.css">
 <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -50,7 +72,7 @@ footer{font-size:12px;color:#6b766d;margin:20px 0}a{color:#3e8062}
 <div id="gis-status" role="status" aria-live="polite">正在檢查 GIS 界線資料……</div>
 <div class="gis-views" role="group" aria-label="地圖顯示範圍"><button type="button" id="gis-view-northwest" aria-pressed="true">🔎 放大溪北西北側</button><button type="button" id="gis-view-all" aria-pressed="false">🗺️ 查看溪北全區</button></div>
 <section class="gis-analytics" aria-label="行政區資料統計">
-<div class="gis-analytics-heading"><div><h2>溪北文化資訊分布</h2><p>依網站目前收錄的景點資料統計，色彩以高飽和度呈現數值級距。</p></div>
+<div class="gis-analytics-heading"><div><h2>溪北文化資訊分布</h2><p>依網站目前收錄的景點資料統計，採用「夕照溪北」暖色漸層呈現數值級距，讓資料清晰又保有地方溫度。</p></div>
 <label for="gis-metric">顯示指標 <select id="gis-metric"><option value="count">景點收錄數（筆）</option><option value="density">每 100 km² 收錄筆數（估算）</option></select></label></div>
 <div class="gis-summary" id="gis-summary" aria-live="polite">正在讀取統計資料……</div>
 <div class="gis-color-scale" id="gis-color-scale" role="group" aria-label="地圖顏色說明"></div>
