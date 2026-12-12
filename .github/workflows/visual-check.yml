@@ -20,6 +20,9 @@ jobs:
       - name: Confirm published entry files are present
         run: |
           test -s index.html
+          test -s gis-map.html
+          test -s src/gis-map.js
+          test -s scripts/prepare-gis-boundaries.py
           test -s vue-explore.html
           test -s src/vue-explore.js
           test -s styles/vue-explore.css
