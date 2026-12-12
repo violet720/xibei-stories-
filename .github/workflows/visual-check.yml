@@ -15,6 +15,8 @@ jobs:
         with:
           node-version: '22'
       - run: npm install --no-audit --no-fund
+      - name: Validate official-derived district GeoJSON schema
+        run: node scripts/validate-gis.mjs data/gis/district-boundaries.geojson
       - name: Assess PHP source exposure (repository inventory)
         run: node scripts/check-php-exposure.mjs
       - name: Confirm published entry files are present
