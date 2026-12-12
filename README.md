@@ -205,7 +205,7 @@ Three.js 用於呈現空間意象與探索介面；原生 JavaScript 適合現�
 
 **可重現的官方原始檔流程：** 另備有 [Python／GeoPandas 轉檔腳本](scripts/prepare-gis-boundaries.py)、[操作文件](docs/gis-boundary-pipeline.md) 及 [GeoJSON 結構驗證器](scripts/validate-gis.mjs)。Python 腳本要求來源為 TWD97 經緯度（EPSG:3824）的官方 SHP，並可轉為 WGS84（EPSG:4326）。由於本次開發環境無法直接下載官方 ZIP，**這份已匯入的 GeoJSON 並非該 Python 腳本的實際輸出**；未來仍應與官方原始圖資對照。
 
-**GIS × 描述統計與高飽和度分級設色：** 地圖新增 [景點收錄數／每 100 km² 收錄密度] 兩種可切換指標、12 區統計表與分級色階圖例。收錄數直接由 `data/attractions.json` 按 `districtId` 統計；面積依 [已簡化的 GeoJSON](data/gis/district-boundaries.geojson) 以球面公式近似估算，密度以「本站收錄筆數 ÷ 估算面積 × 100」計算。配色採高飽和度黃 → 橘 → 珊瑚紅 → 洋紅 → 紫色的五階色盤，深色邊框搭配明顯圖例。**這是描述性資料展示，不代表官方景點數、客觀文化資源密度或統計推論；面積不能取代官方正式測量值。** 圖層仍保留西北側／全區兩種視角。
+**GIS × 描述統計與高飽和度分級設色：** 地圖新增 [景點收錄數／每 100 km² 收錄密度] 兩種可切換指標、12 區統計表與分級色階圖例。收錄數直接由 `data/attractions.json` 按 `districtId` 統計；面積依 [已簡化的 GeoJSON](data/gis/district-boundaries.geojson) 以球面公式近似估算，密度以「本站收錄筆數 ÷ 估算面積 × 100」計算。視覺設計採用「夕照溪北」五階順序色盤（米杏 `#FCECC9` → 金橘 `#F7C873` → 暖橘 `#F29F67` → 赭紅 `#E76F51` → 莓紅 `#B84A62`），兼顧飽和度與暖色一致性，並同步調整地圖邊界、底色、統計卡片、圖例與表格。**這是描述性資料展示，不代表官方景點數、客觀文化資源密度或統計推論；面積不能取代官方正式測量值。** 圖層仍保留西北側／全區兩種視角。
 
 **目前驗證範圍：** 已核對 12 區 ID、名稱、行政區代碼、GeoJSON 封閉座標環與經緯度範圍，並將 [GeoJSON 基本驗證](scripts/validate-gis.mjs) 加入 CI。這些檢查不代表已完成 GIS 幾何精度稽核、景點定位、空間統計或使用者研究。景點 `geoCoordinates` 尚待依可信來源填入；3D `scenePosition` 不可直接當作經緯度。
 
