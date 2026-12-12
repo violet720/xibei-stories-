@@ -73,8 +73,8 @@
       }
       seen.add(id);
     });
-    // Distinct sequential high-saturation colors; dark boundary strokes maintain legibility.
-    var colors = ['#FFDE59', '#FFA552', '#F36C5B', '#C53F7B', '#753FAD'];
+    // Sunset over Xibei: a warm sequential ramp with restrained hue shifts.
+    var colors = ['#FCECC9', '#F7C873', '#F29F67', '#E76F51', '#B84A62'];
     var stats = window.XibeiGISStats.summarize(data.features, attractions);
     var byId = new Map(stats.map(function (row) { return [row.id, row]; }));
     var chosenMetric = 'count';
@@ -98,8 +98,8 @@
       boundary.setStyle(function (feature) {
         var row = byId.get(feature.properties.districtId);
         return {
-          color: '#244036', weight: 2, fillColor: colors[paletteIndex(chosenMetric === 'density' ? row.density : row.count, max)],
-          fillOpacity: 0.83
+          color: '#704B43', weight: 1.8, fillColor: colors[paletteIndex(chosenMetric === 'density' ? row.density : row.count, max)],
+          fillOpacity: 0.86
         };
       });
       var totalCount = stats.reduce(function (sum, row) { return sum + row.count; }, 0);
@@ -146,7 +146,7 @@
       });
     }
     boundary = L.geoJSON(data, {
-      style: { color: '#244036', weight: 2, fillColor: colors[0], fillOpacity: 0.83 },
+      style: { color: '#704B43', weight: 1.8, fillColor: colors[0], fillOpacity: 0.83 },
       onEachFeature: function (f) {
         var chip = document.createElement('span');
         chip.className = 'gis-chip'; chip.textContent = f.properties.name + '區';
