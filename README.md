@@ -427,7 +427,7 @@ data/*.json → SHA-256 Digest → Approved Hash Baseline
 | `tests/source.test.mjs` | 已知輸入摘要測試、內容異動偵測及基準值比對 |
 | GitHub Actions | 將雜湊報告與完整性驗證整合至 CI 工作流程 |
 
-目前基準值清單包含四項資料資產：`data/districts.json`、`data/attractions.json`、`data/stories.json` 及 `data/district-relations.json`。系統會在 CI 流程中檢查已登錄的資料檔案；比對失敗時，驗證程式將回傳非零結束碼。四份資料已納入基準值管理，仍須依最新 CI 執行結果確認完整驗收狀態。
+目前基準值清單包含四項資料資產：`data/districts.json`、`data/attractions.json`、`data/stories.json` 及 `data/district-relations.json`。系統會在 CI 流程中檢查已登錄的資料檔案；比對失敗時，驗證程式將回傳非零結束碼。四份資料已納入基準值管理，並於 **macOS 本機（Node.js v26.13.1）**執行完整性驗證，四項比對均為 `PASS`；修復基準值格式的 [PR #6](https://github.com/violet720/xibei-stories-/pull/6) 亦已通過 **GitHub Actions Ubuntu Linux Runner** 的 CI 測試並合併至 `main`。此結果驗證了已登錄資料與核准基準值的一致性，以及跨平台自動化驗證流程；尚不代表已完成蓄意竄改的負向測試或強制部署閘門。
 
 **資訊管理意涵（Data Governance & Change Management）**
 
