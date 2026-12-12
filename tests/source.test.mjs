@@ -198,6 +198,7 @@ test('GIS map provides Sunset Xibei palette and metric selector', () => {
   assert.match(page, /id="gis-metric"/);
   assert.match(page, /id="gis-stats-table"/);
   assert.match(page, /src="\.\/src\/gis-stats\.js"/);
+  assert.match(script, /var colors = \['#B84A62', '#E76F51', '#F29F67', '#F7C873', '#FFE16B'\]/);
   assert.match(script, /#FFE16B/);
   assert.match(script, /paletteIndex\(n, min, max\)/);
   assert.match(script, /#B84A62/);
