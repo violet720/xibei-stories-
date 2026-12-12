@@ -247,3 +247,8 @@ body.flat-mode #detail{z-index:15}
 .roulette-stat-track{height:6px;border-radius:99px;background:#f2e7ec;overflow:hidden}
 .roulette-stat-track span{display:block;background:#cc83a6;height:100%;border-radius:99px;min-width:0}
 .roulette-stats small{display:block;color:#8b7884;font-size:10px;line-height:1.5}
+
+/* Link to separate Vue 3 cultural data explorer */
+#mode-tools .vue-explore-link{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;background:#e9f1e8;color:#395e4b;border:1px solid #b9d0bd;border-radius:999px;padding:9px 12px;font:700 13px 'Noto Sans TC',sans-serif;white-space:nowrap}
+#mode-tools .vue-explore-link:hover{background:#dcebdd}
+#mode-tools .vue-explore-link:focus-visible{outline:3px solid #508d75;outline-offset:3px}
