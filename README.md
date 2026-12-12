@@ -332,7 +332,7 @@ GIS 模式目前處於**資料整備階段**，尚未載入行政區界線或真
 
 已新增 [Vue 3 探索資料頁原始碼](vue-explore.html)、[Vue 程式](src/vue-explore.js) 與 [專用樣式](styles/vue-explore.css)，並在首頁新增「📊 資料探索」入口。資料面板讀取既有 `data/districts.json`、`data/attractions.json`，提供 12 區與探索項目收錄數、文化類別、關鍵字搜尋及行政區篩選；和 Three.js 3D 主程式分離，不影響既有 3D／2D 導覽。
 
-**部署與驗證狀態（2026-12-12）：** 原始碼已提交至 `main`，GitHub Actions／CodeQL 最近一次檢查通過；但使用者回報 [Vue 頁面預定網址](https://violet720.github.io/xibei-stories-/vue-explore.html) 顯示 **404**，因此**尚未確認該頁面可由 GitHub Pages 正常存取**。需核對 Settings → Pages 的部署來源（`main` 與 `/(root)` 或有效的 Actions 部署）、發布記錄及部署成品；不能僅以原始碼存在或 CI 成功推論已上線。
+**部署與驗證狀態（2026-12-12）：** 原始碼已提交至 `main`，GitHub Actions／CodeQL 最近一次檢查通過；但使用者回報 [Vue 頁面預定網址](https://violet720.github.io/xibei-stories-/vue-explore.html) 顯示 **404**，因此**尚未確認該頁面可由 GitHub Pages 正常存取**。已在 [GitHub Actions 工作流程](.github/workflows/visual-check.yml) 新增 Vue 入口與資產檔檢查，並啟用 **Smoke／Visual Test 通過後才執行的 Pages 部署工作**。**仍須由儲存庫管理者至 Settings → Pages → Build and deployment → Source 選擇 GitHub Actions**，並確認部署工作成功與公開網址可用；不能僅以原始碼存在或 CI 成功推論已上線。
 
 此模組是**文化資料探索**，並非 GIS 空間分析、實地景點數排名或統計推論；Vue CDN 依賴仍需後續評估 SRI、自管資產與 CSP 相容性。
 
