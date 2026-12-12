@@ -10,7 +10,32 @@
     status.textContent = '地圖套件載入失敗，請確認連線並重新整理。';
     return;
   }
-  var map = L.map('gis-map', { scrollWheelZoom: false }).setView([23.23, 120.33], 10);
+  // Default view focuses the northwest part of the cultural exploration area.
+  // These are map camera centers only, never fabricated administrative boundaries.
+  var northwestView = { center: [23.29, 120.17], zoom: 11 };
+  var fullView = { center: [23.29, 120.29], zoom: 10 };
+  var northwestDistrictIds = new Set(['bm', 'jj', 'xj', 'ys']);
+  var selectedView = 'northwest';
+  var allBounds = null;
+  var northwestBounds = null;
+  var map = L.map('gis-map', { scrollWheelZoom: false }).setView(northwestView.center, northwestView.zoom);
+  var northwestButton = document.getElementById('gis-view-northwest');
+  var allButton = document.getElementById('gis-view-all');
+
+  function showView(view) {
+    selectedView = view;
+    northwestButton.setAttribute('aria-pressed', String(view === 'northwest'));
+    allButton.setAttribute('aria-pressed', String(view === 'all'));
+    var bounds = view === 'northwest' ? northwestBounds : allBounds;
+    if (bounds && bounds.isValid()) {
+      map.fitBounds(bounds.pad(0.12), { maxZoom: 12, animate: true });
+    } else {
+      var target = view === 'northwest' ? northwestView : fullView;
+      map.setView(target.center, target.zoom, { animate: true });
+    }
+  }
+  northwestButton.addEventListener('click', function () { showView('northwest'); });
+  allButton.addEventListener('click', function () { showView('all'); });
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
     attribution: '© OpenStreetMap contributors', maxZoom: 18
   }).addTo(map);
@@ -54,7 +79,14 @@
     }).addTo(map);
     var bounds = boundary.getBounds();
     if (!bounds.isValid()) throw new Error('無有效地理範圍');
-    map.fitBounds(bounds.pad(0.06));
+    allBounds = bounds;
+    var northwestFeatures = data.features.filter(function (f) {
+      return northwestDistrictIds.has(f.properties.districtId);
+    });
+    if (northwestFeatures.length === northwestDistrictIds.size) {
+      northwestBounds = L.geoJSON({ type: 'FeatureCollection', features: northwestFeatures }).getBounds();
+    }
+    showView(selectedView);
     status.className = '';
     status.textContent = '已載入 ' + seen.size + ' 個行政區的 GeoJSON 界線（仍須對照圖資版本與來源記錄）。';
   } catch (error) {
