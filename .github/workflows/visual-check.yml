@@ -17,6 +17,13 @@ jobs:
       - run: npm install --no-audit --no-fund
       - name: Assess PHP source exposure (repository inventory)
         run: node scripts/check-php-exposure.mjs
+      - name: Confirm published entry files are present
+        run: |
+          test -s index.html
+          test -s vue-explore.html
+          test -s src/vue-explore.js
+          test -s styles/vue-explore.css
+          grep -q 'vue-explore.html' index.html
       - run: npm run test:smoke
       - name: Report SHA-256 digests of cultural data
         run: node scripts/hash-data.mjs
@@ -34,13 +41,11 @@ jobs:
             playwright-report/
           if-no-files-found: ignore
 
-  # Quality Gate: deployment is allowed only after browser-check succeeds.
-  # Keep this disabled while Pages still deploys directly from the main branch.
-  # To activate: Settings > Pages > Source: GitHub Actions
-  # and Settings > Secrets and variables > Actions > Variables:
-  # ENABLE_GATED_DEPLOY = true
+  # Deploy only when the Pages source is configured as "GitHub Actions".
+  # Settings > Pages > Build and deployment > Source > GitHub Actions.
+  # The deployment job runs only after the browser-check quality gate passes.
   deploy-pages:
-    if: ${{ github.event_name == 'push' && vars.ENABLE_GATED_DEPLOY == 'true' }}
+    if: ${{ github.event_name == 'push' }}
     needs: browser-check
     runs-on: ubuntu-latest
     permissions:
