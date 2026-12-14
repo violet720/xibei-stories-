@@ -22,6 +22,12 @@
 ![Python](https://img.shields.io/badge/Python-GIS_Tools-3776AB?logo=python&logoColor=white)
 ![R](https://img.shields.io/badge/R-Offline_Sampling-276DC3?logo=r&logoColor=white)
 
+## 求職作品集｜專案案例
+
+從公共行政的地方文化資訊問題出發，記錄需求整理、系統設計、實作取捨與下一步驗證。已完成的功能與尚未執行的測試分開說明。
+
+**[閱讀專案案例分析（Case Study）](docs/project-case-study.md)**
+
 ## 專案解決什麼問題？
 
 臺南的文化資訊通常集中在特定區域，行政區的城鄉落差與區域行銷有著極大的落差。這對想認識曾文溪以北地區的人來說，**不容易從一個入口探索不同鄉鎮，也不容易看見景點背後的地方生活與文化關聯**。
