@@ -21,4 +21,10 @@ for route in routes:
     for stop in route['Stops']:
         if not stop.get('StopPosition') and stop.get('StopUID') in positions:
             stop['StopPosition']=positions[stop['StopUID']]
-pathlib.Path('tainan-transit.json').write_text(json.dumps({'source':url,'coordinateSource':stop_url,'fetchedAt':datetime.datetime.now(datetime.timezone.utc).isoformat(),'routes':routes},ensure_ascii=False),encoding='utf-8')
+if not any(s.get('StopUID') and s.get('StopPosition') for r in routes for s in r['Stops']): raise SystemExit('No usable stop coordinates')
+output=pathlib.Path(os.environ.get('TDX_OUTPUT','tainan-transit.json'))
+output.parent.mkdir(parents=True,exist_ok=True)
+temp=output.with_suffix('.tmp')
+temp.write_text(json.dumps({'source':url,'coordinateSource':stop_url,'fetchedAt':datetime.datetime.now(datetime.timezone.utc).isoformat(),'routes':routes},ensure_ascii=False),encoding='utf-8')
+
+temp.replace(output)

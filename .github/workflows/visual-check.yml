@@ -4,6 +4,8 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+  schedule:
+    - cron: '20 19 * * *'
 permissions:
   contents: read
 jobs:
@@ -50,7 +52,7 @@ jobs:
   # Settings > Pages > Build and deployment > Source > GitHub Actions.
   # The deployment job runs only after the browser-check quality gate passes.
   deploy-pages:
-    if: ${{ github.event_name == 'push' }}
+    if: ${{ github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}
     needs: browser-check
     runs-on: ubuntu-latest
     permissions:
@@ -66,6 +68,12 @@ jobs:
       cancel-in-progress: false
     steps:
       - uses: actions/checkout@v4
+      - name: Refresh official TDX snapshot
+        env:
+          TDX_CLIENT_ID: ${{ secrets.TDX_CLIENT_ID }}
+          TDX_CLIENT_SECRET: ${{ secrets.TDX_CLIENT_SECRET }}
+          TDX_OUTPUT: data/tainan-transit.json
+        run: python3 scripts/fetch-transit.py
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:

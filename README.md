@@ -68,7 +68,7 @@
 
 本專案參考大台南公車的幹線、支線及小黃公車服務，結合 GIS 地理資訊，探索各行政區的交通服務分布。透過圖論與廣度優先搜尋演算法，分析不同站點之間的搭乘與轉乘需求。
 
-目前已建立[公車服務查詢及站序分析功能](https://violet720.github.io/xibei-stories-/transit.html)，完整交通資料仍待取得。未來將加入台鐵、候車時間及交通資源配置分析。
+目前已建立[公車服務查詢及站序分析功能](https://violet720.github.io/xibei-stories-/transit.html)，已設定 GitHub Actions 透過 TDX 憑證自動擷取站序與站牌座標，網站直接載入發布的資料快照；首次擷取及部署尚待驗證。未來將加入台鐵、候車時間及交通資源配置分析。
 
 ### 農漁業供應鏈｜Supply Chain Management
 
