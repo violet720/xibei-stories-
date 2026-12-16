@@ -701,16 +701,16 @@ var miniatureRailway=createMiniRailway(),followTrain=false;
 var trainClockStart=performance.now();
 var livingLight=S.children.find(function(o){return o.isHemisphereLight});
 var livingMode='day';
-var livingPanel=document.createElement('div');livingPanel.id='living-tools';livingPanel.setAttribute('role','group');livingPanel.setAttribute('aria-label','小島光影');
+var livingPanel=document.createElement('div');livingPanel.id='living-tools';livingPanel.setAttribute('role','group');livingPanel.setAttribute('aria-label','小島光影與列車導覽');
 livingPanel.style.cssText='position:fixed;right:12px;top:40%;z-index:8;display:flex;flex-direction:column;gap:6px';
 ['day','sunset','night'].forEach(function(mode,i){
  var b=document.createElement('button');b.type='button';b.textContent=['☀','🌇','☾'][i];b.title=['白天','夕陽','夜晚'][i];b.setAttribute('aria-label',b.title);b.setAttribute('aria-pressed',String(mode===livingMode));
  b.style.cssText='width:42px;height:42px;border:1px solid #d8c9af;border-radius:50%;background:#fff5e3;color:#473d38;font-size:20px;cursor:pointer;box-shadow:0 2px 8px #0002';
- b.onclick=function(){livingMode=mode;applyLivingLight();Array.from(livingPanel.children).forEach(function(x){x.setAttribute('aria-pressed',String(x===b))})};livingPanel.appendChild(b);
+ b.onclick=function(){livingMode=mode;applyLivingLight();Array.from(livingPanel.children).forEach(function(x){if(x!==trainFollow)x.setAttribute('aria-pressed',String(x===b))})};livingPanel.appendChild(b);
 });
 var trainFollow=document.createElement('button');trainFollow.type='button';trainFollow.textContent='🚂';trainFollow.title='跟隨五分車';trainFollow.setAttribute('aria-label','跟隨五分車');trainFollow.setAttribute('aria-pressed','false');trainFollow.style.cssText='width:42px;height:42px;border:1px solid #d8c9af;border-radius:50%;background:#fff5e3;color:#473d38;font-size:20px;cursor:pointer;box-shadow:0 2px 8px #0002';
 function stopTrainFollow(){followTrain=false;trainFollow.setAttribute('aria-pressed','false')}
-trainFollow.onclick=function(){if(followTrain){stopTrainFollow();home();return}home();followTrain=true;trainFollow.setAttribute('aria-pressed','true');goal.r=8.5;goal.ph=.88};
+trainFollow.onclick=function(){if(followTrain){stopTrainFollow();home();return}home();followTrain=true;trainFollow.setAttribute('aria-pressed','true');goal.r=8.5;goal.ph=.88;document.getElementById('intro').hidden=true};
 livingPanel.appendChild(trainFollow);document.body.appendChild(livingPanel);
 function applyLivingLight(){
  var settings={day:[P.sky,'#FFF5E5',.87,.85],sunset:['#F3AA83','#FFD0A0',.95,.62],night:['#25374D','#B9C9FF',.30,.39]}[livingMode];
