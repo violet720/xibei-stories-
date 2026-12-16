@@ -204,3 +204,15 @@ test('GIS map provides Sunset Xibei palette and metric selector', () => {
   assert.match(script, /#B84A62/);
   assert.match(script, /fillOpacity: 0\.86/);
 });
+
+
+test('Taiwan time modes respect fixed boundaries and manual override', () => {
+  const match = html.match(/function taiwanLightMode\(hour\)\{[^}]+\}/);
+  assert.ok(match);
+  const mode = runInNewContext(match[0] + ';taiwanLightMode');
+  for (const [hour,expected] of [[0,'night'],[5,'night'],[6,'day'],[15,'day'],[16,'sunset'],[17,'sunset'],[18,'night'],[23,'night']]) assert.equal(mode(hour),expected);
+  assert.match(html,/timeZone:'Asia\/Taipei'/);
+  assert.match(html,/autoLivingMode=false;livingMode=mode/);
+  assert.match(html,/autoLivingMode=true;updateTaiwanClock\(\)/);
+  assert.match(html,/buildingWindowMaterial.emissiveIntensity/);
+});
