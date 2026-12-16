@@ -11,4 +11,14 @@ url='https://tdx.transportdata.tw/api/basic/v2/Bus/StopOfRoute/City/Tainan?$form
 with urllib.request.urlopen(urllib.request.Request(url,headers={'Authorization':'Bearer '+token}),timeout=60) as r:
     routes=json.load(r)
 if not isinstance(routes,list) or not routes or not all(isinstance(x.get('Stops'),list) and x.get('RouteUID') for x in routes): raise SystemExit('Unexpected data format')
-pathlib.Path('tainan-transit.json').write_text(json.dumps({'source':url,'fetchedAt':datetime.datetime.now(datetime.timezone.utc).isoformat(),'routes':routes},ensure_ascii=False),encoding='utf-8')
+# Join official stop coordinates when sequence records omit them.
+stop_url='https://tdx.transportdata.tw/api/basic/v2/Bus/Stop/City/Tainan?$format=JSON'
+with urllib.request.urlopen(urllib.request.Request(stop_url,headers={'Authorization':'Bearer '+token}),timeout=60) as r:
+    stops=json.load(r)
+if not isinstance(stops,list): raise SystemExit('Unexpected stop data format')
+positions={s.get('StopUID'):s.get('StopPosition') for s in stops if s.get('StopUID') and s.get('StopPosition')}
+for route in routes:
+    for stop in route['Stops']:
+        if not stop.get('StopPosition') and stop.get('StopUID') in positions:
+            stop['StopPosition']=positions[stop['StopUID']]
+pathlib.Path('tainan-transit.json').write_text(json.dumps({'source':url,'coordinateSource':stop_url,'fetchedAt':datetime.datetime.now(datetime.timezone.utc).isoformat(),'routes':routes},ensure_ascii=False),encoding='utf-8')
