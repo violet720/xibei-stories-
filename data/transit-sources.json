@@ -16,6 +16,14 @@
     {
       "name": "交通部 TDX API（含鐵路）",
       "url": "https://tdx.transportdata.tw/api-service/swagger"
+    },
+    {
+      "name": "大台南公車官方查詢",
+      "url": "https://2384.tainan.gov.tw/"
+    },
+    {
+      "name": "官方站序 JSON 資源頁",
+      "url": "https://data.tainan.gov.tw/Resource/5211bd3d-4a45-4b1d-bcb0-60ca7fecb797"
     }
   ]
 }

@@ -63,6 +63,8 @@
 
 ### 公共運輸運籌｜Transit Accessibility
 
+新增大台南公車官方幹線服務走廊及部分小黃公車服務區域（4 條幹線、21 條小黃公車路線），可依16區篩選，不需匯入資料。來源、查核日期及限制見 `data/transit-corridors.json`。此資料僅作服務區域概覽，不當作實際站序、班次或交通可及性指標。完整站序仍須取得 TDX 資料。
+
 [溪北公共運輸分析](transit.html) 為主要交通研究方向。匯入 TDX 大台南公車站序，以既有 16 區 GIS 進行點落區統計，計算站牌 UID 與路線 UID 數量，並透過廣度優先搜尋求最少搭乘次數（同站牌 UID 轉乘）。官方資料來源已登錄；尚未取得 API 快照，不提供假造統計。`scripts/fetch-transit.py` 可在本機以環境變數 TDX_CLIENT_ID、TDX_CLIENT_SECRET 下載，再匯入網頁；不將憑證提交 GitHub。台鐵、班次、步行、人口加權與設施選址尚待實作。站牌數不等於可及性或公平性。
 
 ### 農漁業供應鏈｜Supply Chain Management
