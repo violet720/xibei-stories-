@@ -222,3 +222,6 @@ test('four additional districts have corresponding GIS features and scene models
 
 
 test('route optimizer respects budget, returns to start and maximizes visits',async()=>{const {solveRoute}=await import('../src/route-optimizer.js');const input={nodes:['a','b','c'],start:0,travel:[[0,10,30],[10,0,20],[30,20,0]],visit:[15,15,15]};assert.deepEqual(solveRoute({...input,budget:50}),{cost:50,path:[0,1]});const full=solveRoute({...input,budget:105});assert.equal(full.path.length,3);assert.equal(full.cost,105);assert.deepEqual(solveRoute({...input,budget:10}),{cost:0,path:[]})});
+
+
+test('Qigu uses continuous estuary terrain and manual illustrative tide controls',()=>{assert.match(html,/function wetlandElevation\(/);assert.match(html,/new THREE\.BufferGeometry\(\)/);assert.match(html,/wetlandTide\.target=mode==='high'\?1:0/);assert.match(html,/tide\.water\.position\.y=-\.025\+\.19\*tide\.level/);assert.match(html,/tide\.level=RM\?tide\.target/)});

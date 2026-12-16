@@ -852,23 +852,56 @@ function spoonbill(g,x,z,phase){
  [-1,1].forEach(function(s){oval(neck,.012,'#161A1C',s*.048,.283,.13,1,1,1)});
  wetlandBirds.push({bird:bird,neck:neck,x:x,z:z,phase:phase})
 }
-function qiguWetland(g){
- // Intertidal mudflats, irregular shallow-water edges, pools and reed beds.
- landscapePatch(g,[[-1.95,-1.15],[-.9,-1.42],[.3,-1.31],[1.3,-1.15],[1.85,-.5],[1.7,.4],[1.25,1.1],[.2,1.32],[-.9,1.15],[-1.95,.62]],.035,'#B3A17B');
- landscapePatch(g,[[-1.83,-.85],[-1,-1.2],[-.2,-1.05],[.55,-1.17],[1.32,-.78],[1.58,-.17],[1.25,.47],[.55,.65],[.14,.40],[-.45,.72],[-1.15,.83],[-1.7,.36]],.052,'#91C2B7');
- landscapePatch(g,[[-1.55,-.59],[-.9,-.95],[-.28,-.76],[.42,-.91],[1.12,-.48],[1.19,.08],[.68,.30],[.13,.15],[-.42,.44],[-1.1,.53],[-1.46,.12]],.056,'#669EA5');
- landscapePatch(g,[[-.75,.88],[-.28,.7],[.28,.81],[.65,1.02],[.09,1.17],[-.55,1.06]],.056,'#7FAFAF');
- for(var i=0;i<19;i++){var x=-1.63+i*.17,z=.02+Math.sin(i*2.1)*.37;bx(g,.09+(i%3)*.04,.004,.009,'#BEDCD3',x,.063,z)}
- [[-1.03,-.30],[-.45,.12],[.13,-.42],[.68,-.08],[1.02,.22],[-.83,.52]].forEach(function(p,i){spoonbill(g,p[0],p[1],i*1.7)});
- [[-1.67,-.8],[-1.7,.58],[-1.24,1.0],[1.42,-.61],[1.41,.58],[.82,1.03]].forEach(function(p,i){for(var j=0;j<6;j++){var a=j*1.1,xx=p[0]+Math.cos(a)*.09,zz=p[1]+Math.sin(a)*.09;landscapeBeam(g,[xx,.04,zz],[xx+.045*Math.cos(a),.19+(j%3)*.035,zz+.04*Math.sin(a)],.018,i%2?'#819653':'#607D4E')}});
- // Salt mounds and oyster racks stay on the margins rather than inside bird habitat.
- cn(g,.49,.53,P.salt,-1.18,0,1.57,7);cn(g,.32,.36,P.salt,-.59,0,1.65,7);
- for(var i=0;i<5;i++){cy(g,.025,.025,.28,P.wood,.46+i*.19,0,1.24,5);cy(g,.025,.025,.28,P.wood,.46+i*.19,0,1.57,5)}
- bx(g,.88,.025,.045,P.wood,.84,.25,1.24);bx(g,.88,.025,.045,P.wood,.84,.25,1.57);
- var hide=new THREE.Group();hide.position.set(1.58,0,-1.22);g.add(hide);bx(hide,.52,.30,.38,'#A58E6B',0,.03,0);bx(hide,.41,.085,.014,'#394C46',0,.17,.197);pr(hide,.65,.16,.47,'#687A65',0,.33,0);signpost(g,1.52,-.85);
+// Tidal estuary diorama: broad low mudflats with branching tidal creeks.
+// All elevations and tide levels are illustrative, not geographic observations.
+var wetlandTide={level:0,target:0,mode:'low',water:null,terrain:null,birds:[],button:null};
+function wetlandElevation(x,z){
+ var main=.46*Math.sin(x*.92)-.29*x+.15*Math.sin(x*2.1);
+ var tributary=main+.37+.62*(x+1.05);
+ var d=Math.min(Math.abs(z-main),Math.abs(z-tributary)*1.25);
+ var coastal=Math.max(0,Math.min(1,(x+3.8)/6.0));
+ var bank=.055+.12*coastal+.035*Math.sin(x*2.7+z*2.2)+.018*Math.cos(x*5.1-z*3.5);
+ var channel=.17*Math.exp(-d*d/.12)+.045*Math.exp(-d*d/.8);
+ return bank-channel;
 }
-function animateWetland(t){wetlandBirds.forEach(function(b){b.bird.position.x=b.x+Math.sin(t*.32+b.phase)*.10;b.bird.rotation.y=Math.sin(t*.5+b.phase)*.4;b.neck.rotation.x=.75+Math.sin(t*.9+b.phase)*.65;b.neck.rotation.y=Math.sin(t*2.1+b.phase)*.37})}
-
+function qiguWetland(g){
+ var terrain=new THREE.Group();terrain.position.set(-.85,.18,.55);terrain.rotation.y=-.32;g.add(terrain);wetlandTide.terrain=terrain;
+ // Open seaward edge, irregular outline; broad mesh instead of nested pond polygons.
+ var rows=45,cols=66,verts=[],colors=[],indices=[],uv=[];
+ var mud=new THREE.Color('#9E9180'),sand=new THREE.Color('#C3B39A'),silt=new THREE.Color('#777D74'),wet=new THREE.Color('#636F70');
+ function sample(u,v){var x=-3.45+u*5.25;var half=1.28+.33*Math.sin(u*Math.PI)+.16*Math.sin(u*10.2)+.075*Math.cos(u*21);return [x,(v*2-1)*half+.16*Math.sin(u*9.1)]}
+ for(var j=0;j<=rows;j++)for(var i=0;i<=cols;i++){
+  var p=sample(i/cols,j/rows),x=p[0],z=p[1],y=wetlandElevation(x,z);verts.push(x,y,z);uv.push(i/cols,j/rows);
+  var tone=y<-.045?wet.clone():y<.045?silt.clone().lerp(mud,(y+.045)/.09):mud.clone().lerp(sand,Math.min(1,(y-.045)/.18));
+  tone.multiplyScalar(.94+.055*Math.sin(x*19.4+z*14.1)+.028*Math.sin(z*37-x*13));colors.push(tone.r,tone.g,tone.b);
+ }
+ for(var j=0;j<rows;j++)for(var i=0;i<cols;i++){var k=j*(cols+1)+i,l=k+cols+1;indices.push(k,l,k+1,k+1,l,l+1)}
+ var geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(verts,3));geo.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));geo.setIndex(indices);geo.computeVertexNormals();
+ var ground=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({vertexColors:true,roughness:1,side:THREE.DoubleSide}));ground.name='七股潮間帶泥灘';ground.receiveShadow=true;terrain.add(ground);
+ // A matching irregular water mesh clips below the elevated mudflats, exposing the creeks at ebb tide.
+ var waterGeo=geo.clone(),wp=waterGeo.attributes.position;for(var i=0;i<wp.count;i++)wp.setY(i,0);wp.needsUpdate=true;waterGeo.deleteAttribute('color');waterGeo.computeVertexNormals();
+ var waterMesh=new THREE.Mesh(waterGeo,new THREE.MeshStandardMaterial({color:'#76979A',roughness:.32,metalness:.12,transparent:false,side:THREE.DoubleSide}));waterMesh.name='七股潮汐水面';waterMesh.position.y=-.025;terrain.add(waterMesh);wetlandTide.water=waterMesh;
+ // Broad coastal water apron meets the open end of the estuary.
+ landscapePatch(terrain,[[-4.15,-1.65],[-3.1,-1.47],[-3.15,1.38],[-4.15,1.68],[-4.42,.45],[-4.4,-.6]],-.035,'#76979A');
+ // Sparse reeds only on high banks; most intertidal ground remains open.
+ [[.8,-1.12],[1.38,.88],[.45,1.2],[-.15,-1.24],[1.55,-.65]].forEach(function(p,k){for(var j=0;j<8;j++){var a=j*2.4,x=p[0]+Math.cos(a)*.11,z=p[1]+Math.sin(a)*.09,y=wetlandElevation(x,z);landscapeBeam(terrain,[x,y,z],[x+.035*Math.cos(a),y+.13+(j%3)*.035,z+.04*Math.sin(a)],.014,k%2?'#858B63':'#687C58')}});
+ // Two small flocks at shallow creek margins; bird size reduced relative to habitat.
+ [[-2.65,.62],[-2.29,.53],[-1.98,.40],[-1.72,.61],[-1.38,.25],[-.92,.03],[-.55,-.19],[-.14,-.34],[.28,-.48],[.56,-.63]].forEach(function(p,i){
+  spoonbill(terrain,p[0],p[1],i*1.7);var bird=wetlandBirds[wetlandBirds.length-1];bird.bird.scale.setScalar(.65);wetlandTide.birds.push(bird);
+ });
+ // Fishing and salt-industry motifs are outside the primary bird habitat.
+ cn(g,.42,.46,P.salt,1.15,0,-1.55,7);cn(g,.28,.30,P.salt,1.68,0,-1.60,7);
+ for(var j=0;j<5;j++){cy(g,.019,.019,.24,P.wood,-.5+j*.19,0,2.0,5);cy(g,.019,.019,.24,P.wood,-.5+j*.19,0,2.28,5)}bx(g,.86,.018,.035,P.wood,-.12,.22,2.0);bx(g,.86,.018,.035,P.wood,-.12,.22,2.28);
+ var hide=new THREE.Group();hide.position.set(1.15,0,.78);g.add(hide);bx(hide,.43,.24,.33,'#A58E6B',0,.02,0);bx(hide,.34,.06,.014,'#394C46',0,.15,.17);pr(hide,.53,.12,.41,'#687A65',0,.26,0);
+ var tideButton=document.createElement('button');tideButton.type='button';tideButton.id='wetland-tide';tideButton.title='切換示意潮位；非即時潮汐';tideButton.style.cssText='width:42px;height:42px;border:1px solid #d8c9af;border-radius:50%;background:#fff5e3;color:#473d38;font:12px/1.1 sans-serif;cursor:pointer;display:none';tideButton.onclick=function(){setWetlandTide(wetlandTide.mode==='low'?'high':'low')};livingPanel.appendChild(tideButton);wetlandTide.button=tideButton;setWetlandTide('low');
+}
+function setWetlandTide(mode){wetlandTide.mode=mode;wetlandTide.target=mode==='high'?1:0;if(wetlandTide.button){wetlandTide.button.textContent=mode==='high'?'漲潮':'退潮';wetlandTide.button.setAttribute('aria-label','目前示意'+wetlandTide.button.textContent+'，切換潮位');wetlandTide.button.setAttribute('aria-pressed',String(mode==='high'))}}
+function animateWetland(t){
+ var tide=wetlandTide;var delta=tide.target-tide.level;tide.level=RM?tide.target:Math.abs(delta)<.001?tide.target:tide.level+delta*.025;
+ if(tide.water)tide.water.position.y=-.025+.19*tide.level;
+ if(tide.button)tide.button.style.display=viewMode==='3d'&&cur&&cur.id==='qg'?'block':'none';
+ wetlandBirds.forEach(function(b){var shift=tide.level*.63,x=b.x+shift+(RM?0:Math.sin(t*.32+b.phase)*.07),z=b.z+(RM?0:Math.sin(t*.23+b.phase)*.06);b.bird.position.set(x,Math.max(wetlandElevation(x,z),-.025+.19*tide.level-.045)+.01,z);b.bird.rotation.y=.35+(RM?0:Math.sin(t*.5+b.phase)*.4);b.neck.rotation.x=RM?.55:.72+Math.sin(t*.9+b.phase)*.65;b.neck.rotation.y=RM?0:Math.sin(t*2.1+b.phase)*.37});
+}
 var hit=[],tags=[],cur=null,items=[];
 DATA.forEach(function(d){var g=new THREE.Group();g.position.set(d.x,TOP,d.z);d.b(g);decorateDistrict(g,d);g.traverse(function(o){if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});S.add(g);
  var h=new THREE.Mesh(new THREE.SphereGeometry(2,6,6),new THREE.MeshBasicMaterial({visible:false}));h.position.set(d.x,TOP+.6,d.z);h.userData.d=d;S.add(h);hit.push(h);
@@ -933,7 +966,7 @@ function renderFlatView(){
  items.forEach(function(a){var d=DISTRICTS.find(function(x){return x.id===a.districtId});var card=document.createElement('article');card.className='flat-card';
  card.innerHTML='<small>'+escapeHTML(d?d.name:'')+'區 · '+escapeHTML(a.category)+' · '+escapeHTML(a.verificationStatus)+'</small><h3>'+escapeHTML(a.name)+'</h3><p>'+escapeHTML(a.summary)+'</p>';
  var open=document.createElement('button');open.type='button';open.textContent='閱讀景點資訊';open.onclick=function(){showAttraction(a.id,false)};card.appendChild(open);
- if(a.districtId==='qg'){html+='<section class="story"><h3>七股｜讓候鳥安心度冬</h3><p>濕地提供水鳥覓食與休息空間，也支持生物多樣性。請在合法開放區域賞鳥，保持距離，不餵食、不追逐、不以無人機驚擾鳥群。模型及鳥群數量純屬示意，並非即時觀測資料。</p><p><a href="./wetland.html">閱讀濕地生態與友善賞鳥 ↗</a></p></section>'}
+ if(a.districtId==='qg'){html+='<section class="story"><h3>七股｜讓候鳥安心度冬</h3><p>濕地提供水鳥覓食與休息空間，也支持生物多樣性。請在合法開放區域賞鳥，保持距離，不餵食、不追逐、不以無人機驚擾鳥群。點選右側退潮／漲潮按鈕，觀察泥灘露出與淹沒。潮位、模型及鳥群數量純屬示意，並非即時觀測資料。</p><p><a href="./wetland.html">閱讀濕地生態與友善賞鳥 ↗</a></p></section>'}
  if(a.districtId==='ds'){var dongshanLink=document.createElement('a');dongshanLink.href='stories/dongshan-duckhead-coffee-174-rider.html?edition=20261211i';dongshanLink.textContent='🏍️ 東山｜鴨頭・咖啡・174騎士驛站';dongshanLink.style.cssText='display:inline-block;margin:7px 4px 7px 0;padding:6px 11px;border-radius:10px;background:#e8eedb;color:#4a6238;font-size:13px;font-weight:700;text-decoration:none';card.appendChild(dongshanLink)}
  if(a.districtId==='bh'){var baiheLink=document.createElement('a');baiheLink.href='stories/baihe-hot-spring-lotus-fuan.html?edition=20261211h';baiheLink.textContent='♨️ 白河｜水火同源・蓮花・福安宮';baiheLink.style.cssText='display:inline-block;margin:7px 4px 7px 0;padding:6px 11px;border-radius:10px;background:#e8f0dc;color:#45633b;font-size:13px;font-weight:700;text-decoration:none';card.appendChild(baiheLink)}
  if(a.districtId==='ly'){var liuyingLink=document.createElement('a');liuyingLink.href='stories/liuying-dairy-windmill-green-tunnel.html?edition=20261211g';liuyingLink.textContent='🐄 柳營｜酪農・德元埤・綠色隧道';liuyingLink.style.cssText='display:inline-block;margin:7px 4px 7px 0;padding:6px 11px;border-radius:10px;background:#e8f1dc;color:#3a603e;font-size:13px;font-weight:700;text-decoration:none';card.appendChild(liuyingLink)}
@@ -1002,8 +1035,8 @@ function districtOverview(id){
  }});
  detail.scrollTop=0
 }
-function go(d){stopTrainFollow();cur=d;DATA.forEach(function(e){e.tag.classList.toggle('on',e===d)});goal.tx=d.x;goal.ty=TOP+.3;goal.tz=d.z+(d.id==='md'?.65:0);goal.r=d.id==='md'?6.6:9;goal.ph=1.0;document.getElementById('intro').hidden=true;districtOverview(d.id)}
-function showAttraction(id,focus){var a=ATTRACTIONS.find(function(a){return a.id===id});if(!a)return;var d=DISTRICTS.find(function(d){return d.id===a.districtId});var scene=DATA.find(function(x){return x.id===a.districtId});if(focus!==false&&scene){stopTrainFollow();cur=scene;DATA.forEach(function(e){e.tag.classList.toggle('on',e===scene)});goal.tx=scene.x;goal.ty=TOP+.3;goal.tz=scene.z;goal.r=9;goal.ph=1.0}document.getElementById('intro').hidden=true;
+function go(d){stopTrainFollow();cur=d;DATA.forEach(function(e){e.tag.classList.toggle('on',e===d)});goal.tx=d.x-(d.id==='qg'?1.5:0);goal.ty=TOP+.3;goal.tz=d.z+(d.id==='md'?.65:d.id==='qg'?.55:0);goal.r=d.id==='md'?6.6:d.id==='qg'?10.5:9;goal.ph=1.0;document.getElementById('intro').hidden=true;districtOverview(d.id)}
+function showAttraction(id,focus){var a=ATTRACTIONS.find(function(a){return a.id===id});if(!a)return;var d=DISTRICTS.find(function(d){return d.id===a.districtId});var scene=DATA.find(function(x){return x.id===a.districtId});if(focus!==false&&scene){stopTrainFollow();cur=scene;DATA.forEach(function(e){e.tag.classList.toggle('on',e===scene)});goal.tx=scene.x-(scene.id==='qg'?1.5:0);goal.ty=TOP+.3;goal.tz=scene.z+(scene.id==='qg'?.55:0);goal.r=scene.id==='qg'?10.5:9;goal.ph=1.0}document.getElementById('intro').hidden=true;
  var html='<div class="rowhead"><span class="eyebrow">'+escapeHTML(d.name)+'區 · 溪北地方文化</span><button class="btn" id="back">回到全島</button></div><p><button type="button" class="district-return" id="district-return">← '+escapeHTML(d.name)+'其他探索項目</button></p><h2>'+escapeHTML(a.name)+'</h2><span class="pill">'+escapeHTML(a.category)+'</span><span class="pill">'+escapeHTML(a.verificationStatus)+'</span><p>'+escapeHTML(a.summary)+'</p>';
  if(a.districtId==='ds'){html+='<section class="story"><h3>東山｜鴨頭的香氣、咖啡公路與174山景</h3><p>從中興路東山鴨頭的地方味道、175咖啡公路的山區農業，到策展者推薦的174翼騎士驛站玻璃天空步道，認識東山的街仔與山城生活。</p><p><a href="stories/dongshan-duckhead-coffee-174-rider.html?edition=20261211i">閱讀東山完整地方故事 ↗</a></p></section>'}
  if(a.districtId==='bh'){html+='<section class="story"><h3>白河｜水火同源、蓮香與關子嶺夜色</h3><p>從水火同源的地質奇景、關子嶺泥漿溫泉、白河蓮花產業，到崁頂福安宮祈福與遠望嘉南平原的夜景，認識白河山區與農村生活。</p><p><a href="stories/baihe-hot-spring-lotus-fuan.html?edition=20261211h">閱讀白河完整地方故事 ↗</a></p></section>'}
@@ -1096,7 +1129,7 @@ addEventListener('resize',size);size();
 var v=new THREE.Vector3();
 function loop(){requestAnimationFrame(loop);miniatureRailway.update(RM?0:(performance.now()-trainClockStart)/1000,livingMode);if(followTrain){var engine=miniatureRailway.cars[0];goal.tx=engine.position.x;goal.ty=TOP+.3;goal.tz=engine.position.z;}for(var k in st)st[k]+=(goal[k]-st[k])*.08;
  cam.position.set(st.tx+st.r*Math.sin(st.ph)*Math.sin(st.th),st.ty+st.r*Math.cos(st.ph),st.tz+st.r*Math.sin(st.ph)*Math.cos(st.th));cam.lookAt(st.tx,st.ty,st.tz);
- if(!RM)animateWetland(performance.now()/1000);walk(performance.now()/1000);if(!RM){var ct=performance.now()/1000;islandCritters.forEach(function(c){c.p.position.y=TOP+Math.max(0,Math.sin(ct*2.3+c.phase))*.038;c.p.rotation.y=Math.sin(ct*.64+c.phase)*.19;c.p.rotation.z=c.action==='wave'?Math.sin(ct*1.3+c.phase)*.045:Math.sin(ct*.65+c.phase)*.016})}R.render(S,cam);
+ animateWetland(performance.now()/1000);walk(performance.now()/1000);if(!RM){var ct=performance.now()/1000;islandCritters.forEach(function(c){c.p.position.y=TOP+Math.max(0,Math.sin(ct*2.3+c.phase))*.038;c.p.rotation.y=Math.sin(ct*.64+c.phase)*.19;c.p.rotation.z=c.action==='wave'?Math.sin(ct*1.3+c.phase)*.045:Math.sin(ct*.65+c.phase)*.016})}R.render(S,cam);
  DATA.forEach(function(d){v.set(d.x,TOP+(d.id=='xy'?3:1.7),d.z).project(cam);var vis=v.z<1&&(!cur||cur===d||st.r>14);d.tag.style.display=vis?'block':'none';d.tag.style.transform='translate('+((v.x*.5+.5)*innerWidth)+'px,'+((-v.y*.5+.5)*innerHeight)+'px) translate(-50%,-100%)'});
  madouShopTags.forEach(function(shop){
   // Keep shop names on the island overview; previously cur===null hid all three.
