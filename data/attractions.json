@@ -942,5 +942,149 @@
         "url": "https://travel.udn.com/travel/story/7208/9339517"
       }
     ]
+  },
+  {
+    "id": "xigang-001",
+    "districtId": "xg",
+    "name": "西港慶安宮",
+    "category": "宗教文化",
+    "summary": "探索西港刈香與廟埕文化",
+    "address": null,
+    "geoCoordinates": {
+      "lat": null,
+      "lng": null
+    },
+    "verificationStatus": "策展候選・詳細來源與開放資訊待核",
+    "visitStatus": "未記錄",
+    "sources": [],
+    "stories": []
+  },
+  {
+    "id": "xigang-002",
+    "districtId": "xg",
+    "name": "西港大橋",
+    "category": "河岸交通",
+    "summary": "曾文溪與地方交通",
+    "address": null,
+    "geoCoordinates": {
+      "lat": null,
+      "lng": null
+    },
+    "verificationStatus": "策展候選・詳細來源與開放資訊待核",
+    "visitStatus": "未記錄",
+    "sources": [],
+    "stories": []
+  },
+  {
+    "id": "liujia-001",
+    "districtId": "lj",
+    "name": "赤山龍湖巖",
+    "category": "宗教文化",
+    "summary": "地方信仰與山麓地景",
+    "address": null,
+    "geoCoordinates": {
+      "lat": null,
+      "lng": null
+    },
+    "verificationStatus": "策展候選・詳細來源與開放資訊待核",
+    "visitStatus": "未記錄",
+    "sources": [],
+    "stories": []
+  },
+  {
+    "id": "liujia-002",
+    "districtId": "lj",
+    "name": "林鳳營火車站",
+    "category": "鐵道文化",
+    "summary": "車站與聚落記憶",
+    "address": null,
+    "geoCoordinates": {
+      "lat": null,
+      "lng": null
+    },
+    "verificationStatus": "策展候選・詳細來源與開放資訊待核",
+    "visitStatus": "未記錄",
+    "sources": [],
+    "stories": []
+  },
+  {
+    "id": "jiali-001",
+    "districtId": "jl",
+    "name": "蕭壠文化園區",
+    "category": "產業文化",
+    "summary": "糖業空間與文化再利用",
+    "address": null,
+    "geoCoordinates": {
+      "lat": null,
+      "lng": null
+    },
+    "verificationStatus": "策展候選・詳細來源與開放資訊待核",
+    "visitStatus": "未記錄",
+    "sources": [],
+    "stories": []
+  },
+  {
+    "id": "jiali-002",
+    "districtId": "jl",
+    "name": "金唐殿",
+    "category": "宗教文化",
+    "summary": "廟宇與地方信仰",
+    "address": null,
+    "geoCoordinates": {
+      "lat": null,
+      "lng": null
+    },
+    "verificationStatus": "策展候選・詳細來源與開放資訊待核",
+    "visitStatus": "未記錄",
+    "sources": [],
+    "stories": []
+  },
+  {
+    "id": "qigu-001",
+    "districtId": "qg",
+    "name": "黑面琵鷺與濕地",
+    "category": "生態保育",
+    "summary": "候鳥與淺水覓食環境；保持距離、不餵食、不追逐、不進入管制區",
+    "address": null,
+    "geoCoordinates": {
+      "lat": null,
+      "lng": null
+    },
+    "verificationStatus": "策展候選・詳細來源與開放資訊待核",
+    "visitStatus": "未記錄",
+    "sources": [],
+    "stories": []
+  },
+  {
+    "id": "qigu-002",
+    "districtId": "qg",
+    "name": "七股潟湖",
+    "category": "濕地生態",
+    "summary": "潟湖、潮間帶與漁業共存",
+    "address": null,
+    "geoCoordinates": {
+      "lat": null,
+      "lng": null
+    },
+    "verificationStatus": "策展候選・詳細來源與開放資訊待核",
+    "visitStatus": "未記錄",
+    "sources": [],
+    "stories": []
+  },
+  {
+    "id": "qigu-003",
+    "districtId": "qg",
+    "name": "七股鹽山",
+    "category": "地方產業",
+    "summary": "鹽業景觀與產業記憶",
+    "address": null,
+    "geoCoordinates": {
+      "lat": null,
+      "lng": null
+    },
+    "verificationStatus": "策展候選・詳細來源與開放資訊待核",
+    "visitStatus": "未記錄",
+    "sources": [],
+    "stories": []
   }
 ]
