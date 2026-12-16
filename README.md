@@ -4,7 +4,7 @@
 >
 > **台南，不只有舊城。**　**熱鬧是一時的，生活是一輩子的。**
 
-[開啟互動網站](https://violet720.github.io/xibei-stories-/) · [Vue 3 資料探索](https://violet720.github.io/xibei-stories-/vue-explore.html) · [GIS 地圖](https://violet720.github.io/xibei-stories-/gis-map.html)
+[溪北生活小島](https://violet720.github.io/xibei-stories-/) · [Vue 3 資料探索](https://violet720.github.io/xibei-stories-/vue-explore.html) · [GIS 地圖](https://violet720.github.io/xibei-stories-/gis-map.html)
 
 **網站前端與部署**
 
