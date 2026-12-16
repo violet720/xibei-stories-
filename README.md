@@ -61,6 +61,10 @@
 
 ## 技術設計｜Engineering Highlights
 
+### 公共運輸運籌｜Transit Accessibility
+
+[溪北公共運輸分析](transit.html) 為主要交通研究方向。匯入 TDX 大台南公車站序，以既有 16 區 GIS 進行點落區統計，計算站牌 UID 與路線 UID 數量，並透過廣度優先搜尋求最少搭乘次數（同站牌 UID 轉乘）。官方資料來源已登錄；尚未取得 API 快照，不提供假造統計。`scripts/fetch-transit.py` 可在本機以環境變數 TDX_CLIENT_ID、TDX_CLIENT_SECRET 下載，再匯入網頁；不將憑證提交 GitHub。台鐵、班次、步行、人口加權與設施選址尚待實作。站牌數不等於可及性或公平性。
+
 ### 農漁業供應鏈｜Supply Chain Management
 
 [溪北農漁業供應鏈](supply-chain.html) 沿用文化目錄的麻豆文旦、後壁稻米、柳營酪農、學甲虱目魚、將軍漁獲、白河蓮子及七股牡蠣候選資料，保留原來源及未知欄位。新增單一產品的運輸問題教學模型：以最小成本流先最大化配送量，再最小化總成本，受供給與需求限制，呈現配送量、剩餘供給及未滿足需求。情境數字均為假設，不宣稱已取得真實供應鏈或物流成本；非 VRP 或冷鏈求解。詳見[模型文件](docs/supply-chain.md)。

@@ -1,0 +1,21 @@
+{
+  "status": "awaiting-import",
+  "sources": [
+    {
+      "name": "大台南公車路線資料",
+      "url": "https://data.tainan.gov.tw/DataSet/Detail/7da3f29e-a000-43c1-9a0f-d581a5d71bb9"
+    },
+    {
+      "name": "大台南公車站牌資料",
+      "url": "https://data.gov.tw/dataset/9531"
+    },
+    {
+      "name": "大台南公車路線站序",
+      "url": "https://data.tainan.gov.tw/DataSet/Detail/79432150-1ab0-4472-ba3b-466838087d32"
+    },
+    {
+      "name": "交通部 TDX API（含鐵路）",
+      "url": "https://tdx.transportdata.tw/api-service/swagger"
+    }
+  ]
+}
