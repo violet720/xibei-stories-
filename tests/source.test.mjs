@@ -225,3 +225,6 @@ test('route optimizer respects budget, returns to start and maximizes visits',as
 
 
 test('Qigu uses continuous estuary terrain and manual illustrative tide controls',()=>{assert.match(html,/function wetlandElevation\(/);assert.match(html,/new THREE\.BufferGeometry\(\)/);assert.match(html,/wetlandTide\.target=mode==='high'\?1:0/);assert.match(html,/tide\.water\.position\.y=-\.025\+\.19\*tide\.level/);assert.match(html,/tide\.level=RM\?tide\.target/)});
+
+
+test('Qigu lagoon has opaque mud substrate and birds select shallow water',()=>{assert.match(html,/濕地不透明底層/);assert.match(html,/七股潟湖與潮汐水面/);assert.match(html,/潟湖外側沙洲/);assert.match(html,/depth<\.012\|\|depth>\.105/);assert.match(html,/b\.bird\.visible=Number\.isFinite\(best\)/)});

@@ -862,10 +862,12 @@ function wetlandElevation(x,z){
  var coastal=Math.max(0,Math.min(1,(x+3.8)/6.0));
  var bank=.055+.12*coastal+.035*Math.sin(x*2.7+z*2.2)+.018*Math.cos(x*5.1-z*3.5);
  var channel=.17*Math.exp(-d*d/.12)+.045*Math.exp(-d*d/.8);
- return bank-channel;
+ // Broad permanent lagoon basin at the seaward end; sandbar separates it from the coastal apron.
+ var lagoon=Math.exp(-Math.pow((x+2.25)/1.12,4)-Math.pow((z+.12)/.91,4));
+ return bank-channel-.24*lagoon;
 }
 function qiguWetland(g){
- var terrain=new THREE.Group();terrain.position.set(-.85,.18,.55);terrain.rotation.y=-.32;g.add(terrain);wetlandTide.terrain=terrain;
+ var terrain=new THREE.Group();terrain.position.set(-.85,.38,.55);terrain.rotation.y=-.32;g.add(terrain);wetlandTide.terrain=terrain;
  // Open seaward edge, irregular outline; broad mesh instead of nested pond polygons.
  var rows=45,cols=66,verts=[],colors=[],indices=[],uv=[];
  var mud=new THREE.Color('#9E9180'),sand=new THREE.Color('#C3B39A'),silt=new THREE.Color('#777D74'),wet=new THREE.Color('#636F70');
@@ -878,15 +880,25 @@ function qiguWetland(g){
  for(var j=0;j<rows;j++)for(var i=0;i<cols;i++){var k=j*(cols+1)+i,l=k+cols+1;indices.push(k,l,k+1,k+1,l,l+1)}
  var geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(verts,3));geo.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));geo.setIndex(indices);geo.computeVertexNormals();
  var ground=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({vertexColors:true,roughness:1,side:THREE.DoubleSide}));ground.name='七股潮間帶泥灘';ground.receiveShadow=true;terrain.add(ground);
+ // Opaque foundation under the entire wetland, above the original green island slab.
+ var basePoints=[];for(var i=0;i<=cols;i++)basePoints.push(sample(i/cols,0));for(var i=cols;i>=0;i--)basePoints.push(sample(i/cols,1));
+ var mudBase=landscapePatch(terrain,basePoints,-.31,'#A69A86');mudBase.name='濕地不透明底層';
  // A matching irregular water mesh clips below the elevated mudflats, exposing the creeks at ebb tide.
  var waterGeo=geo.clone(),wp=waterGeo.attributes.position;for(var i=0;i<wp.count;i++)wp.setY(i,0);wp.needsUpdate=true;waterGeo.deleteAttribute('color');waterGeo.computeVertexNormals();
- var waterMesh=new THREE.Mesh(waterGeo,new THREE.MeshStandardMaterial({color:'#76979A',roughness:.32,metalness:.12,transparent:false,side:THREE.DoubleSide}));waterMesh.name='七股潮汐水面';waterMesh.position.y=-.025;terrain.add(waterMesh);wetlandTide.water=waterMesh;
+ var waterMesh=new THREE.Mesh(waterGeo,new THREE.MeshStandardMaterial({color:'#76979A',roughness:.32,metalness:.12,transparent:false,side:THREE.DoubleSide}));waterMesh.name='七股潟湖與潮汐水面';waterMesh.position.y=-.025;terrain.add(waterMesh);wetlandTide.water=waterMesh;
  // Broad coastal water apron meets the open end of the estuary.
- landscapePatch(terrain,[[-4.15,-1.65],[-3.1,-1.47],[-3.15,1.38],[-4.15,1.68],[-4.42,.45],[-4.4,-.6]],-.035,'#76979A');
+ landscapePatch(terrain,[[-4.15,-1.65],[-3.1,-1.47],[-3.15,1.38],[-4.15,1.68],[-4.42,.45],[-4.4,-.6]],-.035,'#679DAA');
+ // Offshore barrier sandbar and tidal inlet, distinct from the inner lagoon.
+ var bar=landscapePatch(terrain,[[-3.86,-1.47],[-3.62,-1.35],[-3.51,-.78],[-3.57,-.19],[-3.82,.05],[-4.02,-.33],[-4.04,-.98]],.015,'#D3C2A0');bar.name='潟湖外側沙洲（示意）';
+ landscapePatch(terrain,[[-3.89,.45],[-3.63,.37],[-3.51,.8],[-3.59,1.35],[-3.91,1.53],[-4.06,1.02]],.015,'#D3C2A0');
+ // Floating oyster racks within the lagoon, away from feeding birds.
+ var rack=new THREE.Group();rack.position.set(-2.63,-.02,-.65);terrain.add(rack);rack.name='潟湖蚵棚（示意）';
+ for(var i=0;i<5;i++){cy(rack,.012,.012,.10,P.wood,-.32+i*.16,0,-.11,5);cy(rack,.012,.012,.10,P.wood,-.32+i*.16,0,.11,5);bx(rack,.012,.012,.26,P.wood,-.32+i*.16,.075,0)}[-.11,.11].forEach(function(z){bx(rack,.72,.018,.024,P.wood,0,.085,z)});
+ wetlandTide.rack=rack;
  // Sparse reeds only on high banks; most intertidal ground remains open.
  [[.8,-1.12],[1.38,.88],[.45,1.2],[-.15,-1.24],[1.55,-.65]].forEach(function(p,k){for(var j=0;j<8;j++){var a=j*2.4,x=p[0]+Math.cos(a)*.11,z=p[1]+Math.sin(a)*.09,y=wetlandElevation(x,z);landscapeBeam(terrain,[x,y,z],[x+.035*Math.cos(a),y+.13+(j%3)*.035,z+.04*Math.sin(a)],.014,k%2?'#858B63':'#687C58')}});
  // Two small flocks at shallow creek margins; bird size reduced relative to habitat.
- [[-2.65,.62],[-2.29,.53],[-1.98,.40],[-1.72,.61],[-1.38,.25],[-.92,.03],[-.55,-.19],[-.14,-.34],[.28,-.48],[.56,-.63]].forEach(function(p,i){
+ [[-1.45,.68],[-1.18,.49],[-.91,.34],[-.64,.20],[-.36,.10],[-.12,-.13],[.14,-.29],[.40,-.43],[.66,-.58],[.91,-.72]].forEach(function(p,i){
   spoonbill(terrain,p[0],p[1],i*1.7);var bird=wetlandBirds[wetlandBirds.length-1];bird.bird.scale.setScalar(.65);wetlandTide.birds.push(bird);
  });
  // Fishing and salt-industry motifs are outside the primary bird habitat.
@@ -898,9 +910,9 @@ function qiguWetland(g){
 function setWetlandTide(mode){wetlandTide.mode=mode;wetlandTide.target=mode==='high'?1:0;if(wetlandTide.button){wetlandTide.button.textContent=mode==='high'?'漲潮':'退潮';wetlandTide.button.setAttribute('aria-label','目前示意'+wetlandTide.button.textContent+'，切換潮位');wetlandTide.button.setAttribute('aria-pressed',String(mode==='high'))}}
 function animateWetland(t){
  var tide=wetlandTide;var delta=tide.target-tide.level;tide.level=RM?tide.target:Math.abs(delta)<.001?tide.target:tide.level+delta*.025;
- if(tide.water)tide.water.position.y=-.025+.19*tide.level;
+ if(tide.water)tide.water.position.y=-.025+.19*tide.level;if(tide.rack)tide.rack.position.y=-.02+.19*tide.level;
  if(tide.button)tide.button.style.display=viewMode==='3d'&&cur&&cur.id==='qg'?'block':'none';
- wetlandBirds.forEach(function(b){var shift=tide.level*.63,x=b.x+shift+(RM?0:Math.sin(t*.32+b.phase)*.07),z=b.z+(RM?0:Math.sin(t*.23+b.phase)*.06);b.bird.position.set(x,Math.max(wetlandElevation(x,z),-.025+.19*tide.level-.045)+.01,z);b.bird.rotation.y=.35+(RM?0:Math.sin(t*.5+b.phase)*.4);b.neck.rotation.x=RM?.55:.72+Math.sin(t*.9+b.phase)*.65;b.neck.rotation.y=RM?0:Math.sin(t*2.1+b.phase)*.37});
+ wetlandBirds.forEach(function(b){var x=b.x+(RM?0:Math.sin(t*.32+b.phase)*.035),z=b.z,waterY=-.025+.19*tide.level,best=Infinity;for(var i=-24;i<=24;i++){var q=b.z+i*.025;if(Math.abs(q)>1.05)continue;var depth=waterY-wetlandElevation(x,q);if(depth<.012||depth>.105)continue;var score=Math.abs(depth-.045)+Math.abs(q-b.z)*.045;if(score<best){best=score;z=q}}b.bird.visible=Number.isFinite(best);b.bird.position.set(x,wetlandElevation(x,z)+.008,z);b.bird.rotation.y=.35+(RM?0:Math.sin(t*.5+b.phase)*.4);b.neck.rotation.x=RM?.55:.72+Math.sin(t*.9+b.phase)*.65;b.neck.rotation.y=RM?0:Math.sin(t*2.1+b.phase)*.37});
 }
 var hit=[],tags=[],cur=null,items=[];
 DATA.forEach(function(d){var g=new THREE.Group();g.position.set(d.x,TOP,d.z);d.b(g);decorateDistrict(g,d);g.traverse(function(o){if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});S.add(g);
