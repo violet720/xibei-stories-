@@ -15,3 +15,12 @@ try{
  $('result').textContent='建議探索順序（示範）：'+[...order,order[0]].join(' → ')+'\n探索區數：'+order.length+'\n估算總時間：'+Math.round(result.cost)+' 分鐘（含停留）\n未選：'+nodes.filter((_,i)=>!result.path.includes(i)).map(d=>d.name).join('、')+'\n請另查實際道路與開放資訊。';
  }catch(error){$('result').textContent=error.message}});
 }catch(error){$('result').textContent='資料無法載入：'+error.message}
+
+async function loadReadiness(){
+ const status=$('readiness'),body=$('catalog');if(!status||!body)return;
+ try{const r=await fetch('./data/route-catalog.json');if(!r.ok)throw Error('無法載入');const {sites}=await r.json();const count=fn=>sites.filter(fn).length;
+ status.textContent='共 '+sites.length+' 筆；已有目錄座標 '+count(s=>s.coordinates!==null)+' 筆（尚未獨立查證）；開放時段 '+count(s=>s.openingWindows!==null)+' 筆；停留時間 '+count(s=>s.stayMinutes!==null)+' 筆；通行已查證 '+count(s=>s.accessStatus==='verified-public')+' 筆。';
+ for(const s of sites){const row=document.createElement('tr');for(const val of [s.name,s.coordinates?s.coordinates.join(', ')+'（待核）':'缺',s.openingWindows?'已填':'缺',s.stayMinutes===null?'缺':String(s.stayMinutes),s.accessStatus==='verified-public'?'已核':'待核']){const cell=document.createElement('td');cell.style.padding='6px';cell.textContent=val;row.append(cell)}const cell=document.createElement('td');for(const ref of s.catalogReferences){if(!/^https:\/\//.test(ref.url))continue;const a=document.createElement('a');a.href=ref.url;a.textContent=ref.title;a.target='_blank';a.rel='noopener noreferrer';cell.append(a,document.createElement('br'))}if(!cell.childNodes.length)cell.textContent='缺';row.append(cell);body.append(row)}
+ }catch(e){status.textContent='資料載入失敗：'+e.message}
+}
+loadReadiness();

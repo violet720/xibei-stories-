@@ -228,3 +228,7 @@ test('Qigu uses continuous estuary terrain and manual illustrative tide controls
 
 
 test('Qigu lagoon has opaque mud substrate and birds select shallow water',()=>{assert.match(html,/濕地不透明底層/);assert.match(html,/七股潟湖與潮汐水面/);assert.match(html,/潟湖外側沙洲/);assert.match(html,/depth<\.012\|\|depth>\.105/);assert.match(html,/b\.bird\.visible=Number\.isFinite\(best\)/)});
+
+
+test('route catalog preserves IDs and unknown data rather than inventing values',()=>{const catalog=JSON.parse(readFileSync(new URL('../data/route-catalog.json',import.meta.url),'utf8')).sites;const original=JSON.parse(readFileSync(new URL('../data/attractions.json',import.meta.url),'utf8'));assert.deepEqual(catalog.map(s=>s.id),original.map(s=>s.id));assert.ok(catalog.every(s=>s.openingWindows===null&&s.stayMinutes===null&&s.accessStatus==='unverified'));assert.equal(catalog.filter(s=>s.coordinates!==null).length,1)});
+test('time windows account for waiting, closure and unknown travel',async()=>{const {solveTimeWindows}=await import('../src/route-optimizer.js');const sites=[{stay:10,value:1,windows:[[0,100]]},{stay:10,value:5,windows:[[30,60]]},{stay:20,value:10,windows:[[0,15]]}];const travel=[[0,5,5],[5,0,null],[5,null,0]];const r=solveTimeWindows({sites,travel,start:0,end:0,depart:0,deadline:50});assert.deepEqual(r.path,[0,1]);assert.equal(r.finish,45);assert.equal(r.schedule[1].begin,30);assert.equal(r.value,6);assert.deepEqual(solveTimeWindows({sites,travel,start:0,end:0,depart:0,deadline:20}).path,[0])});

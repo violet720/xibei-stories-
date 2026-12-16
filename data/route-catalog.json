@@ -1,0 +1,1078 @@
+{
+  "schemaVersion": 1,
+  "description": "Imported from cultural catalog; not verified route inputs. Null means unknown. No sensitive bird coordinates.",
+  "sites": [
+    {
+      "id": "xiaying-001",
+      "districtId": "xy",
+      "name": "下營北極殿",
+      "category": "宗教文化",
+      "address": null,
+      "coordinates": null,
+      "coordinateStatus": "missing",
+      "catalogReferences": [
+        {
+          "title": "臺南旅遊網｜下營散步導覽（含北極殿）",
+          "url": "https://www.twtainan.net/zh-tw/statics/tainan-walking-tour/"
+        }
+      ],
+      "openingWindows": null,
+      "openingSource": null,
+      "stayMinutes": null,
+      "staySource": null,
+      "accessStatus": "unverified",
+      "accessSource": null,
+      "kind": "candidate-place"
+    },
+    {
+      "id": "xiaying-002",
+      "districtId": "xy",
+      "name": "顏水龍紀念公園",
+      "category": "藝術文化",
+      "address": null,
+      "coordinates": null,
+      "coordinateStatus": "missing",
+      "catalogReferences": [],
+      "openingWindows": null,
+      "openingSource": null,
+      "stayMinutes": null,
+      "staySource": null,
+      "accessStatus": "unverified",
+      "accessSource": null,
+      "kind": "candidate-place"
+    },
+    {
+      "id": "xiaying-003",
+      "districtId": "xy",
+      "name": "下營產業文化展示館",
+      "category": "地方產業",
+      "address": null,
+      "coordinates": null,
+      "coordinateStatus": "missing",
+      "catalogReferences": [
+        {
+          "title": "臺南旅遊網｜下營散步導覽（含產業文化館）",
+          "url": "https://www.twtainan.net/zh-tw/statics/tainan-walking-tour/"
+        }
+      ],
+      "openingWindows": null,
+      "openingSource": null,
+      "stayMinutes": null,
+      "staySource": null,
+      "accessStatus": "unverified",
+      "accessSource": null,
+      "kind": "area-or-event"
+    },
+    {
+      "id": "yanshui-001",
+      "districtId": "ys",
+      "name": "月津港",
+      "category": "水岸文化",
+      "address": null,
+      "coordinates": null,
+      "coordinateStatus": "missing",
+      "catalogReferences": [
+        {
+          "title": "臺南旅遊網｜鹽水月津港漫遊",
+          "url": "https://www.twtainan.net/zh-tw/tours/tour/225/"
+        }
+      ],
+      "openingWindows": null,
+      "openingSource": null,
+      "stayMinutes": null,
+      "staySource": null,
+      "accessStatus": "unverified",
+      "accessSource": null,
+      "kind": "candidate-place"
+    },
+    {
+      "id": "yanshui-002",
+      "districtId": "ys",
+      "name": "鹽水八角樓",
+      "category": "歷史建築",
+      "address": "臺南市鹽水區中山路4巷1號",
+      "coordinates": null,
+      "coordinateStatus": "missing",
+      "catalogReferences": [
+        {
+          "title": "臺南旅遊網｜八角樓",
+          "url": "https://www.twtainan.net/zh-tw/attractions/detail/490/"
+        }
+      ],
+      "openingWindows": null,
+      "openingSource": null,
+      "stayMinutes": null,
+      "staySource": null,
+      "accessStatus": "unverified",
+      "accessSource": null,
+      "kind": "candidate-place"
+    },
+    {
+      "id": "xinying-001",
+      "districtId": "xyg",
+      "name": "新營鐵道文化園區（五分車）",
+      "category": "糖業鐵道・產業記憶",
+      "address": "臺南市新營區中興路42號",
+      "coordinates": null,
+      "coordinateStatus": "missing",
+      "catalogReferences": [
+        {
+          "title": "台糖｜新營鐵道文化園區與五分車",
+          "url": "https://www.taisugar.com.tw/Chinese/Attractions_detail.aspx?n=10048&s=46"
+        },
+        {
+          "title": "臺南旅遊網｜新營鐵道文化園區",
+          "url": "https://www.twtainan.net/zh-tw/attractions/detail/498/"
+        }
+      ],
+      "openingWindows": null,
+      "openingSource": null,
+      "stayMinutes": null,
+      "staySource": null,
+      "accessStatus": "unverified",
+      "accessSource": null,
+      "kind": "candidate-place"
+    },
+    {
+      "id": "houbi-001",
+      "districtId": "hb",
+      "name": "菁寮老街",
+      "category": "農村聚落・影視文化",
+      "address": null,
+      "coordinates": null,
+      "coordinateStatus": "missing",
+      "catalogReferences": [
+        {
+          "title": "西拉雅國家風景區管理處｜菁寮老街",
+          "url": "https://www.siraya-nsa.gov.tw/zh-tw/attractions/detail/210"
+        },
+        {
+          "title": "臺南旅遊網｜俗女養成記取景與金德興藥舖",
+          "url": "https://www.twtainan.net/zh-tw/event/newsdetail/3670/"
+        }
+      ],
+      "openingWindows": null,
+      "openingSource": null,
+      "stayMinutes": null,
+      "staySource": null,
+      "accessStatus": "unverified",
+      "accessSource": null,
+      "kind": "candidate-place"
+    },
+    {
+      "id": "liuying-001",
+      "districtId": "ly",
+      "name": "德元埤荷蘭村",
+      "category": "埤塘地景・休憩文化",
+      "address": "臺南市柳營區神農里新厝100號",
+      "coordinates": null,
+      "coordinateStatus": "missing",
+      "catalogReferences": [
+        {
+          "title": "臺南旅遊網｜德元埤荷蘭村",
+          "url": "https://www.twtainan.net/zh-tw/attractions/detail/520/"
+        },
+        {
+          "title": "柳營區公所｜德元埤荷蘭村",
+          "url": "https://liouying.tainan.gov.tw/News_Content.aspx?n=19156&s=7807028"
+        }
+      ],
+      "openingWindows": null,
+      "openingSource": null,
+      "stayMinutes": null,
+      "staySource": null,
+      "accessStatus": "unverified",
+      "accessSource": null,
+      "kind": "candidate-place"
+    },
+    {
+      "id": "baihe-001",
+      "districtId": "bh",
+      "name": "水火同源",
+      "category": "地質地景",
+      "address": null,
+      "coordinates": null,
+      "coordinateStatus": "missing",
+      "catalogReferences": [
+        {
+          "title": "臺灣地景保育網｜關子嶺地景",
+          "url": "https://landscape.forest.gov.tw/Front/land_search/Landscape.aspx?Sn=7&id=kVsq7hIIvoI%3D"
+        },
+        {
+          "title": "白河區公所｜關子嶺遊覽路線",
+          "url": "https://baihe.tainan.gov.tw/cp.aspx?n=20862&s=7173"
+        }
+      ],
+      "openingWindows": null,
+      "openingSource": null,
+      "stayMinutes": null,
+      "staySource": null,
+      "accessStatus": "unverified",
+      "accessSource": null,
+      "kind": "candidate-place"
+    },
+    {
+      "id": "dongshan-001",
+      "districtId": "ds",
+      "name": "175東山咖啡公路",
+      "category": "山區農業・咖啡文化",
+      "address": null,
+      "coordinates": null,
+      "coordinateStatus": "missing",
+      "catalogReferences": [
+        {
+          "title": "農業易遊網｜東山175休閒農業區",
+          "url": "https://ezgo.ardswc.gov.tw/zh-tw/leisure-area/7200/"
+        }
+      ],
+      "openingWindows": null,
+      "openingSource": null,
+      "stayMinutes": null,
+      "staySource": null,
+      "accessStatus": "unverified",
+      "accessSource": null,
+      "kind": "area-or-event"
+    },
+    {
+      "id": "xuejia-001",
+      "districtId": "xj",
+      "name": "學甲慈濟宮",
+      "category": "宗教文化",
+      "address": null,
+      "coordinates": null,
+      "coordinateStatus": "missing",
+      "catalogReferences": [
+        {
+          "title": "臺南旅遊網｜學甲慈濟宮",
+          "url": "https://www.twtainan.net/zh-tw/attractions/detail/475/"
+        },
+        {
+          "title": "國家文化資產網｜學甲上白礁",
+          "url": "https://nchdb.boch.gov.tw/city/TN/assets/overview/folklore/20220926000003/"
+        }
+      ],
+      "openingWindows": null,
+      "openingSource": null,
+      "stayMinutes": null,
+      "staySource": null,
+      "accessStatus": "unverified",
+      "accessSource": null,
+      "kind": "candidate-place"
+    },
+    {
+      "id": "beimen-001",
+      "districtId": "bm",
+      "name": "井仔腳瓦盤鹽田",
+      "category": "鹽業文化",
+      "address": null,
+      "coordinates": null,
+      "coordinateStatus": "missing",
+      "catalogReferences": [
+        {
+          "title": "臺南旅遊網｜井仔腳瓦盤鹽田",
+          "url": "https://www.twtainan.net/zh-tw/attractions/detail/587/"
+        },
+        {
+          "title": "雲嘉南濱海國家風景區管理處｜井仔腳瓦盤鹽田",
+          "url": "https://www.swcoast-nsa.gov.tw/zh-tw/attraction/details/369"
+        }
+      ],
+      "openingWindows": null,
+      "openingSource": null,
+      "stayMinutes": null,
+      "staySource": null,
+      "accessStatus": "unverified",
+      "accessSource": null,
+      "kind": "candidate-place"
+    },
+    {
+      "id": "beimen-002",
+      "districtId": "bm",
+      "name": "北門遊客中心",
+      "category": "鹽業文化・濱海生活",
+      "address": "臺南市北門區北門里舊埕200號",
+      "coordinates": null,
+      "coordinateStatus": "missing",
+      "catalogReferences": [
+        {
+          "title": "臺南旅遊網｜北門遊客中心",
+          "url": "https://www.twtainan.net/zh-tw/attractions/detail/867/"
+        },
+        {
+          "title": "雲嘉南濱海國家風景區管理處｜北門遊客中心",
+          "url": "https://www.swcoast-nsa.gov.tw/zh-tw/attraction/details/154"
+        }
+      ],
+      "openingWindows": null,
+      "openingSource": null,
+      "stayMinutes": null,
+      "staySource": null,
+      "accessStatus": "unverified",
+      "accessSource": null,
+      "kind": "candidate-place"
+    },
+    {
+      "id": "jiangjun-001",
+      "districtId": "jj",
+      "name": "馬沙溝3D彩繪村",
+      "category": "社區藝術",
+      "address": null,
+      "coordinates": null,
+      "coordinateStatus": "missing",
+      "catalogReferences": [],
+      "openingWindows": null,
+      "openingSource": null,
+      "stayMinutes": null,
+      "staySource": null,
+      "accessStatus": "unverified",
+      "accessSource": null,
+      "kind": "candidate-place"
+    },
+    {
+      "id": "guantian-001",
+      "districtId": "gt",
+      "name": "烏山頭水庫風景區",
+      "category": "水利文化",
+      "address": null,
+      "coordinates": null,
+      "coordinateStatus": "missing",
+      "catalogReferences": [
+        {
+          "title": "經濟部水利署｜烏山頭水庫",
+          "url": "https://www.wra.gov.tw/News_Content.aspx?n=3254&s=19384"
+        },
+        {
+          "title": "文化部國家文化資產網｜烏山頭水庫暨嘉南大圳水利系統",
+          "url": "https://nchdb.boch.gov.tw/assets/overview/culturalLandscape/20091005000001"
+        },
+        {
+          "title": "農田水利署嘉南管理處｜烏山頭水庫環境教育據點",
+          "url": "https://wreef.com.tw/WREEF/web_page/WREEF020300.jsp"
+        }
+      ],
+      "openingWindows": null,
+      "openingSource": null,
+      "stayMinutes": null,
+      "staySource": null,
+      "accessStatus": "unverified",
+      "accessSource": null,
+      "kind": "candidate-place"
+    },
+    {
+      "id": "guantian-002",
+      "districtId": "gt",
+      "name": "葫蘆埤自然公園",
+      "category": "生態與農業",
+      "address": "臺南市官田區中山路二段207號",
+      "coordinates": [
+        120.297533,
+        23.197989
+      ],
+      "coordinateStatus": "catalog-unverified",
+      "catalogReferences": [
+        {
+          "title": "臺南旅遊網｜葫蘆埤自然公園",
+          "url": "https://www.twtainan.net/zh-tw/attractions/detail/874/"
+        },
+        {
+          "title": "官田區公所｜葫蘆埤自然生態休閒公園",
+          "url": "https://guantian132.tainan.gov.tw/cp.aspx?n=6892"
+        }
+      ],
+      "openingWindows": null,
+      "openingSource": null,
+      "stayMinutes": null,
+      "staySource": null,
+      "accessStatus": "unverified",
+      "accessSource": null,
+      "kind": "candidate-place"
+    },
+    {
+      "id": "xuejia-002",
+      "districtId": "xj",
+      "name": "華宗盃排球錦標賽",
+      "category": "地方體育活動",
+      "address": null,
+      "coordinates": null,
+      "coordinateStatus": "missing",
+      "catalogReferences": [
+        {
+          "title": "中華民國排球協會｜115年第47屆華宗盃",
+          "url": "https://www.ctvba.org.tw/article/1981/115%E5%B9%B4%E5%85%A8%E5%9C%8B%E7%AC%AC47%E5%B1%86%E8%8F%AF%E5%AE%97%E7%9B%83%E6%8E%92%E7%90%83%E9%8C%A6%E6%A8%99%E8%B3%BD%E7%AB%B6%E8%B3%BD%E8%A6%8F%E7%A8%8B-%E6%9B%B4%E6%96%B0%E6%88%90%E7%B8%BE%E4%B8%80%E8%A6%BD%E8%A1%A8-"
+        },
+        {
+          "title": "臺南市體育局｜華宗盃背景",
+          "url": "https://sports.tainan.gov.tw/html2/governance?gmc_guid=&sid=655c5cddc1f4b"
+        }
+      ],
+      "openingWindows": null,
+      "openingSource": null,
+      "stayMinutes": null,
+      "staySource": null,
+      "accessStatus": "unverified",
+      "accessSource": null,
+      "kind": "candidate-place"
+    },
+    {
+      "id": "xuejia-003",
+      "districtId": "xj",
+      "name": "學甲虱目魚養殖產業",
+      "category": "地方養殖產業",
+      "address": null,
+      "coordinates": null,
+      "coordinateStatus": "missing",
+      "catalogReferences": [
+        {
+          "title": "學甲區公所｜虱目魚產業",
+          "url": "https://syuejia.tainan.gov.tw/cp.aspx?n=6028"
+        },
+        {
+          "title": "農業部食農教育平台｜虱目魚",
+          "url": "https://fae.moa.gov.tw/map/food_item.php?id=2&type=AS03"
+        }
+      ],
+      "openingWindows": null,
+      "openingSource": null,
+      "stayMinutes": null,
+      "staySource": null,
+      "accessStatus": "unverified",
+      "accessSource": null,
+      "kind": "area-or-event"
+    },
+    {
+      "id": "madou-001",
+      "districtId": "md",
+      "name": "總爺藝文中心",
+      "category": "糖業文化・公共休憩",
+      "address": "臺南市麻豆區南勢里總爺5號",
+      "coordinates": null,
+      "coordinateStatus": "missing",
+      "catalogReferences": [
+        {
+          "title": "總爺藝文中心｜園區沿革",
+          "url": "https://tyart.tnc.gov.tw/index.php?id=1&inter=about"
+        },
+        {
+          "title": "臺南旅遊網｜總爺藝文中心",
+          "url": "https://www.twtainan.net/zh-tw/attractions/detail/480/"
+        }
+      ],
+      "openingWindows": null,
+      "openingSource": null,
+      "stayMinutes": null,
+      "staySource": null,
+      "accessStatus": "unverified",
+      "accessSource": null,
+      "kind": "candidate-place"
+    },
+    {
+      "id": "madou-002",
+      "districtId": "md",
+      "name": "麻豆代天府（五王廟）",
+      "category": "宗教文化",
+      "address": "臺南市麻豆區南勢里關帝廟60號",
+      "coordinates": null,
+      "coordinateStatus": "missing",
+      "catalogReferences": [
+        {
+          "title": "臺南旅遊網｜麻豆代天府",
+          "url": "https://www.twtainan.net/zh-tw/attractions/detail/479/"
+        },
+        {
+          "title": "麻豆代天府｜官方網站",
+          "url": "https://www.5god.com.tw/index.html"
+        }
+      ],
+      "openingWindows": null,
+      "openingSource": null,
+      "stayMinutes": null,
+      "staySource": null,
+      "accessStatus": "unverified",
+      "accessSource": null,
+      "kind": "candidate-place"
+    },
+    {
+      "id": "madou-003",
+      "districtId": "md",
+      "name": "麻豆文旦產業",
+      "category": "農業產銷・節令文化",
+      "address": null,
+      "coordinates": null,
+      "coordinateStatus": "missing",
+      "catalogReferences": [
+        {
+          "title": "臺南市政府｜2026 麻豆文旦節",
+          "url": "https://www.tainan.gov.tw/News_Content.aspx?n=13370&s=8835800&sms=9748"
+        },
+        {
+          "title": "臺南市政府｜文旦產季展售",
+          "url": "https://www.tainan.gov.tw/News_Content.aspx?Create=1&n=13370&s=8836457&sms=9748"
+        }
+      ],
+      "openingWindows": null,
+      "openingSource": null,
+      "stayMinutes": null,
+      "staySource": null,
+      "accessStatus": "unverified",
+      "accessSource": null,
+      "kind": "area-or-event"
+    },
+    {
+      "id": "beimen-003",
+      "districtId": "bm",
+      "name": "臺灣烏腳病醫療紀念館",
+      "category": "醫療歷史・公共衛生",
+      "address": null,
+      "coordinates": null,
+      "coordinateStatus": "missing",
+      "catalogReferences": [
+        {
+          "title": "雲嘉南濱海國家風景區管理處｜臺灣烏腳病醫療紀念館",
+          "url": "https://www.swcoast-nsa.gov.tw/zh-tw/attraction/details/56"
+        },
+        {
+          "title": "國家發展委員會檔案管理局｜臺灣公衛史上的烏腳病",
+          "url": "https://www.archives.gov.tw/tw/arctw/69-1011.html"
+        }
+      ],
+      "openingWindows": null,
+      "openingSource": null,
+      "stayMinutes": null,
+      "staySource": null,
+      "accessStatus": "unverified",
+      "accessSource": null,
+      "kind": "candidate-place"
+    },
+    {
+      "id": "beimen-004",
+      "districtId": "bm",
+      "name": "錢來也雜貨店",
+      "category": "鹽業歷史・懷舊商店",
+      "address": "臺南市北門區舊埕187號",
+      "coordinates": null,
+      "coordinateStatus": "missing",
+      "catalogReferences": [
+        {
+          "title": "臺南旅遊網｜錢來也雜貨店",
+          "url": "https://www.twtainan.net/zh-tw/attractions/detail/639/"
+        },
+        {
+          "title": "雲嘉南濱海國家風景區管理處｜錢來也雜貨店",
+          "url": "https://www.swcoast-nsa.gov.tw/zh-tw/attraction/details/000138"
+        }
+      ],
+      "openingWindows": null,
+      "openingSource": null,
+      "stayMinutes": null,
+      "staySource": null,
+      "accessStatus": "unverified",
+      "accessSource": null,
+      "kind": "candidate-place"
+    },
+    {
+      "id": "jiangjun-002",
+      "districtId": "jj",
+      "name": "將軍漁港觀光魚市",
+      "category": "漁業文化・海鮮餐飲",
+      "address": null,
+      "coordinates": null,
+      "coordinateStatus": "missing",
+      "catalogReferences": [
+        {
+          "title": "臺南旅遊網｜將軍漁港",
+          "url": "https://www.twtainan.net/zh-tw/attractions/detail/469/"
+        },
+        {
+          "title": "雲嘉南濱海國家風景區管理處｜將軍觀光漁港",
+          "url": "https://www.swcoast-nsa.gov.tw/zh-tw/attraction/details/51"
+        }
+      ],
+      "openingWindows": null,
+      "openingSource": null,
+      "stayMinutes": null,
+      "staySource": null,
+      "accessStatus": "unverified",
+      "accessSource": null,
+      "kind": "candidate-place"
+    },
+    {
+      "id": "jiangjun-003",
+      "districtId": "jj",
+      "name": "臺南夏日音樂節－將軍吼",
+      "category": "夏季音樂活動",
+      "address": null,
+      "coordinates": null,
+      "coordinateStatus": "missing",
+      "catalogReferences": [
+        {
+          "title": "臺南旅遊網｜2026將軍吼",
+          "url": "https://www.twtainan.net/zh-tw/event/newsdetail/7972/"
+        },
+        {
+          "title": "臺南市政府｜2026將軍吼開幕活動",
+          "url": "https://info.tainan.gov.tw/News_Content.aspx?n=25742&s=8828316"
+        }
+      ],
+      "openingWindows": null,
+      "openingSource": null,
+      "stayMinutes": null,
+      "staySource": null,
+      "accessStatus": "unverified",
+      "accessSource": null,
+      "kind": "candidate-place"
+    },
+    {
+      "id": "houbi-002",
+      "districtId": "hb",
+      "name": "無米樂與後壁冠軍米",
+      "category": "稻作產業・農村記憶",
+      "address": null,
+      "coordinates": null,
+      "coordinateStatus": "missing",
+      "catalogReferences": [
+        {
+          "title": "農業部食農教育資訊整合平臺｜後壁無米樂與冠軍米",
+          "url": "https://fae.moa.gov.tw/theme_data.php?id=11&theme=local_articles"
+        },
+        {
+          "title": "農業易遊網｜後壁米與崑濱伯",
+          "url": "https://ezgo.ardswc.gov.tw/zh-tw/tour/1332/"
+        }
+      ],
+      "openingWindows": null,
+      "openingSource": null,
+      "stayMinutes": null,
+      "staySource": null,
+      "accessStatus": "unverified",
+      "accessSource": null,
+      "kind": "candidate-place"
+    },
+    {
+      "id": "houbi-003",
+      "districtId": "hb",
+      "name": "金德興藥舖（俗女養成記取景）",
+      "category": "歷史建築・影視場景",
+      "address": null,
+      "coordinates": null,
+      "coordinateStatus": "missing",
+      "catalogReferences": [
+        {
+          "title": "臺南旅遊網｜陳嘉玲的家與金德興藥舖",
+          "url": "https://www.twtainan.net/zh-tw/event/newsdetail/3670/"
+        },
+        {
+          "title": "西拉雅國家風景區管理處｜菁寮老街",
+          "url": "https://www.siraya-nsa.gov.tw/zh-tw/attractions/detail/210"
+        }
+      ],
+      "openingWindows": null,
+      "openingSource": null,
+      "stayMinutes": null,
+      "staySource": null,
+      "accessStatus": "unverified",
+      "accessSource": null,
+      "kind": "candidate-place"
+    },
+    {
+      "id": "xinying-002",
+      "districtId": "xyg",
+      "name": "新營糖廠與甘蔗產業記憶",
+      "category": "糖業產業史",
+      "address": null,
+      "coordinates": null,
+      "coordinateStatus": "missing",
+      "catalogReferences": [
+        {
+          "title": "台糖通訊｜新營糖鐵歷史",
+          "url": "https://www.taisugar.com.tw/monthly/CPN.aspx?ms=1492&p=13389114&s=13389134"
+        },
+        {
+          "title": "台糖｜新營糖業鐵道文化園區",
+          "url": "https://www.taisugar.com.tw/Chinese/Attractions_detail.aspx?n=10048&s=45"
+        }
+      ],
+      "openingWindows": null,
+      "openingSource": null,
+      "stayMinutes": null,
+      "staySource": null,
+      "accessStatus": "unverified",
+      "accessSource": null,
+      "kind": "area-or-event"
+    },
+    {
+      "id": "xinying-003",
+      "districtId": "xyg",
+      "name": "新營舊縣治與民治市政中心",
+      "category": "行政歷史・城市發展",
+      "address": null,
+      "coordinates": null,
+      "coordinateStatus": "missing",
+      "catalogReferences": [
+        {
+          "title": "臺南市新營區公所｜歷史沿革",
+          "url": "https://xinying.tainan.gov.tw/cp.aspx?n=8163"
+        }
+      ],
+      "openingWindows": null,
+      "openingSource": null,
+      "stayMinutes": null,
+      "staySource": null,
+      "accessStatus": "unverified",
+      "accessSource": null,
+      "kind": "candidate-place"
+    },
+    {
+      "id": "liuying-002",
+      "districtId": "ly",
+      "name": "八翁酪農區與乳牛的家",
+      "category": "地方酪農產業・休閒農業",
+      "address": "臺南市柳營區八翁里93-138號",
+      "coordinates": null,
+      "coordinateStatus": "missing",
+      "catalogReferences": [
+        {
+          "title": "柳營區公所｜八翁酪農產業",
+          "url": "https://liouying.tainan.gov.tw/News_Content.aspx?n=19156&s=7807275"
+        },
+        {
+          "title": "柳營區農會｜乳牛的家",
+          "url": "https://www.leoyen.org.tw/attractions"
+        }
+      ],
+      "openingWindows": null,
+      "openingSource": null,
+      "stayMinutes": null,
+      "staySource": null,
+      "accessStatus": "unverified",
+      "accessSource": null,
+      "kind": "candidate-place"
+    },
+    {
+      "id": "liuying-003",
+      "districtId": "ly",
+      "name": "八老爺牧場",
+      "category": "休閒牧場・酪農文化",
+      "address": "臺南市柳營區八翁里93-139號",
+      "coordinates": null,
+      "coordinateStatus": "missing",
+      "catalogReferences": [
+        {
+          "title": "臺南旅遊網｜八老爺牧場",
+          "url": "https://www.twtainan.net/zh-tw/attractions/detail/880/"
+        }
+      ],
+      "openingWindows": null,
+      "openingSource": null,
+      "stayMinutes": null,
+      "staySource": null,
+      "accessStatus": "unverified",
+      "accessSource": null,
+      "kind": "candidate-place"
+    },
+    {
+      "id": "liuying-004",
+      "districtId": "ly",
+      "name": "太康綠色隧道（義士路）",
+      "category": "林蔭道路・自然景觀",
+      "address": "臺南市柳營區義士路（太康綠色隧道路段）",
+      "coordinates": null,
+      "coordinateStatus": "missing",
+      "catalogReferences": [
+        {
+          "title": "柳營區公所｜太康綠色隧道",
+          "url": "https://liouying.tainan.gov.tw/News_Video_Content.aspx?n=20098&s=8643787"
+        },
+        {
+          "title": "西拉雅國家風景區管理處｜柳營綠色隧道",
+          "url": "https://www.siraya-nsa.gov.tw/zh-tw/tour/19"
+        }
+      ],
+      "openingWindows": null,
+      "openingSource": null,
+      "stayMinutes": null,
+      "staySource": null,
+      "accessStatus": "unverified",
+      "accessSource": null,
+      "kind": "candidate-place"
+    },
+    {
+      "id": "baihe-002",
+      "districtId": "bh",
+      "name": "關子嶺泥漿溫泉",
+      "category": "山區溫泉・觀光產業",
+      "address": null,
+      "coordinates": null,
+      "coordinateStatus": "missing",
+      "catalogReferences": [
+        {
+          "title": "臺南旅遊網｜關子嶺泥漿溫泉",
+          "url": "https://www.twtainan.net/zh-tw/attractions/detail/590/"
+        },
+        {
+          "title": "交通部觀光署｜關子嶺溫泉",
+          "url": "https://www.taiwan.net.tw/m1.aspx?id=r171&sNo=0001016"
+        }
+      ],
+      "openingWindows": null,
+      "openingSource": null,
+      "stayMinutes": null,
+      "staySource": null,
+      "accessStatus": "unverified",
+      "accessSource": null,
+      "kind": "area-or-event"
+    },
+    {
+      "id": "baihe-003",
+      "districtId": "bh",
+      "name": "白河蓮花與蓮子產業",
+      "category": "蓮花農業・季節文化",
+      "address": null,
+      "coordinates": null,
+      "coordinateStatus": "missing",
+      "catalogReferences": [
+        {
+          "title": "臺南市政府｜2026白河蓮花季",
+          "url": "https://www.tainan.gov.tw/News_Content.aspx?n=13371&s=8816546"
+        },
+        {
+          "title": "白河區公所｜2026白河蓮花季",
+          "url": "https://baihe.tainan.gov.tw/News_Content.aspx?n=20859&s=8816464&sms=19194"
+        }
+      ],
+      "openingWindows": null,
+      "openingSource": null,
+      "stayMinutes": null,
+      "staySource": null,
+      "accessStatus": "unverified",
+      "accessSource": null,
+      "kind": "area-or-event"
+    },
+    {
+      "id": "baihe-004",
+      "districtId": "bh",
+      "name": "崁頂福安宮",
+      "category": "土地公信仰・山區觀景",
+      "address": "臺南市白河區關嶺里南寮111號",
+      "coordinates": null,
+      "coordinateStatus": "missing",
+      "catalogReferences": [
+        {
+          "title": "臺南旅遊網｜崁頂福安宮",
+          "url": "https://www.twtainan.net/zh-tw/attractions/detail/1331/"
+        }
+      ],
+      "openingWindows": null,
+      "openingSource": null,
+      "stayMinutes": null,
+      "staySource": null,
+      "accessStatus": "unverified",
+      "accessSource": null,
+      "kind": "candidate-place"
+    },
+    {
+      "id": "dongshan-002",
+      "districtId": "ds",
+      "name": "東山鴨頭與籃記老店",
+      "category": "地方小吃・飲食記憶",
+      "address": "臺南市東山區中興路11號",
+      "coordinates": null,
+      "coordinateStatus": "missing",
+      "catalogReferences": [
+        {
+          "title": "東山區公所｜東山鴨頭起源",
+          "url": "https://dongshan.tainan.gov.tw/News_Content.aspx?n=6629&s=72757"
+        },
+        {
+          "title": "臺南旅遊網｜籃記東山鴨頭",
+          "url": "https://www.twtainan.net/zh-tw/shop/consume/1054/"
+        }
+      ],
+      "openingWindows": null,
+      "openingSource": null,
+      "stayMinutes": null,
+      "staySource": null,
+      "accessStatus": "unverified",
+      "accessSource": null,
+      "kind": "candidate-place"
+    },
+    {
+      "id": "dongshan-003",
+      "districtId": "ds",
+      "name": "174翼騎士驛站",
+      "category": "景觀餐飲・山線休憩",
+      "address": "臺南市東山區南勢里南勢庄42-1號",
+      "coordinates": null,
+      "coordinateStatus": "missing",
+      "catalogReferences": [
+        {
+          "title": "台灣觀巴｜174翼騎士驛站",
+          "url": "https://www.taiwantourbus.com.tw/C/cn/view-content/twbus/174"
+        },
+        {
+          "title": "聯合新聞網｜174翼騎士驛站",
+          "url": "https://travel.udn.com/travel/story/7208/9339517"
+        }
+      ],
+      "openingWindows": null,
+      "openingSource": null,
+      "stayMinutes": null,
+      "staySource": null,
+      "accessStatus": "unverified",
+      "accessSource": null,
+      "kind": "candidate-place"
+    },
+    {
+      "id": "xigang-001",
+      "districtId": "xg",
+      "name": "西港慶安宮",
+      "category": "宗教文化",
+      "address": null,
+      "coordinates": null,
+      "coordinateStatus": "missing",
+      "catalogReferences": [],
+      "openingWindows": null,
+      "openingSource": null,
+      "stayMinutes": null,
+      "staySource": null,
+      "accessStatus": "unverified",
+      "accessSource": null,
+      "kind": "candidate-place"
+    },
+    {
+      "id": "xigang-002",
+      "districtId": "xg",
+      "name": "西港大橋",
+      "category": "河岸交通",
+      "address": null,
+      "coordinates": null,
+      "coordinateStatus": "missing",
+      "catalogReferences": [],
+      "openingWindows": null,
+      "openingSource": null,
+      "stayMinutes": null,
+      "staySource": null,
+      "accessStatus": "unverified",
+      "accessSource": null,
+      "kind": "candidate-place"
+    },
+    {
+      "id": "liujia-001",
+      "districtId": "lj",
+      "name": "赤山龍湖巖",
+      "category": "宗教文化",
+      "address": null,
+      "coordinates": null,
+      "coordinateStatus": "missing",
+      "catalogReferences": [],
+      "openingWindows": null,
+      "openingSource": null,
+      "stayMinutes": null,
+      "staySource": null,
+      "accessStatus": "unverified",
+      "accessSource": null,
+      "kind": "candidate-place"
+    },
+    {
+      "id": "liujia-002",
+      "districtId": "lj",
+      "name": "林鳳營火車站",
+      "category": "鐵道文化",
+      "address": null,
+      "coordinates": null,
+      "coordinateStatus": "missing",
+      "catalogReferences": [],
+      "openingWindows": null,
+      "openingSource": null,
+      "stayMinutes": null,
+      "staySource": null,
+      "accessStatus": "unverified",
+      "accessSource": null,
+      "kind": "candidate-place"
+    },
+    {
+      "id": "jiali-001",
+      "districtId": "jl",
+      "name": "蕭壠文化園區",
+      "category": "產業文化",
+      "address": null,
+      "coordinates": null,
+      "coordinateStatus": "missing",
+      "catalogReferences": [],
+      "openingWindows": null,
+      "openingSource": null,
+      "stayMinutes": null,
+      "staySource": null,
+      "accessStatus": "unverified",
+      "accessSource": null,
+      "kind": "candidate-place"
+    },
+    {
+      "id": "jiali-002",
+      "districtId": "jl",
+      "name": "金唐殿",
+      "category": "宗教文化",
+      "address": null,
+      "coordinates": null,
+      "coordinateStatus": "missing",
+      "catalogReferences": [],
+      "openingWindows": null,
+      "openingSource": null,
+      "stayMinutes": null,
+      "staySource": null,
+      "accessStatus": "unverified",
+      "accessSource": null,
+      "kind": "candidate-place"
+    },
+    {
+      "id": "qigu-001",
+      "districtId": "qg",
+      "name": "黑面琵鷺與濕地",
+      "category": "生態保育",
+      "address": null,
+      "coordinates": null,
+      "coordinateStatus": "missing",
+      "catalogReferences": [],
+      "openingWindows": null,
+      "openingSource": null,
+      "stayMinutes": null,
+      "staySource": null,
+      "accessStatus": "unverified",
+      "accessSource": null,
+      "kind": "area-or-event"
+    },
+    {
+      "id": "qigu-002",
+      "districtId": "qg",
+      "name": "七股潟湖",
+      "category": "濕地生態",
+      "address": null,
+      "coordinates": null,
+      "coordinateStatus": "missing",
+      "catalogReferences": [],
+      "openingWindows": null,
+      "openingSource": null,
+      "stayMinutes": null,
+      "staySource": null,
+      "accessStatus": "unverified",
+      "accessSource": null,
+      "kind": "area-or-event"
+    },
+    {
+      "id": "qigu-003",
+      "districtId": "qg",
+      "name": "七股鹽山",
+      "category": "地方產業",
+      "address": null,
+      "coordinates": null,
+      "coordinateStatus": "missing",
+      "catalogReferences": [],
+      "openingWindows": null,
+      "openingSource": null,
+      "stayMinutes": null,
+      "staySource": null,
+      "accessStatus": "unverified",
+      "accessSource": null,
+      "kind": "candidate-place"
+    }
+  ]
+}
