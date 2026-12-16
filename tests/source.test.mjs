@@ -242,3 +242,5 @@ test('transit graph respects direction and minimizes boardings',async()=>{const 
 
 
 test('ISMS risk thresholds and asset references',async()=>{const {riskLevel}=await import('../src/isms.js');assert.equal(riskLevel(3,5).level,'重大');assert.equal(riskLevel(2,4).score,8);assert.equal(riskLevel(1,3).level,'低');assert.throws(()=>riskLevel(0,5));const assets=JSON.parse(readFileSync(new URL('../security/asset-inventory.json',import.meta.url),'utf8'));const risks=JSON.parse(readFileSync(new URL('../security/risk-register.json',import.meta.url),'utf8'));assert.ok(risks.every(r=>assets.some(a=>a.id===r.assetId)&&r.residualRisk===null));assert.match(html,/isms\.html/)});
+
+ test('wetland model partitions all samples',async()=>{const {classifyTide}=await import('../src/wetland.js');for(const level of [0,.15,.45,.85,1]){const {counts,samples}=classifyTide(level);assert.equal(samples.length,120);assert.equal(counts.dry+counts.shallow+counts.deep,120)}assert.equal(classifyTide(1).counts.dry,0);assert.throws(()=>classifyTide(-1));});

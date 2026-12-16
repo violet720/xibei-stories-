@@ -4,7 +4,7 @@
 >
 > **台南，不只有舊城。**　**熱鬧是一時的，生活是一輩子的。**
 
-[溪北生活小島](https://violet720.github.io/xibei-stories-/) · [Vue 3 資料探索](https://violet720.github.io/xibei-stories-/vue-explore.html) · [GIS 地圖](https://violet720.github.io/xibei-stories-/gis-map.html) · [濕地生態](https://violet720.github.io/xibei-stories-/wetland.html) · [永續行程規劃](https://violet720.github.io/xibei-stories-/route-planner.html)
+[溪北生活小島](https://violet720.github.io/xibei-stories-/) · [Vue 3 資料探索](https://violet720.github.io/xibei-stories-/vue-explore.html) · [GIS 地圖](https://violet720.github.io/xibei-stories-/gis-map.html) · [濕地生態](https://violet720.github.io/xibei-stories-/wetland.html) · [永續行程規劃](https://violet720.github.io/xibei-stories-/route-planner.html) · [公共運輸](https://violet720.github.io/xibei-stories-/transit.html) · [供應鏈](https://violet720.github.io/xibei-stories-/supply-chain.html) · [資安管理](https://violet720.github.io/xibei-stories-/isms.html)
 
 **網站前端與部署**
 
@@ -56,7 +56,7 @@
 - **地方文化：** 呈現各行政區具有代表性的廟宇、聚落、產業與生活場景。
 - **動態地景：** 支援台灣時間日夜切換、建築夜間照明、五分車環島行駛及跟隨鏡頭。
 - **生態模擬：** 以連續高程網格呈現七股潟湖、沙洲、潮間帶及黑面琵鷺覓食行為，支援互動式潮位變化。
-- **環境教育：** 結合[濕地生態專頁](wetland.html)，傳遞地方生態知識與保育觀念。
+- **環境教育：** 結合[濕地生態專頁](https://violet720.github.io/xibei-stories-/wetland.html)，傳遞地方生態知識與保育觀念。
 
 3D 地景與動態模擬皆為藝術化及教育性示意，非實測地形、交通路線或即時生態觀測資料。
 
@@ -68,7 +68,7 @@
 
 本專案參考大台南公車的幹線、支線及小黃公車服務，結合 GIS 地理資訊，探索各行政區的交通服務分布。透過圖論與廣度優先搜尋演算法，分析不同站點之間的搭乘與轉乘需求。
 
-目前已建立[公車服務查詢及站序分析功能](transit.html)，完整交通資料仍待取得。未來將加入台鐵、候車時間及交通資源配置分析。
+目前已建立[公車服務查詢及站序分析功能](https://violet720.github.io/xibei-stories-/transit.html)，完整交通資料仍待取得。未來將加入台鐵、候車時間及交通資源配置分析。
 
 ### 農漁業供應鏈｜Supply Chain Management
 
@@ -76,7 +76,7 @@
 
 運用最小成本流演算法，在有限的供給量、需求量及運輸成本下，優先滿足配送需求，再降低總運輸成本。
 
-目前[供應鏈分析](supply-chain.html) 採用可調整的情境資料進行模擬，尚未取得實際業者的產銷及物流數據。詳見[模型文件](docs/supply-chain.md)。
+目前[供應鏈分析](https://violet720.github.io/xibei-stories-/supply-chain.html) 採用可調整的情境資料進行模擬，尚未取得實際業者的產銷及物流數據。詳見[模型文件](docs/supply-chain.md)。
 
 ### 地理資訊系統｜GIS
 
@@ -96,15 +96,17 @@
 
 ### 運籌學與決策支援｜Operations Research
 
-當使用者的時間有限，如何安排適合自己的探索行程？
+運用動態規劃（Dynamic Programming）與具時間窗的景點選擇模型（OPTW），在有限時間內最大化探索效益。
 
-透過動態規劃及具時間窗限制的最佳化模型，綜合考量景點偏好、交通時間、停留時間與開放時段，尋找符合條件的行程安排。
+- **決策目標：** 景點選擇與行程最佳化；行政區模型同分時優先縮短往返時間。
+- **限制條件：** 交通時間、開放時段、停留時間及時間預算；偏好作為景點效益。
+- **實作成果：** [行政區路徑規劃與景點級求解原型](https://violet720.github.io/xibei-stories-/route-planner.html)，支援道路時間矩陣匯入。
 
-目前[行程規劃](route-planner.html) 提供行政區情境模擬及景點級求解原型。實際道路交通時間仍待取得，因此結果不作正式導航依據。景點級試點需匯入道路時間矩陣，並另外確認開放及通行限制。
+目前採情境模擬與部分官方景點資料，實際道路時間仍待取得。
 
 ### 資訊安全管理｜Information Security Management
 
-參考 ISO/IEC 27001:2022 建立輕量化[資訊安全管理系統（ISMS）](isms.html)，從機密性、完整性與可用性三個面向管理網站及資料風險。
+參考 ISO/IEC 27001:2022 建立輕量化[資訊安全管理系統（ISMS）](https://violet720.github.io/xibei-stories-/isms.html)，從機密性、完整性與可用性三個面向管理網站及資料風險。
 
 - **風險管理：** 資產盤點、風險評估及控制措施。
 - **資料安全：** SHA-256 完整性驗證及資料格式檢查。
