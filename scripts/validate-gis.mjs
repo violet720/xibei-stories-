@@ -71,7 +71,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
         errors.forEach(error => console.error('FAIL ' + error));
         process.exitCode = 1;
       } else {
-        console.log('PASS 12 district features with matching IDs, names and valid coordinate rings');
+        console.log('PASS '+expected.size+' district features with matching IDs, names and valid coordinate rings');
         console.log('NOTE: source authenticity, geographic accuracy and CRS transformation require independent verification.');
       }
     } catch (error) {
