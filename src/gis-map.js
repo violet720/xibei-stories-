@@ -18,7 +18,7 @@
   // These are map camera centers only, never fabricated administrative boundaries.
   var northwestView = { center: [23.29, 120.17], zoom: 11 };
   var fullView = { center: [23.29, 120.29], zoom: 10 };
-  var northwestDistrictIds = new Set(['bm', 'jj', 'xj', 'ys']);
+  var northwestDistrictIds = new Set(['bm', 'jj', 'xj', 'ys', 'qg', 'jl', 'xg']);
   var selectedView = 'northwest';
   var allBounds = null;
   var northwestBounds = null;
@@ -109,7 +109,7 @@
       var totalArea = stats.reduce(function (sum, row) { return sum + row.areaKm2; }, 0);
       summaryEl.replaceChildren();
       [
-        '12 個行政區', totalCount + ' 筆本站收錄資料',
+        stats.length + ' 個行政區', totalCount + ' 筆本站收錄資料',
         '簡化圖資估算面積 ' + totalArea.toFixed(1) + ' km²'
       ].forEach(function (label) {
         var item = document.createElement('span'); item.textContent = label;

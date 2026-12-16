@@ -15,7 +15,7 @@ if (length(trials) != 1L || is.na(trials) || trials < 100L) {
 
 districts <- c(
   "下營", "鹽水", "新營", "後壁", "柳營", "白河",
-  "東山", "學甲", "北門", "將軍", "官田", "麻豆"
+  "東山", "學甲", "北門", "將軍", "官田", "麻豆", "西港", "六甲", "佳里", "七股"
 )
 N <- length(districts)
 set.seed(720) # 固定種子，讓每次執行的模擬結果可重現。
@@ -33,7 +33,7 @@ first_without_replacement <- replicate(
 without_first_prob <- tabulate(first_without_replacement, nbins = N) / trials
 
 # 3. 系統抽樣（規劃中）：固定名單，從隨機起點每隔 k 個位置選一區。
-# 這裡只演示整除情形（12 區選 4 區）。不整除需要另外設計規則。
+# 這裡只演示整除情形（16 區選 4 區）。不整除需要另外設計規則。
 n <- 4L
 stopifnot(N %% n == 0L)
 k <- N %/% n
@@ -53,9 +53,9 @@ results <- data.frame(
   stringsAsFactors = FALSE
 )
 cat("Xibei Stories｜R 抽樣模擬（", trials, " 次）\n", sep = "")
-cat("放回／不放回：每次選中指定行政區的理論機率 = 1/12 = ",
+cat("放回／不放回：第一抽選中指定行政區的理論機率 = 1/16 = ",
     round(100 / N, 2), "%\n", sep = "")
-cat("系統抽樣：12 區選 4 區，間隔 k=3，指定區被納入樣本的理論機率 = 4/12 = ",
+cat("系統抽樣：16 區選 4 區，間隔 k=4，指定區被納入樣本的理論機率 = 4/16 = ",
     round(100 * n / N, 2), "%\n\n", sep = "")
 print(results, row.names = FALSE)
 

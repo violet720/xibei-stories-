@@ -118,5 +118,45 @@
     },
     "model": "madou",
     "description": "總爺・代天府・文旦"
+  },
+  {
+    "id": "xg",
+    "name": "西港",
+    "scenePosition": {
+      "x": -1.6,
+      "z": 7.2
+    },
+    "model": "xigang",
+    "description": "慶安宮・西港大橋"
+  },
+  {
+    "id": "lj",
+    "name": "六甲",
+    "scenePosition": {
+      "x": 3.8,
+      "z": -1
+    },
+    "model": "liujia",
+    "description": "赤山龍湖巖・林鳳營車站"
+  },
+  {
+    "id": "jl",
+    "name": "佳里",
+    "scenePosition": {
+      "x": -3.1,
+      "z": 2.4
+    },
+    "model": "jialiCulture",
+    "description": "蕭壠文化園區・金唐殿"
+  },
+  {
+    "id": "qg",
+    "name": "七股",
+    "scenePosition": {
+      "x": -7.1,
+      "z": 6.2
+    },
+    "model": "qiguWetland",
+    "description": "黑面琵鷺・潟湖・鹽山"
   }
 ]

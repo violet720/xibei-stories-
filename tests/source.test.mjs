@@ -181,7 +181,7 @@ test('GIS spatial stats calculate positive area and preserve catalog count total
   const geo = JSON.parse(readFileSync(new URL('../data/gis/district-boundaries.geojson', import.meta.url), 'utf8'));
   const attractions = JSON.parse(readFileSync(new URL('../data/attractions.json', import.meta.url), 'utf8'));
   const summaries = stats.summarize(geo.features, attractions);
-  assert.equal(summaries.length, 12);
+  assert.equal(summaries.length, 16);
   assert.equal(summaries.reduce((n, item) => n + item.count, 0), attractions.length);
   for (const row of summaries) {
     assert.ok(row.areaKm2 > 0 && row.areaKm2 < 1000, row.name + ' area out of plausible bound');
@@ -216,3 +216,9 @@ test('Taiwan time modes respect fixed boundaries and manual override', () => {
   assert.match(html,/autoLivingMode=true;updateTaiwanClock\(\)/);
   assert.match(html,/buildingWindowMaterial.emissiveIntensity/);
 });
+
+
+test('four additional districts have corresponding GIS features and scene models',()=>{const districts=JSON.parse(readFileSync(new URL('../data/districts.json',import.meta.url),'utf8'));const geo=JSON.parse(readFileSync(new URL('../data/gis/district-boundaries.geojson',import.meta.url),'utf8'));assert.equal(districts.length,16);for(const [id,name] of [['xg','西港'],['lj','六甲'],['jl','佳里'],['qg','七股']]){assert.ok(districts.some(d=>d.id===id&&d.name===name));assert.ok(geo.features.some(f=>f.properties.districtId===id&&f.properties.name===name))}assert.match(html,/qg:qiguWetland/);assert.match(html,/function spoonbill/);assert.match(html,/wetland\.html/)});
+
+
+test('route optimizer respects budget, returns to start and maximizes visits',async()=>{const {solveRoute}=await import('../src/route-optimizer.js');const input={nodes:['a','b','c'],start:0,travel:[[0,10,30],[10,0,20],[30,20,0]],visit:[15,15,15]};assert.deepEqual(solveRoute({...input,budget:50}),{cost:50,path:[0,1]});const full=solveRoute({...input,budget:105});assert.equal(full.path.length,3);assert.equal(full.cost,105);assert.deepEqual(solveRoute({...input,budget:10}),{cost:0,path:[]})});
