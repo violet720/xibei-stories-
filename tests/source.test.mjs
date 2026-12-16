@@ -216,3 +216,14 @@ test('Taiwan time modes respect fixed boundaries and manual override', () => {
   assert.match(html,/autoLivingMode=true;updateTaiwanClock\(\)/);
   assert.match(html,/buildingWindowMaterial.emissiveIntensity/);
 });
+
+
+test('Xigang supplemental landmarks have models and clickable guide', () => {
+  assert.match(html,/function createXigangLandmarks\(/);
+  assert.match(html,/plaque:'西港慶安宮'/);
+  assert.match(html,/bridge.name='西港大橋'/);
+  assert.match(html,/function showXigang\(site\)/);
+  assert.match(html,/site.tag.style.transform/);
+  const districts=JSON.parse(readFileSync(new URL('../data/districts.json',import.meta.url),'utf8'));
+  assert.equal(districts.length,12);
+});
