@@ -91,21 +91,42 @@
       "name": "鹽水八角樓",
       "category": "歷史建築",
       "address": "臺南市鹽水區中山路4巷1號",
-      "coordinates": null,
-      "coordinateStatus": "missing",
+      "coordinates": [
+        120.26728,
+        23.32005
+      ],
+      "coordinateStatus": "official-map-reference",
       "catalogReferences": [
         {
           "title": "臺南旅遊網｜八角樓",
           "url": "https://www.twtainan.net/zh-tw/attractions/detail/490/"
         }
       ],
-      "openingWindows": null,
-      "openingSource": null,
-      "stayMinutes": null,
-      "staySource": null,
-      "accessStatus": "unverified",
-      "accessSource": null,
-      "kind": "candidate-place"
+      "openingWindows": [
+        {
+          "days": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "open": 480,
+          "close": 1020
+        }
+      ],
+      "openingSource": "https://www.twtainan.net/zh-tw/attractions/detail/490/",
+      "stayMinutes": 30,
+      "staySource": "editorial-scenario-default; user adjustable; not observed",
+      "accessStatus": "confirmation-required",
+      "accessSource": "https://www.twtainan.net/zh-tw/attractions/detail/490/",
+      "kind": "candidate-place",
+      "coordinateSource": "https://www.twtainan.net/zh-tw/attractions/detail/490/",
+      "coordinateNote": "官方景點頁地圖標記，非實測入口",
+      "openingNote": "私人營運，參觀須先電話確認",
+      "checkedOn": "2026-12-17"
     },
     {
       "id": "xinying-001",
@@ -264,9 +285,12 @@
       "districtId": "bm",
       "name": "井仔腳瓦盤鹽田",
       "category": "鹽業文化",
-      "address": null,
-      "coordinates": null,
-      "coordinateStatus": "missing",
+      "address": "臺南市北門區永華里井仔腳興安宮旁",
+      "coordinates": [
+        120.10819,
+        23.25958
+      ],
+      "coordinateStatus": "official-map-reference",
       "catalogReferences": [
         {
           "title": "臺南旅遊網｜井仔腳瓦盤鹽田",
@@ -277,13 +301,31 @@
           "url": "https://www.swcoast-nsa.gov.tw/zh-tw/attraction/details/369"
         }
       ],
-      "openingWindows": null,
-      "openingSource": null,
-      "stayMinutes": null,
-      "staySource": null,
-      "accessStatus": "unverified",
-      "accessSource": null,
-      "kind": "candidate-place"
+      "openingWindows": [
+        {
+          "days": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "open": 540,
+          "close": 1080
+        }
+      ],
+      "openingSource": "https://www.twtainan.net/zh-tw/attractions/detail/587/",
+      "stayMinutes": 45,
+      "staySource": "editorial-scenario-default; user adjustable; not observed",
+      "accessStatus": "published-public",
+      "accessSource": "https://www.twtainan.net/zh-tw/attractions/detail/587/",
+      "kind": "candidate-place",
+      "coordinateSource": "https://www.twtainan.net/zh-tw/attractions/detail/587/",
+      "coordinateNote": "官方景點頁地圖標記，非實測入口",
+      "openingNote": "一般公告時段，臨時異動須確認",
+      "checkedOn": "2026-12-17"
     },
     {
       "id": "beimen-002",
@@ -291,8 +333,11 @@
       "name": "北門遊客中心",
       "category": "鹽業文化・濱海生活",
       "address": "臺南市北門區北門里舊埕200號",
-      "coordinates": null,
-      "coordinateStatus": "missing",
+      "coordinates": [
+        120.12397,
+        23.26715
+      ],
+      "coordinateStatus": "official-map-reference",
       "catalogReferences": [
         {
           "title": "臺南旅遊網｜北門遊客中心",
@@ -303,13 +348,31 @@
           "url": "https://www.swcoast-nsa.gov.tw/zh-tw/attraction/details/154"
         }
       ],
-      "openingWindows": null,
-      "openingSource": null,
-      "stayMinutes": null,
-      "staySource": null,
-      "accessStatus": "unverified",
-      "accessSource": null,
-      "kind": "candidate-place"
+      "openingWindows": [
+        {
+          "days": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "open": 540,
+          "close": 1050
+        }
+      ],
+      "openingSource": "https://www.twtainan.net/zh-tw/attractions/detail/867/",
+      "stayMinutes": 40,
+      "staySource": "editorial-scenario-default; user adjustable; not observed",
+      "accessStatus": "published-public",
+      "accessSource": "https://www.twtainan.net/zh-tw/attractions/detail/867/",
+      "kind": "candidate-place",
+      "coordinateSource": "https://www.twtainan.net/zh-tw/attractions/detail/867/",
+      "coordinateNote": "官方景點頁地圖標記，非實測入口",
+      "openingNote": "一般公告時段，臨時異動須確認",
+      "checkedOn": "2026-12-17"
     },
     {
       "id": "jiangjun-001",
@@ -365,10 +428,10 @@
       "category": "生態與農業",
       "address": "臺南市官田區中山路二段207號",
       "coordinates": [
-        120.297533,
-        23.197989
+        120.29724,
+        23.19822
       ],
-      "coordinateStatus": "catalog-unverified",
+      "coordinateStatus": "official-map-reference",
       "catalogReferences": [
         {
           "title": "臺南旅遊網｜葫蘆埤自然公園",
@@ -379,13 +442,31 @@
           "url": "https://guantian132.tainan.gov.tw/cp.aspx?n=6892"
         }
       ],
-      "openingWindows": null,
-      "openingSource": null,
-      "stayMinutes": null,
-      "staySource": null,
-      "accessStatus": "unverified",
-      "accessSource": null,
-      "kind": "candidate-place"
+      "openingWindows": [
+        {
+          "days": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "open": 0,
+          "close": 1440
+        }
+      ],
+      "openingSource": "https://www.twtainan.net/zh-tw/attractions/detail/874/",
+      "stayMinutes": 45,
+      "staySource": "editorial-scenario-default; user adjustable; not observed",
+      "accessStatus": "published-public",
+      "accessSource": "https://www.twtainan.net/zh-tw/attractions/detail/874/",
+      "kind": "candidate-place",
+      "coordinateSource": "https://www.twtainan.net/zh-tw/attractions/detail/874/",
+      "coordinateNote": "官方景點頁地圖標記，非實測入口",
+      "openingNote": "一般公告時段，臨時異動須確認",
+      "checkedOn": "2026-12-17"
     },
     {
       "id": "xuejia-002",
@@ -445,8 +526,11 @@
       "name": "總爺藝文中心",
       "category": "糖業文化・公共休憩",
       "address": "臺南市麻豆區南勢里總爺5號",
-      "coordinates": null,
-      "coordinateStatus": "missing",
+      "coordinates": [
+        120.26807,
+        23.18407
+      ],
+      "coordinateStatus": "official-map-reference",
       "catalogReferences": [
         {
           "title": "總爺藝文中心｜園區沿革",
@@ -457,13 +541,29 @@
           "url": "https://www.twtainan.net/zh-tw/attractions/detail/480/"
         }
       ],
-      "openingWindows": null,
-      "openingSource": null,
-      "stayMinutes": null,
-      "staySource": null,
-      "accessStatus": "unverified",
-      "accessSource": null,
-      "kind": "candidate-place"
+      "openingWindows": [
+        {
+          "days": [
+            0,
+            3,
+            4,
+            5,
+            6
+          ],
+          "open": 540,
+          "close": 1020
+        }
+      ],
+      "openingSource": "https://www.twtainan.net/zh-tw/attractions/detail/480/",
+      "stayMinutes": 60,
+      "staySource": "editorial-scenario-default; user adjustable; not observed",
+      "accessStatus": "published-public",
+      "accessSource": "https://www.twtainan.net/zh-tw/attractions/detail/480/",
+      "kind": "candidate-place",
+      "coordinateSource": "https://www.twtainan.net/zh-tw/attractions/detail/480/",
+      "coordinateNote": "官方景點頁地圖標記，非實測入口",
+      "openingNote": "一般公告時段，臨時異動須確認",
+      "checkedOn": "2026-12-17"
     },
     {
       "id": "madou-002",
@@ -549,8 +649,11 @@
       "name": "錢來也雜貨店",
       "category": "鹽業歷史・懷舊商店",
       "address": "臺南市北門區舊埕187號",
-      "coordinates": null,
-      "coordinateStatus": "missing",
+      "coordinates": [
+        120.12363,
+        23.26812
+      ],
+      "coordinateStatus": "official-map-reference",
       "catalogReferences": [
         {
           "title": "臺南旅遊網｜錢來也雜貨店",
@@ -561,13 +664,37 @@
           "url": "https://www.swcoast-nsa.gov.tw/zh-tw/attraction/details/000138"
         }
       ],
-      "openingWindows": null,
-      "openingSource": null,
-      "stayMinutes": null,
-      "staySource": null,
-      "accessStatus": "unverified",
-      "accessSource": null,
-      "kind": "candidate-place"
+      "openingWindows": [
+        {
+          "days": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "open": 600,
+          "close": 1080
+        },
+        {
+          "days": [
+            0,
+            6
+          ],
+          "open": 600,
+          "close": 1080
+        }
+      ],
+      "openingSource": "https://www.twtainan.net/zh-tw/attractions/detail/639/",
+      "stayMinutes": 20,
+      "staySource": "editorial-scenario-default; user adjustable; not observed",
+      "accessStatus": "published-public",
+      "accessSource": "https://www.twtainan.net/zh-tw/attractions/detail/639/",
+      "kind": "candidate-place",
+      "coordinateSource": "https://www.twtainan.net/zh-tw/attractions/detail/639/",
+      "coordinateNote": "官方景點頁地圖標記，非實測入口",
+      "openingNote": "平日10–18、假日09–18；保守採10–18，週末另列；國定假日及臨時異動須確認",
+      "checkedOn": "2026-12-17"
     },
     {
       "id": "jiangjun-002",
@@ -1074,5 +1201,10 @@
       "accessSource": null,
       "kind": "candidate-place"
     }
-  ]
+  ],
+  "sourceDataset": {
+    "url": "https://data.gov.tw/dataset/6183",
+    "resource": "https://soa.tainan.gov.tw/Api/Service/Get/490a27df-18ac-4efb-968a-4347beeee614",
+    "status": "download-not-verified"
+  }
 }
