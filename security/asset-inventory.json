@@ -1,0 +1,42 @@
+[
+  {
+    "id": "A01",
+    "name": "地方文化 JSON",
+    "classification": "公開",
+    "priority": "完整性、可用性",
+    "evidence": "SHA-256、Git",
+    "ownerRole": "專案維護者"
+  },
+  {
+    "id": "A02",
+    "name": "GIS 與交通資料",
+    "classification": "公開",
+    "priority": "完整性、可用性",
+    "evidence": "來源紀錄、格式驗證",
+    "ownerRole": "專案維護者"
+  },
+  {
+    "id": "A03",
+    "name": "程式碼及部署流程",
+    "classification": "公開",
+    "priority": "完整性、可用性",
+    "evidence": "Git、CI",
+    "ownerRole": "專案維護者"
+  },
+  {
+    "id": "A04",
+    "name": "API 憑證",
+    "classification": "機密",
+    "priority": "機密性",
+    "evidence": "本機環境變數設計；不記錄實際金鑰",
+    "ownerRole": "專案維護者"
+  },
+  {
+    "id": "A05",
+    "name": "第三方套件及 CDN",
+    "classification": "公開依賴",
+    "priority": "完整性、可用性",
+    "evidence": "CodeQL、待補依賴盤點",
+    "ownerRole": "專案維護者"
+  }
+]

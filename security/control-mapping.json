@@ -1,0 +1,65 @@
+[
+  {
+    "id": "A.5.9",
+    "topic": "資產清冊",
+    "status": "已建立清冊",
+    "evidence": "security/asset-inventory.json",
+    "applicability": "適用於本原型；完整適用性尚待評估"
+  },
+  {
+    "id": "A.5.15",
+    "topic": "存取控制",
+    "status": "部分；實際分支權限待確認",
+    "evidence": "docs/security.md",
+    "applicability": "適用於本原型；完整適用性尚待評估"
+  },
+  {
+    "id": "A.5.21",
+    "topic": "ICT 供應鏈安全",
+    "status": "部分；第三方依賴待盤點",
+    "evidence": "docs/security.md",
+    "applicability": "適用於本原型；完整適用性尚待評估"
+  },
+  {
+    "id": "A.8.8",
+    "topic": "技術漏洞管理",
+    "status": "部分；CodeQL 非全面掃描",
+    "evidence": "docs/security.md",
+    "applicability": "適用於本原型；完整適用性尚待評估"
+  },
+  {
+    "id": "A.8.13",
+    "topic": "備份",
+    "status": "規劃；Git 不等於獨立備份",
+    "evidence": "docs/isms-policy.md",
+    "applicability": "適用於本原型；完整適用性尚待評估"
+  },
+  {
+    "id": "A.8.15",
+    "topic": "日誌",
+    "status": "部分；CI 紀錄非完整稽核",
+    "evidence": "docs/security.md",
+    "applicability": "適用於本原型；完整適用性尚待評估"
+  },
+  {
+    "id": "A.8.24",
+    "topic": "密碼技術",
+    "status": "部分；SHA-256 非加密或簽章",
+    "evidence": "security/data-integrity.json",
+    "applicability": "適用於本原型；完整適用性尚待評估"
+  },
+  {
+    "id": "A.8.29",
+    "topic": "安全測試",
+    "status": "部分；既有 CI",
+    "evidence": "docs/security.md",
+    "applicability": "適用於本原型；完整適用性尚待評估"
+  },
+  {
+    "id": "A.8.32",
+    "topic": "變更管理",
+    "status": "部分；Git 與 CI",
+    "evidence": "docs/security.md",
+    "applicability": "適用於本原型；完整適用性尚待評估"
+  }
+]

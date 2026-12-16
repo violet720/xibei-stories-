@@ -239,3 +239,6 @@ test('supply industry references resolve to cultural catalog and unknown actual 
 
 
 test('transit graph respects direction and minimizes boardings',async()=>{const {buildTransitGraph,fewestBoardings,pointInRing}=await import('../src/transit-analysis.js');const stop=(id,i)=>({StopUID:id,StopSequence:i});const g=buildTransitGraph([{RouteUID:'A',Direction:0,Stops:[stop('a',1),stop('b',2),stop('c',3)]},{RouteUID:'B',Direction:0,Stops:[stop('c',1),stop('d',2)]}]);assert.equal(fewestBoardings(g,'a','c').length,1);assert.equal(fewestBoardings(g,'a','d').length,2);assert.equal(fewestBoardings(g,'d','a'),null);assert.equal(pointInRing(1,1,[[0,0],[2,0],[2,2],[0,2],[0,0]]),true)});
+
+
+test('ISMS risk thresholds and asset references',async()=>{const {riskLevel}=await import('../src/isms.js');assert.equal(riskLevel(3,5).level,'重大');assert.equal(riskLevel(2,4).score,8);assert.equal(riskLevel(1,3).level,'低');assert.throws(()=>riskLevel(0,5));const assets=JSON.parse(readFileSync(new URL('../security/asset-inventory.json',import.meta.url),'utf8'));const risks=JSON.parse(readFileSync(new URL('../security/risk-register.json',import.meta.url),'utf8'));assert.ok(risks.every(r=>assets.some(a=>a.id===r.assetId)&&r.residualRisk===null));assert.match(html,/isms\.html/)});

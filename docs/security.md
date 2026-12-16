@@ -35,3 +35,6 @@ Xibei Stories 主要透過 GitHub Pages 提供靜態 HTML／CSS／JavaScript，�
 - 定期查核官方地理圖資版本和網站連結有效性。
 
 **聲明：** 測試與安全盤點屬於持續維護措施，不等於滲透測試、動態應用程式安全測試或完整威脅建模。
+
+## ISMS 與安全實驗
+[管理政策](isms-policy.md) · [安全實驗規劃](security-lab.md) · [公開管理中心](../isms.html)。初步風險及控制對照為教學原型，非完整 SoA；未部署 IPsec 或 Hadoop。

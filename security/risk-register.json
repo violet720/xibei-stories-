@@ -1,0 +1,68 @@
+[
+  {
+    "id": "R01",
+    "assetId": "A04",
+    "event": "憑證意外進入版本控制",
+    "likelihood": 3,
+    "impact": 5,
+    "treatment": "環境變數、提交前檢查、外洩時撤銷輪替",
+    "status": "部分",
+    "ownerRole": "專案維護者",
+    "residualRisk": null
+  },
+  {
+    "id": "R02",
+    "assetId": "A05",
+    "event": "第三方依賴漏洞或中斷",
+    "likelihood": 4,
+    "impact": 4,
+    "treatment": "盤點版本、檢查公告、驗證更新",
+    "status": "部分",
+    "ownerRole": "專案維護者",
+    "residualRisk": null
+  },
+  {
+    "id": "R03",
+    "assetId": "A01",
+    "event": "文化資料意外修改",
+    "likelihood": 2,
+    "impact": 4,
+    "treatment": "雜湊比對、來源審查、版本回復",
+    "status": "部分",
+    "ownerRole": "專案維護者",
+    "residualRisk": null
+  },
+  {
+    "id": "R04",
+    "assetId": "A03",
+    "event": "發布失敗或頁面不可用",
+    "likelihood": 4,
+    "impact": 3,
+    "treatment": "CI、發布紀錄、回復演練",
+    "status": "部分",
+    "ownerRole": "專案維護者",
+    "residualRisk": null
+  },
+  {
+    "id": "R05",
+    "assetId": "A02",
+    "event": "資料版本過期或格式錯誤",
+    "likelihood": 3,
+    "impact": 4,
+    "treatment": "來源日期與結構驗證",
+    "status": "部分",
+    "ownerRole": "專案維護者",
+    "residualRisk": null
+  },
+  {
+    "id": "R06",
+    "assetId": "A03",
+    "event": "未來私有分析環境存取不當",
+    "likelihood": 2,
+    "impact": 5,
+    "treatment": "隔離實驗、身分驗證與加密通訊",
+    "status": "規劃",
+    "ownerRole": "專案維護者",
+    "residualRisk": null
+  }
+]

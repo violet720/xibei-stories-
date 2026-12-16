@@ -107,6 +107,8 @@
 
 ### 資安與品質｜Security & Quality
 
+[ISMS 資訊安全管理中心](isms.html) 參考 ISO/IEC 27001:2022，新增資產清冊、風險登錄與互動矩陣、選定 Annex A 控制對照及管理政策。非認證或完整符合性聲明。現有 SHA-256、CodeQL、Git 與 CI 為技術控制基礎；IPsec/IKEv2 與 Hadoop/HDFS/Kerberos 為[隔離實驗規劃](docs/security-lab.md)，尚未部署或驗收。
+
 GitHub Actions 執行 Node.js Smoke Tests、Playwright 視覺測試、GIS 結構驗證、文化 JSON 的 SHA-256 完整性基線及 PHP 檔案盤點；另有 CodeQL 檢查。本站無 PHP 後端。雜湊與自動化測試不能取代內容查證、完整安全稽核或實際裝置測試。
 
 ## 系統架構｜Architecture
