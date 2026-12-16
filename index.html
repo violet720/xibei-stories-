@@ -806,13 +806,68 @@ function islandVillager(o){
 
 
 /* Four new district models are cultural illustrations, not surveyed geography. */
-function xigang(g){hall(g,.78,{x:-.7,z:-.3,plaque:'西港慶安宮'});bx(g,3,.04,.65,P.water,.3,0,1.2);var b=new THREE.Group();b.position.set(.9,0,1.2);g.add(b);b.name='西港大橋';bx(b,.65,.12,1.7,'#77736D',0,.16,0);[-.28,.28].forEach(function(x){bx(b,.055,.16,1.7,'#E4D6BE',x,.28,0)});[-.45,.45].forEach(function(z){bx(b,.5,.16,.16,P.stone,0,0,z)});for(var i=0;i<4;i++)bx(b,.025,.008,.16,'#F8DD85',0,.285,-.6+i*.4);lamp(b,.38,.6);lamp(b,-.38,-.6)}
+// Horizontal natural-shaped surface; local coordinates, not GIS polygons.
+function landscapePatch(g,points,y,color){var shape=new THREE.Shape();points.forEach(function(p,i){if(i===0)shape.moveTo(p[0],-p[1]);else shape.lineTo(p[0],-p[1])});shape.closePath();var mesh=new THREE.Mesh(new THREE.ShapeGeometry(shape),new THREE.MeshStandardMaterial({color:color,roughness:.82,side:THREE.DoubleSide}));mesh.rotation.x=-Math.PI/2;mesh.position.y=y;mesh.receiveShadow=true;g.add(mesh);return mesh}
+function landscapeBeam(g,a,b,width,color){var p=new THREE.Vector3(a[0],a[1],a[2]),q=new THREE.Vector3(b[0],b[1],b[2]),delta=q.clone().sub(p);var mesh=new THREE.Mesh(new THREE.BoxGeometry(width,delta.length(),width),M(color));mesh.position.copy(p.clone().add(q).multiplyScalar(.5));mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),delta.normalize());g.add(mesh);return mesh}
+function xigang(g){
+ var t=hall(g,.83,{x:-.85,z:-.65,plaque:'西港慶安宮'}),red='#B72E32',gold='#DDB259';
+ // Elaborate temple roof ridges and courtyard details.
+ [1.05,1.65].forEach(function(y,i){var w=i?.68:1.04;[-1,1].forEach(function(s){landscapeBeam(t,[s*(w-.38),y,.03],[s*w,y+.12,.03],.075,gold);landscapeBeam(t,[s*w,y+.12,.03],[s*(w+.13),y+.33,.03],.065,gold);ic(t,.065,'#527F6B',s*(w+.12),y+.32,.03)})});
+ [-.55,.55].forEach(function(x){for(var j=0;j<12;j++){var a=j*.85;ic(t,.047,gold,x+Math.cos(a)*.065,.23+j*.041,.60+Math.sin(a)*.065)}});
+ bx(t,1.6,.025,.74,'#D6BBA0',0,.015,1.12);for(var j=0;j<6;j++)bx(t,.018,.007,.7,'#AA9278',-.65+j*.26,.042,1.12);
+ // The red bridge crosses a broad, irregular blue-green river surface.
+ landscapePatch(g,[[-2.4,.55],[-1.65,.75],[-.85,.83],[0,.72],[.8,.52],[1.65,.48],[2.6,.72],[2.55,2.12],[1.55,1.94],[.7,1.98],[-.15,2.14],[-1.2,2.2],[-2.4,1.95]],.028,'#C9B58B');
+ landscapePatch(g,[[-2.4,.75],[-1.5,.94],[-.7,1.02],[.1,.88],[.9,.69],[1.7,.69],[2.6,.91],[2.55,1.94],[1.55,1.76],[.7,1.81],[-.15,1.97],[-1.2,2.02],[-2.4,1.77]],.045,'#64ADB4');
+ for(var j=0;j<9;j++){var x=-2.15+j*.51;bx(g,.23,.006,.015,'#ACD9D3',x,.052,1.38+Math.sin(j*1.7)*.20)}
+ var b=new THREE.Group();b.position.set(1.03,0,1.32);g.add(b);b.name='西港大橋｜紅色橋體（示意）';
+ bx(b,.88,.12,2.76,red,0,.24,0);bx(b,.71,.045,2.76,'#56595A',0,.36,0);
+ [-.83,.83].forEach(function(z){bx(b,.62,.24,.24,'#C0B6A7',0,.055,z);bx(b,.78,.065,.32,'#ADA89E',0,.235,z)});
+ [-.43,.43].forEach(function(x){
+   bx(b,.085,.12,2.76,red,x,.35,0);
+   for(var j=0;j<8;j++){var z=-1.26+j*.36;bx(b,.045,.18,.045,red,x,.46,z)}
+   bx(b,.055,.055,2.76,red,x,.63,0);
+   // Curved upper red structural motif, illustrative rather than a survey of bridge engineering.
+   var pts=[];for(var i=0;i<=24;i++){var z=-1.28+i*2.56/24;pts.push(new THREE.Vector3(x,.63+.42*Math.sin(Math.PI*i/24),z))}
+   b.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),32,.037,6,false),M(red)));
+   for(var j=1;j<7;j++){var z=-1.28+j*2.56/7;landscapeBeam(b,[x,.64,z],[x,.63+.42*Math.sin(Math.PI*j/7),z],.025,red)}
+ });
+ for(var j=0;j<7;j++)bx(b,.025,.009,.2,'#F6DA7E',0,.408,-1.08+j*.36);
+ [-.32,.32].forEach(function(x){bx(b,.018,.009,2.7,'#F2EEE2',x,.409,0)});
+ [-1,1].forEach(function(s){var ramp=bx(b,.71,.055,.68,'#666667',0,.18,s*1.67);ramp.rotation.x=s*.49;var l=new THREE.Group();l.position.set(s*.48,.40,s*.96);b.add(l);lamp(l,0,0)});
+}
 function liujia(g){hall(g,.56,{x:-.85,z:-.4,plaque:'赤山龍湖巖'});bx(g,1.35,.58,.65,'#C9A578',.85,0,.45);pr(g,1.48,.34,.75,'#75554A',.85,.58,.45);var p=templePlaque(g,'林鳳營車站',.48,.81,.85);if(p)p.position.x=.85;[-.8,-.3,.3,.8].forEach(function(z){tree(g,1.8,z,'#B97844')})}
 function jialiCulture(g){hall(g,.62,{x:.75,z:-.35,plaque:'金唐殿'});[-1.35,-.75].forEach(function(x){bx(g,.55,.58,1.05,P.brick,x,0,.3);pr(g,.65,.3,1.15,P.roof,x,.58,.3)});var p=templePlaque(g,'蕭壠文化園區',.5,.87,1.0);if(p)p.position.x=-1.05}
 var wetlandBirds=[];
-function spoonbill(g,x,z,phase){var bird=new THREE.Group();bird.position.set(x,.09,z);g.add(bird);bird.name='黑面琵鷺（示意）';[-.055,.055].forEach(function(a){cy(bird,.013,.013,.25,'#34383A',a,0,0,5)});ic(bird,.18,'#FFFDF5',0,.32,0,.75,.62,1.3);var neck=new THREE.Group();neck.position.set(0,.32,.13);bird.add(neck);cy(neck,.045,.065,.19,'#FFFDF5',0,0,0,8);ic(neck,.075,'#262D32',0,.20,.04,.85,.9,1);bx(neck,.055,.022,.20,'#252C31',0,.17,.15);ic(neck,.065,'#252C31',0,.18,.26,1.0,.22,1.3);wetlandBirds.push({bird:bird,neck:neck,x:x,z:z,phase:phase})}
-function qiguWetland(g){bx(g,2.8,.04,1.8,'#78B9B6',0,0,0);for(var i=0;i<4;i++)spoonbill(g,-.85+i*.55,-.45+(i%2)*.65,i*1.7);cn(g,.7,.68,P.salt,-1.05,0,1.5,7);cn(g,.45,.45,P.salt,-.35,0,1.6,7);for(var i=0;i<5;i++){cy(g,.025,.025,.36,P.wood,.4+i*.25,0,1.25,5);cy(g,.025,.025,.36,P.wood,.4+i*.25,0,1.75,5)}bx(g,1.1,.025,.07,P.wood,.9,.28,1.25);bx(g,1.1,.025,.07,P.wood,.9,.28,1.75)}
-function animateWetland(t){wetlandBirds.forEach(function(b){b.bird.position.x=b.x+Math.sin(t*.32+b.phase)*.10;b.bird.rotation.y=Math.sin(t*.5+b.phase)*.4;b.neck.rotation.x=.65+Math.sin(t*1.8+b.phase)*.55})}
+function spoonbill(g,x,z,phase){
+ var bird=new THREE.Group();bird.position.set(x,.075,z);g.add(bird);bird.name='黑面琵鷺（示意）';
+ [-.055,.055].forEach(function(a){landscapeBeam(bird,[a,.025,.025],[a,.22,-.03],.018,'#3A4140');landscapeBeam(bird,[a,.22,-.03],[a,.33,.015],.019,'#3A4140');landscapeBeam(bird,[a,.025,.025],[a,.025,.105],.013,'#3A4140')});
+ function oval(parent,r,color,x,y,z,sx,sy,sz){var m=new THREE.Mesh(new THREE.SphereGeometry(r,12,8),M(color));m.position.set(x,y,z);m.scale.set(sx,sy,sz);parent.add(m);return m}
+ oval(bird,.19,'#FFFDF5',0,.34,0,.72,.62,1.36);
+ [-1,1].forEach(function(s){oval(bird,.14,'#EDEDE4',s*.075,.36,-.04,.48,.48,1.45)});
+ var neck=new THREE.Group();neck.position.set(0,.34,.15);bird.add(neck);
+ var curve=new THREE.CatmullRomCurve3([new THREE.Vector3(0,0,0),new THREE.Vector3(0,.10,-.025),new THREE.Vector3(0,.20,.025),new THREE.Vector3(0,.26,.08)]);
+ neck.add(new THREE.Mesh(new THREE.TubeGeometry(curve,12,.04,7,false),M('#FFFDF5')));
+ oval(neck,.075,'#FFFDF5',0,.27,.085,.85,1,1.1);oval(neck,.055,'#252B2E',0,.265,.135,.92,.72,.68);
+ bx(neck,.038,.018,.23,'#252B2E',0,.24,.255);oval(neck,.075,'#252B2E',0,.25,.39,.95,.17,1.2);
+ [-1,1].forEach(function(s){oval(neck,.012,'#161A1C',s*.048,.283,.13,1,1,1)});
+ wetlandBirds.push({bird:bird,neck:neck,x:x,z:z,phase:phase})
+}
+function qiguWetland(g){
+ // Intertidal mudflats, irregular shallow-water edges, pools and reed beds.
+ landscapePatch(g,[[-1.95,-1.15],[-.9,-1.42],[.3,-1.31],[1.3,-1.15],[1.85,-.5],[1.7,.4],[1.25,1.1],[.2,1.32],[-.9,1.15],[-1.95,.62]],.035,'#B3A17B');
+ landscapePatch(g,[[-1.83,-.85],[-1,-1.2],[-.2,-1.05],[.55,-1.17],[1.32,-.78],[1.58,-.17],[1.25,.47],[.55,.65],[.14,.40],[-.45,.72],[-1.15,.83],[-1.7,.36]],.052,'#91C2B7');
+ landscapePatch(g,[[-1.55,-.59],[-.9,-.95],[-.28,-.76],[.42,-.91],[1.12,-.48],[1.19,.08],[.68,.30],[.13,.15],[-.42,.44],[-1.1,.53],[-1.46,.12]],.056,'#669EA5');
+ landscapePatch(g,[[-.75,.88],[-.28,.7],[.28,.81],[.65,1.02],[.09,1.17],[-.55,1.06]],.056,'#7FAFAF');
+ for(var i=0;i<19;i++){var x=-1.63+i*.17,z=.02+Math.sin(i*2.1)*.37;bx(g,.09+(i%3)*.04,.004,.009,'#BEDCD3',x,.063,z)}
+ [[-1.03,-.30],[-.45,.12],[.13,-.42],[.68,-.08],[1.02,.22],[-.83,.52]].forEach(function(p,i){spoonbill(g,p[0],p[1],i*1.7)});
+ [[-1.67,-.8],[-1.7,.58],[-1.24,1.0],[1.42,-.61],[1.41,.58],[.82,1.03]].forEach(function(p,i){for(var j=0;j<6;j++){var a=j*1.1,xx=p[0]+Math.cos(a)*.09,zz=p[1]+Math.sin(a)*.09;landscapeBeam(g,[xx,.04,zz],[xx+.045*Math.cos(a),.19+(j%3)*.035,zz+.04*Math.sin(a)],.018,i%2?'#819653':'#607D4E')}});
+ // Salt mounds and oyster racks stay on the margins rather than inside bird habitat.
+ cn(g,.49,.53,P.salt,-1.18,0,1.57,7);cn(g,.32,.36,P.salt,-.59,0,1.65,7);
+ for(var i=0;i<5;i++){cy(g,.025,.025,.28,P.wood,.46+i*.19,0,1.24,5);cy(g,.025,.025,.28,P.wood,.46+i*.19,0,1.57,5)}
+ bx(g,.88,.025,.045,P.wood,.84,.25,1.24);bx(g,.88,.025,.045,P.wood,.84,.25,1.57);
+ var hide=new THREE.Group();hide.position.set(1.58,0,-1.22);g.add(hide);bx(hide,.52,.30,.38,'#A58E6B',0,.03,0);bx(hide,.41,.085,.014,'#394C46',0,.17,.197);pr(hide,.65,.16,.47,'#687A65',0,.33,0);signpost(g,1.52,-.85);
+}
+function animateWetland(t){wetlandBirds.forEach(function(b){b.bird.position.x=b.x+Math.sin(t*.32+b.phase)*.10;b.bird.rotation.y=Math.sin(t*.5+b.phase)*.4;b.neck.rotation.x=.75+Math.sin(t*.9+b.phase)*.65;b.neck.rotation.y=Math.sin(t*2.1+b.phase)*.37})}
 
 var hit=[],tags=[],cur=null,items=[];
 DATA.forEach(function(d){var g=new THREE.Group();g.position.set(d.x,TOP,d.z);d.b(g);decorateDistrict(g,d);g.traverse(function(o){if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});S.add(g);
