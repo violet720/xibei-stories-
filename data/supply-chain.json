@@ -1,0 +1,144 @@
+{
+  "schemaVersion": 1,
+  "scope": "Existing cultural catalog industry references; flows are illustrative, not observed transactions",
+  "industries": [
+    {
+      "districtId": "md",
+      "attractionId": "madou-003",
+      "product": "文旦",
+      "process": "鮮果分級、集貨、配送",
+      "sourceReferences": [
+        {
+          "title": "臺南市政府｜2026 麻豆文旦節",
+          "url": "https://www.tainan.gov.tw/News_Content.aspx?n=13370&s=8835800&sms=9748"
+        },
+        {
+          "title": "臺南市政府｜文旦產季展售",
+          "url": "https://www.tainan.gov.tw/News_Content.aspx?Create=1&n=13370&s=8836457&sms=9748"
+        }
+      ],
+      "productionKg": null,
+      "capacityKg": null,
+      "actualBuyers": null,
+      "actualCost": null,
+      "status": "catalog-reference"
+    },
+    {
+      "districtId": "hb",
+      "attractionId": "houbi-002",
+      "product": "稻米",
+      "process": "稻穀乾燥、碾米、倉儲",
+      "sourceReferences": [
+        {
+          "title": "農業部食農教育資訊整合平臺｜後壁無米樂與冠軍米",
+          "url": "https://fae.moa.gov.tw/theme_data.php?id=11&theme=local_articles"
+        },
+        {
+          "title": "農業易遊網｜後壁米與崑濱伯",
+          "url": "https://ezgo.ardswc.gov.tw/zh-tw/tour/1332/"
+        }
+      ],
+      "productionKg": null,
+      "capacityKg": null,
+      "actualBuyers": null,
+      "actualCost": null,
+      "status": "catalog-reference"
+    },
+    {
+      "districtId": "ly",
+      "attractionId": "liuying-002",
+      "product": "乳品",
+      "process": "原乳收集、冷鏈、加工",
+      "sourceReferences": [
+        {
+          "title": "柳營區公所｜八翁酪農產業",
+          "url": "https://liouying.tainan.gov.tw/News_Content.aspx?n=19156&s=7807275"
+        },
+        {
+          "title": "柳營區農會｜乳牛的家",
+          "url": "https://www.leoyen.org.tw/attractions"
+        }
+      ],
+      "productionKg": null,
+      "capacityKg": null,
+      "actualBuyers": null,
+      "actualCost": null,
+      "status": "catalog-reference"
+    },
+    {
+      "districtId": "xj",
+      "attractionId": "xuejia-003",
+      "product": "虱目魚",
+      "process": "養殖、分級、冷藏配送",
+      "sourceReferences": [
+        {
+          "title": "學甲區公所｜虱目魚產業",
+          "url": "https://syuejia.tainan.gov.tw/cp.aspx?n=6028"
+        },
+        {
+          "title": "農業部食農教育平台｜虱目魚",
+          "url": "https://fae.moa.gov.tw/map/food_item.php?id=2&type=AS03"
+        }
+      ],
+      "productionKg": null,
+      "capacityKg": null,
+      "actualBuyers": null,
+      "actualCost": null,
+      "status": "catalog-reference"
+    },
+    {
+      "districtId": "jj",
+      "attractionId": "jiangjun-002",
+      "product": "漁獲",
+      "process": "卸魚、交易、冷鏈",
+      "sourceReferences": [
+        {
+          "title": "臺南旅遊網｜將軍漁港",
+          "url": "https://www.twtainan.net/zh-tw/attractions/detail/469/"
+        },
+        {
+          "title": "雲嘉南濱海國家風景區管理處｜將軍觀光漁港",
+          "url": "https://www.swcoast-nsa.gov.tw/zh-tw/attraction/details/51"
+        }
+      ],
+      "productionKg": null,
+      "capacityKg": null,
+      "actualBuyers": null,
+      "actualCost": null,
+      "status": "catalog-reference"
+    },
+    {
+      "districtId": "bh",
+      "attractionId": "baihe-003",
+      "product": "蓮子",
+      "process": "採收、加工、包裝",
+      "sourceReferences": [
+        {
+          "title": "臺南市政府｜2026白河蓮花季",
+          "url": "https://www.tainan.gov.tw/News_Content.aspx?n=13371&s=8816546"
+        },
+        {
+          "title": "白河區公所｜2026白河蓮花季",
+          "url": "https://baihe.tainan.gov.tw/News_Content.aspx?n=20859&s=8816464&sms=19194"
+        }
+      ],
+      "productionKg": null,
+      "capacityKg": null,
+      "actualBuyers": null,
+      "actualCost": null,
+      "status": "catalog-reference"
+    },
+    {
+      "districtId": "qg",
+      "attractionId": "qigu-002",
+      "product": "牡蠣",
+      "process": "養殖、採收、冷藏（待查證）",
+      "sourceReferences": [],
+      "productionKg": null,
+      "capacityKg": null,
+      "actualBuyers": null,
+      "actualCost": null,
+      "status": "pending-source"
+    }
+  ]
+}
