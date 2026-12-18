@@ -88,6 +88,10 @@
 
 圖資保留[來源及版本紀錄](data/gis/provenance.json)，避免將藝術化的 3D 場景與實際地理位置混淆。地圖不作精確導航或法定界址依據。
 
+### 空間統計與決策支援｜Spatial Analytics
+
+[空間統計研究頁](https://violet720.github.io/xibei-stories-/spatial.html) 使用現有 16 區 GIS 與文化收錄資料，透過 Moran's I 及排列檢定探索空間自相關。未來將結合人口與醫療交通可及性、遙測及淹水潛勢資料，研究地方公共資源配置。目前僅文化資料空間統計已建立；人口、遙測與災害分析仍待取得官方資料。
+
 ### 統計與離散數學｜Statistics & Discrete Mathematics
 
 將大學期間所學的統計與機率概念應用於景點推薦系統。
