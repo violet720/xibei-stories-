@@ -73,7 +73,11 @@ jobs:
           TDX_CLIENT_ID: ${{ secrets.TDX_CLIENT_ID }}
           TDX_CLIENT_SECRET: ${{ secrets.TDX_CLIENT_SECRET }}
           TDX_OUTPUT: data/tainan-transit.json
-        run: python3 scripts/fetch-transit.py
+        run: |
+          if ! python3 scripts/fetch-transit.py; then
+            echo "::warning::TDX snapshot refresh failed; publish the website without a new snapshot."
+            echo '### TDX refresh failed; website deployment continues.' >> "$GITHUB_STEP_SUMMARY"
+          fi
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:
