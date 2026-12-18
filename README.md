@@ -37,7 +37,7 @@
 | [地方文化小島](https://violet720.github.io/xibei-stories-/) | 3D／2D 導覽、日夜切換、五分車、收藏、隨機抽樣 |
 | [資料探索](https://violet720.github.io/xibei-stories-/vue-explore.html) | Vue 3 行政區與類別篩選 |
 | [GIS 地圖](https://violet720.github.io/xibei-stories-/gis-map.html) | 行政界線、文化資料分布與密度 |
-| [空間統計](https://violet720.github.io/xibei-stories-/spatial.html) | 官方人口、人口高齡化、密度、人口變動、Moran's I 與排列檢定 |
+| [空間統計](https://violet720.github.io/xibei-stories-/spatial.html) | 官方人口、人口高齡化、密度、人口變動、Moran's I、LISA 與排列檢定 |
 | [高齡就醫](https://violet720.github.io/xibei-stories-/healthcare.html) | 醫療資源密度、健保診所名冊、科別篩選與外部導航 |
 | [公共運輸](https://violet720.github.io/xibei-stories-/transit.html) | 公車服務分布、BFS 最少搭乘與轉乘 |
 | [濕地生態](https://violet720.github.io/xibei-stories-/wetland.html) | 七股潟湖、潮位與黑面琵鷺棲地模擬 |
@@ -53,7 +53,7 @@
 - **醫療供給：** 2024 年底醫院、診所及病床統計；健保署名冊已於 2026/12/18 成功擷取 337 筆符合條件的溪北診所資料。
 - **就醫交通：** 依科別及行政區查找診所，提供步行、開車、計程車與公共運輸的外部路線查詢。
 
-目前跨期醫療供需比率僅供探索。診所經緯度、KDE、LISA、2SFCA、實際交通成本及步行限制最佳化仍待完成；TDX 認證仍待解決。
+目前跨期醫療供需比率僅供探索。LISA 已實作；2SFCA 求解函式已建立，診所定位、KDE 實際結果、完整交通成本及步行限制最佳化仍待驗證或取得資料；TDX 認證仍待解決。
 
 ## 技術與資料
 
