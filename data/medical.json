@@ -1,0 +1,122 @@
+{
+  "period": "2024-12",
+  "source": {
+    "title": "113年臺南市衛生統計年報，表9，印刷頁82及84",
+    "url": "https://health.tainan.gov.tw/warehouse/1F9A74D7-E333-47EE-AD24-490CBBD11F4A/F_1755477669714e.pdf#page=90"
+  },
+  "note": "完整16區採同一年度表格；醫院開放一般病床欄的破折號在無醫院區轉為0。不代表診所沒有其他類型床位。",
+  "rows": [
+    {
+      "id": "xyg",
+      "name": "新營",
+      "hospitals": 4,
+      "clinics": 112,
+      "generalBeds": 289
+    },
+    {
+      "id": "ys",
+      "name": "鹽水",
+      "hospitals": 0,
+      "clinics": 17,
+      "generalBeds": 0
+    },
+    {
+      "id": "bh",
+      "name": "白河",
+      "hospitals": 0,
+      "clinics": 24,
+      "generalBeds": 0
+    },
+    {
+      "id": "ly",
+      "name": "柳營",
+      "hospitals": 1,
+      "clinics": 4,
+      "generalBeds": 670
+    },
+    {
+      "id": "hb",
+      "name": "後壁",
+      "hospitals": 0,
+      "clinics": 8,
+      "generalBeds": 0
+    },
+    {
+      "id": "ds",
+      "name": "東山",
+      "hospitals": 0,
+      "clinics": 6,
+      "generalBeds": 0
+    },
+    {
+      "id": "md",
+      "name": "麻豆",
+      "hospitals": 1,
+      "clinics": 44,
+      "generalBeds": 298
+    },
+    {
+      "id": "xy",
+      "name": "下營",
+      "hospitals": 0,
+      "clinics": 13,
+      "generalBeds": 0
+    },
+    {
+      "id": "lj",
+      "name": "六甲",
+      "hospitals": 0,
+      "clinics": 13,
+      "generalBeds": 0
+    },
+    {
+      "id": "gt",
+      "name": "官田",
+      "hospitals": 0,
+      "clinics": 9,
+      "generalBeds": 0
+    },
+    {
+      "id": "jl",
+      "name": "佳里",
+      "hospitals": 1,
+      "clinics": 66,
+      "generalBeds": 228
+    },
+    {
+      "id": "xj",
+      "name": "學甲",
+      "hospitals": 0,
+      "clinics": 15,
+      "generalBeds": 0
+    },
+    {
+      "id": "xg",
+      "name": "西港",
+      "hospitals": 0,
+      "clinics": 9,
+      "generalBeds": 0
+    },
+    {
+      "id": "qg",
+      "name": "七股",
+      "hospitals": 0,
+      "clinics": 7,
+      "generalBeds": 0
+    },
+    {
+      "id": "jj",
+      "name": "將軍",
+      "hospitals": 0,
+      "clinics": 5,
+      "generalBeds": 0
+    },
+    {
+      "id": "bm",
+      "name": "北門",
+      "hospitals": 0,
+      "clinics": 4,
+      "generalBeds": 0
+    }
+  ]
+}
