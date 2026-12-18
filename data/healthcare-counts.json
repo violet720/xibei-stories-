@@ -1,0 +1,87 @@
+{
+  "period": "2024-12",
+  "source": "https://health.tainan.gov.tw/warehouse/1F9A74D7-E333-47EE-AD24-490CBBD11F4A/F_1755477669714e.pdf#page=90",
+  "table": "表9，印刷頁82及84",
+  "rows": [
+    {
+      "id": "xyg",
+      "clinics": 112,
+      "hospitals": 4
+    },
+    {
+      "id": "ys",
+      "clinics": 17,
+      "hospitals": 0
+    },
+    {
+      "id": "bh",
+      "clinics": 24,
+      "hospitals": 0
+    },
+    {
+      "id": "ly",
+      "clinics": 4,
+      "hospitals": 1
+    },
+    {
+      "id": "hb",
+      "clinics": 8,
+      "hospitals": 0
+    },
+    {
+      "id": "ds",
+      "clinics": 6,
+      "hospitals": 0
+    },
+    {
+      "id": "md",
+      "clinics": 44,
+      "hospitals": 1
+    },
+    {
+      "id": "xy",
+      "clinics": 13,
+      "hospitals": 0
+    },
+    {
+      "id": "lj",
+      "clinics": 13,
+      "hospitals": 0
+    },
+    {
+      "id": "gt",
+      "clinics": 9,
+      "hospitals": 0
+    },
+    {
+      "id": "jl",
+      "clinics": 66,
+      "hospitals": 1
+    },
+    {
+      "id": "xj",
+      "clinics": 15,
+      "hospitals": 0
+    },
+    {
+      "id": "xg",
+      "clinics": 9,
+      "hospitals": 0
+    },
+    {
+      "id": "qg",
+      "clinics": 7,
+      "hospitals": 0
+    },
+    {
+      "id": "jj",
+      "clinics": 5,
+      "hospitals": 0
+    },
+    {
+      "id": "bm",
+      "clinics": 4,
+      "hospitals": 0
+    }
+  ]
+}

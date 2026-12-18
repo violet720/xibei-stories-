@@ -78,6 +78,11 @@ jobs:
             echo "::warning::TDX snapshot refresh failed; publish the website without a new snapshot."
             echo '### TDX refresh failed; website deployment continues.' >> "$GITHUB_STEP_SUMMARY"
           fi
+      - name: Refresh public NHI clinic roster
+        run: |
+          if ! python3 scripts/fetch-healthcare.py; then
+            echo "::warning::NHI roster refresh failed; publish without new roster."
+          fi
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:
