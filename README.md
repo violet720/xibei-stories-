@@ -63,7 +63,7 @@ HTML／CSS／JavaScript、Three.js、Vue 3、Leaflet、GeoJSON、Python／GeoPan
 
 ## 醫療資料更新
 
-使用 `bash scripts/update-healthcare.sh` 自動擷取及驗證健保診所名冊，GitHub Actions 同步執行。選填 `HEALTHCARE_POINTS_CSV` 可匯入經查核的 WGS84 座標（醫事機構代碼、地址、經緯度、來源網址），檢查行政界線並輸出 GeoJSON。尚未取得完整座標來源，未執行 KDE。
+使用 `bash scripts/update-healthcare.sh` 自動擷取及驗證健保診所名冊，GitHub Actions 同步執行。選填 `HEALTHCARE_POINTS_CSV` 可匯入經查核的 WGS84 座標（醫事機構代碼、地址、經緯度、來源網址），檢查行政界線並輸出 GeoJSON。新增國土測繪中心醫療地標 API 自動查詢、名稱與地址精確比對及 2 km 高斯 KDE（1 km 網格）。實際匹配率與執行結果待驗證，未匹配不產生座標。
 
 ## 本機執行
 
