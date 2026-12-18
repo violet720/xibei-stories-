@@ -80,7 +80,7 @@ jobs:
           fi
       - name: Refresh public NHI clinic roster
         run: |
-          if ! python3 scripts/fetch-healthcare.py; then
+          if ! bash scripts/update-healthcare.sh; then
             echo "::warning::NHI roster refresh failed; publish without new roster."
           fi
       - uses: actions/configure-pages@v5

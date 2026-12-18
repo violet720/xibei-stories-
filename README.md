@@ -61,6 +61,10 @@ HTML／CSS／JavaScript、Three.js、Vue 3、Leaflet、GeoJSON、Python／GeoPan
 
 採 GitHub Pages 靜態部署、JSON 資料及 localStorage，無自建後端或伺服器資料庫。3D 地景、潮位及供應鏈為示意或模擬；行程規劃仍缺實際道路時間。IPsec、Hadoop 與 Kerberos 為實驗規劃，未取得 ISO 27001 認證。
 
+## 醫療資料更新
+
+使用 `bash scripts/update-healthcare.sh` 自動擷取及驗證健保診所名冊，GitHub Actions 同步執行。選填 `HEALTHCARE_POINTS_CSV` 可匯入經查核的 WGS84 座標（醫事機構代碼、地址、經緯度、來源網址），檢查行政界線並輸出 GeoJSON。尚未取得完整座標來源，未執行 KDE。
+
 ## 本機執行
 
 ```bash
