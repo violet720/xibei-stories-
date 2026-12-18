@@ -1,0 +1,152 @@
+{
+  "checkedOn": "2026-12-18",
+  "scope": "本站選定16區；非全臺南或完整地理溪北定義",
+  "method": "官方表格逐列轉錄，人口為戶籍現住人口；年齡結構使用同月總人口；人口變動為2025-12至2026-11，非年增率。",
+  "sources": {
+    "age": {
+      "title": "臺南市統計月報 115年3月，人口（續一），印刷頁2／PDF第5頁",
+      "url": "https://w3fs.tainan.gov.tw/Download.ashx?n=TUFSLiwyMDI2X01vbnRobHkgQnVsbGV0aW4gb2YgVGFpbmFuIENpdHkgU3RhdGlzdGljcy5wZGY%3D&u=LzAwMi9GUzAxLzMvcmVsZmlsZS8xNzQ3MC84Nzk5MjM2L2Y4ZThiNTBkLWNmNWYtNDdlYy05ODIxLTBlMDJmOTBlMjMyMy5wZGY%3D#page=5",
+      "period": "2026-03"
+    },
+    "current": {
+      "title": "臺南市政府民政局 115年11月現住人口統計表",
+      "url": "https://data.tainan.gov.tw/Resource/bbdc4f7c-bb10-45a1-98f7-2b8563395462",
+      "period": "2026-11"
+    },
+    "baseline": {
+      "title": "臺南市政府民政局 114年12月現住人口統計表",
+      "url": "https://data.tainan.gov.tw/Resource/e51c63c7-08fc-4bcf-b8b0-6aeae6678144",
+      "period": "2025-12"
+    }
+  },
+  "rows": [
+    {
+      "id": "xyg",
+      "name": "新營",
+      "marchTotal": 74402,
+      "age65": 16461,
+      "novTotal": 73944,
+      "decTotal": 74493
+    },
+    {
+      "id": "ys",
+      "name": "鹽水",
+      "marchTotal": 23515,
+      "age65": 5882,
+      "novTotal": 23227,
+      "decTotal": 23635
+    },
+    {
+      "id": "bh",
+      "name": "白河",
+      "marchTotal": 24807,
+      "age65": 7485,
+      "novTotal": 24595,
+      "decTotal": 24948
+    },
+    {
+      "id": "ly",
+      "name": "柳營",
+      "marchTotal": 19778,
+      "age65": 5121,
+      "novTotal": 19586,
+      "decTotal": 19831
+    },
+    {
+      "id": "hb",
+      "name": "後壁",
+      "marchTotal": 20731,
+      "age65": 6386,
+      "novTotal": 20536,
+      "decTotal": 20840
+    },
+    {
+      "id": "ds",
+      "name": "東山",
+      "marchTotal": 18355,
+      "age65": 5387,
+      "novTotal": 18150,
+      "decTotal": 18490
+    },
+    {
+      "id": "md",
+      "name": "麻豆",
+      "marchTotal": 42792,
+      "age65": 10224,
+      "novTotal": 42487,
+      "decTotal": 42873
+    },
+    {
+      "id": "xy",
+      "name": "下營",
+      "marchTotal": 21648,
+      "age65": 5942,
+      "novTotal": 21441,
+      "decTotal": 21742
+    },
+    {
+      "id": "lj",
+      "name": "六甲",
+      "marchTotal": 20825,
+      "age65": 5045,
+      "novTotal": 20599,
+      "decTotal": 20880
+    },
+    {
+      "id": "gt",
+      "name": "官田",
+      "marchTotal": 20515,
+      "age65": 4613,
+      "novTotal": 20434,
+      "decTotal": 20527
+    },
+    {
+      "id": "jl",
+      "name": "佳里",
+      "marchTotal": 58225,
+      "age65": 12501,
+      "novTotal": 57994,
+      "decTotal": 58328
+    },
+    {
+      "id": "xj",
+      "name": "學甲",
+      "marchTotal": 24367,
+      "age65": 5846,
+      "novTotal": 24222,
+      "decTotal": 24365
+    },
+    {
+      "id": "xg",
+      "name": "西港",
+      "marchTotal": 24822,
+      "age65": 5306,
+      "novTotal": 24702,
+      "decTotal": 24811
+    },
+    {
+      "id": "qg",
+      "name": "七股",
+      "marchTotal": 20415,
+      "age65": 5049,
+      "novTotal": 20125,
+      "decTotal": 20493
+    },
+    {
+      "id": "jj",
+      "name": "將軍",
+      "marchTotal": 17554,
+      "age65": 4811,
+      "novTotal": 17301,
+      "decTotal": 17598
+    },
+    {
+      "id": "bm",
+      "name": "北門",
+      "marchTotal": 9371,
+      "age65": 2412,
+      "novTotal": 9281,
+      "decTotal": 9436
+    }
+  ]
+}
