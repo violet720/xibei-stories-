@@ -22,11 +22,11 @@
 ![Python](https://img.shields.io/badge/Python-GIS_Tools-3776AB?logo=python&logoColor=white)
 ![R](https://img.shields.io/badge/R-Offline_Sampling-276DC3?logo=r&logoColor=white)
 
-## 開發目的
+## 專案開發目的
 
 **溪北邊緣化**成為北台南人長年流傳的專有名詞，亦是不可漠視的區域議題。
 
-從地方文化資訊分散出發，整合行政區、信仰、產業及自然生態，並進一步探討人口高齡化、醫療與交通資源配置等地方問題。
+希望從地方文化資訊分散出發，整合行政區、信仰、產業及自然生態，並進一步探討人口高齡化、醫療與交通資源配置等地方問題。
 
 目前收錄 **16 區、46 筆探索項目、13 篇故事、24 筆跨區文化關聯**。
 
